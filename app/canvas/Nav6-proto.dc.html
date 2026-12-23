@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pass 6 prototype: floating tab bar and search</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.n6-seg{all:unset;box-sizing:border-box;height:40px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--outline);color:var(--on-surface);cursor:pointer}
+.n6-seg:first-child{border-radius:20px 0 0 20px}
+.n6-seg:last-child{border-radius:0 20px 20px 0;margin-left:-1px}
+.n6-seg[aria-pressed="true"]{background:var(--secondary-container);color:var(--on-secondary-container)}
+.n6-seg:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+</style>
+</helmet>
+<div data-theme="light" style="width: 1040px; height: 1040px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; gap: 64px; align-items: flex-start">
+<div style="width: 392px; height: 846px; flex: none; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; border-radius: 4px">
+<dc-import name="Nav6Phone" theme="{{theme}}" platform="{{platform}}" tab="chats" state="idle" rm="{{rm}}" interactive="{{ true }}" hint-size="390px,844px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+<h1 class="headline-small" style="margin: 0">Floating tab bar and search, try it</h1>
+<p class="body-large" style="margin: 0">BitMessage tabs in a floating pill. The selection pill slides with a spring, and each tab icon has its own short motion. Search opens inside the bar: its round button widens into a field.</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 16px"><span class="label-large" style="width: 112px">Theme</span><div role="group" aria-label="Theme" style="display: flex"><button type="button" class="n6-seg" aria-pressed="{{lightOn}}" onClick="{{setLight}}">Light</button><button type="button" class="n6-seg" aria-pressed="{{darkOn}}" onClick="{{setDark}}">Dark</button></div></div>
+<div style="display: flex; align-items: center; gap: 16px"><span class="label-large" style="width: 112px">Platform</span><div role="group" aria-label="Platform" style="display: flex"><button type="button" class="n6-seg" aria-pressed="{{andOn}}" onClick="{{setAnd}}">Android</button><button type="button" class="n6-seg" aria-pressed="{{iosOn}}" onClick="{{setIos}}">iOS</button></div></div>
+<div style="display: flex; align-items: center; gap: 16px"><span class="label-large" style="width: 112px">Reduce motion</span><div role="group" aria-label="Reduce motion" style="display: flex"><button type="button" class="n6-seg" aria-pressed="{{rmOff}}" onClick="{{setRmOff}}">Off</button><button type="button" class="n6-seg" aria-pressed="{{rmOn}}" onClick="{{setRmOn}}">On</button></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="title-medium" style="margin: 0">Things to try</h2>
+<ul class="body-medium" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
+<li>Tap a tab. The pill stretches toward the new tab, then settles. The tab icon plays its motion once. Content switches at once.</li>
+<li>Press a tab and slide along the bar. The pill turns into a clear glass lens that follows your finger, and the tab name rides above it. Let go to switch to the tab under the lens.</li>
+<li>Go to another tab, then back to Chats. The two-bubble icon fills, tips back, and the small reply bubble pops in a moment later. Unselected icons stay faint (55 %) so the selected one stands out.</li>
+<li>Press and hold a tab for 400 ms without moving. The lens and the tab name show over it. Letting go does not switch tabs.</li>
+<li>On Chats or People, tap the round search button at the right end of the bar. It widens right to left into a field, the tabs fold into one Close circle, the keyboard opens and the list under it turns into search.</li>
+<li>Type “sa” to see the list filter in place (chats and messages on Chats, people on People), or “zebra” for no results. The Close circle or Esc closes search.</li>
+<li>Tab and Shift+Tab reach every control; Enter or Space selects a tab.</li>
+</ul>
+</div>
+<p class="body-small" style="margin: 0; color: var(--on-surface-variant)">This page is a browser sketch of the motion. Exact springs, the predictive back gesture and the Haze values are on the Bar, Icons, Search and Spec boards of this page.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1040,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { theme: 'light', platform: 'android', rm: false }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      theme: s.theme, platform: s.platform, rm: s.rm,
+      lightOn: String(s.theme === 'light'), darkOn: String(s.theme === 'dark'),
+      andOn: String(s.platform === 'android'), iosOn: String(s.platform === 'ios'),
+      rmOff: String(!s.rm), rmOn: String(s.rm),
+      setLight: () => this.setState({ theme: 'light' }), setDark: () => this.setState({ theme: 'dark' }),
+      setAnd: () => this.setState({ platform: 'android' }), setIos: () => this.setState({ platform: 'ios' }),
+      setRmOff: () => this.setState({ rm: false }), setRmOn: () => this.setState({ rm: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI provider mark slot</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<span data-theme="{{theme}}" title="{{title}}" role="img" aria-label="{{title}}" style="width: {{size}}; height: {{size}}; box-sizing: border-box; flex: none; position: relative; overflow: visible; border-radius: var(--corner-medium); background: {{bg}}; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; font-family: var(--font-plain)">
+<sc-if value="{{isImg}}" hint-placeholder-val="{{ true }}"><img src="{{src}}" alt="" draggable="false" style="width: {{imgW}}; height: {{imgW}}; object-fit: contain; border-radius: {{imgR}}; display: block"></sc-if>
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24" aria-hidden="true">smartphone</span></sc-if>
+<sc-if value="{{builtin}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i16" data-fill="" aria-hidden="true" style="position: absolute; right: -4px; bottom: -4px; color: var(--on-surface-variant); background: var(--surface-container-highest); border: 2px solid var(--surface); border-radius: var(--corner-full)">smartphone</span></sc-if>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"provider":{"editor":"enum","options":["gemma","gemini","apple","qwen","mistral","deepseek","claude"],"default":"gemma"},"size":{"editor":"string","default":"40px"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":40,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Pass 10: marks are Ruslan's own uploaded files (Dec 15), cropped and resized to 128 px, stored as canvas assets.
+    // They only say where a model comes from. Apple stays a phone icon: no Apple logo.
+    // Claude is here for the canvas note only: it has no downloadable weights, so it is never in the local model list.
+    const B = '/_blob/';
+    const P = {
+      gemma: [B + 'ff5b2e3ba430e0b41f3320ad71a34e92', 'Gemma, an open model from Google', false, true],
+      gemini: [B + '5129edea093c41bb3606ef9054ecd33e', 'Gemini Nano, built into the phone', true, false],
+      qwen: [B + 'c6e272991d388934143c586b3675d77a', 'Qwen, an open model from Alibaba', false, false],
+      mistral: [B + '209986ee2c4cb3efba0f07afc9cdb378', 'Ministral, an open model from Mistral AI', false, false],
+      deepseek: [B + '4bfda1fb0cd54168076216331e5bf3b7', 'DeepSeek, an open model', false, false],
+      claude: [B + 'd404059cff76ae03b02f509b91131899', 'Claude, from Anthropic. Online only, not a local model', false, false],
+      apple: ['', 'Apple Intelligence, built into the phone', false, false]
+    };
+    const p = P[this.props.provider] || P.gemma;
+    const full = p[3];
+    return { isImg: !!p[0], isPhone: !p[0], src: p[0], title: p[1], builtin: p[2],
+      imgW: full ? '100%' : '70%', imgR: full ? 'var(--corner-medium)' : '0px',
+      bg: full ? 'transparent' : 'var(--surface-container-highest)', size: this.props.size || '40px', theme: this.props.theme };
+  }
+}
+</script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<span data-theme="{{theme}}" title="{{title}}" style="width: {{size}}; height: {{size}}; box-sizing: border-box; flex: none; position: relative; border-radius: var(--corner-medium); background: {{bg}}; color: {{fg}}; display: flex; align-items: center; justify-content: center; font-family: var(--font-plain)" aria-hidden="true">
+<sc-if value="{{isGem}}" hint-placeholder-val="{{ true }}"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h10l4 6-9 11L3 10z"/><path d="M3 10h18M9.5 4 8 10l4 11 4-11-1.5-6"/></svg></sc-if>
+<sc-if value="{{isTwins}}" hint-placeholder-val="{{ false }}"><svg width="60%" height="60%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></sc-if>
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24">smartphone</span></sc-if>
+<sc-if value="{{isLetter}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc({{size}} * 0.5); line-height: 1; font-weight: 700; font-variation-settings: 'wdth' 110">{{letter}}</span></sc-if>
+<sc-if value="{{builtin}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i16" data-fill="" style="position: absolute; transform: translate(calc({{size}} * 0.32), calc({{size}} * 0.32)); color: {{fg}}; background: {{bg}}; border-radius: var(--corner-full)">smartphone</span></sc-if>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"provider":{"editor":"enum","options":["gemma","gemini","apple","qwen","mistral","deepseek","claude"],"default":"gemma"},"size":{"editor":"string","default":"40px"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":40,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Slot for the provider's own mark. The real SVG (lobe-icons, MIT, or the provider's press kit)
+    // replaces this placeholder in one place: swap the span for <img src="/_blob/..."> per provider.
+    // Marks only say where a model comes from. They never stand for BitMessage or imply endorsement.
+    const P = {
+      gemma: ['Gm', 'Google Gemma', false],
+      gemini: ['Gem', 'Google Gemini (built in)', true],
+      apple: ['', 'Apple Intelligence (built in). No Apple logo: text label only', true],
+      meta: ['Me', 'Meta Llama', false],
+      microsoft: ['Ms', 'Microsoft Phi', false],
+      qwen: ['Qw', 'Alibaba Qwen', false]
+    };
+    const p = P[this.props.provider] || P.gemma;
+    return { abbr: p[0], title: p[1], builtin: p[2], size: this.props.size || '40px', theme: this.props.theme };
+  }
+}
+</script>
+</body>
+</html>

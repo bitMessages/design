@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Identity palette and component sources</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 1440px; height: 1300px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 24px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<h1 class="headline-medium" style="margin: 0">Identity palette (HCT)</h1>
+<p class="body-large" style="margin: 0; color: var(--on-surface-variant); max-width: 1100px">One tonal palette per hue: 8 hues 45° apart from hue 10, requested chroma 36. Each tone clips to the gamut, as M3 primary palettes do (at T80 every hue reaches chroma 31 to 36). Light: container T80 / on-container T10 (T90 made hues 10, 55 and 325 read as three pale pinks). Dark: container T30 / on-container T90. Each swatch shows its WCAG contrast; all are 4.5:1 or more. Colour = first byte of the identity key fingerprint mod 8. The user cannot pick it.</p>
+<span class="title-medium">Light</span>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px"><div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-0-container); color: var(--on-id-0-container); display: flex; align-items: center; justify-content: center">A</span>
+<span class="label-medium" style="color: var(--on-surface)">id-0 · hue 10</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#ffb2bc / #3b0714</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-1-container); color: var(--on-id-1-container); display: flex; align-items: center; justify-content: center">B</span>
+<span class="label-medium" style="color: var(--on-surface)">id-1 · hue 55</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#ffb783 / #301400</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-2-container); color: var(--on-id-2-container); display: flex; align-items: center; justify-content: center">C</span>
+<span class="label-medium" style="color: var(--on-surface)">id-2 · hue 100</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#d9c76f / #211b00</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-3-container); color: var(--on-id-3-container); display: flex; align-items: center; justify-content: center">D</span>
+<span class="label-medium" style="color: var(--on-surface)">id-3 · hue 145</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#a2d399 / #002203</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.0:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-4-container); color: var(--on-id-4-container); display: flex; align-items: center; justify-content: center">E</span>
+<span class="label-medium" style="color: var(--on-surface)">id-4 · hue 190</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#81d5cd / #00201e</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-5-container); color: var(--on-id-5-container); display: flex; align-items: center; justify-content: center">F</span>
+<span class="label-medium" style="color: var(--on-surface)">id-5 · hue 235</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#90cef4 / #001e2c</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-6-container); color: var(--on-id-6-container); display: flex; align-items: center; justify-content: center">G</span>
+<span class="label-medium" style="color: var(--on-surface)">id-6 · hue 280</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#bcc3ff / #0d154b</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.1:1</span>
+</div>
+<div data-theme="light" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-7-container); color: var(--on-id-7-container); display: flex; align-items: center; justify-content: center">H</span>
+<span class="label-medium" style="color: var(--on-surface)">id-7 · hue 325</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#e9b5ef / #300a39</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 10.0:1</span>
+</div></div>
+<span class="title-medium">Dark</span>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px"><div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-0-container); color: var(--on-id-0-container); display: flex; align-items: center; justify-content: center">A</span>
+<span class="label-medium" style="color: var(--on-surface)">id-0 · hue 10</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#72333e / #ffd9dd</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-1-container); color: var(--on-id-1-container); display: flex; align-items: center; justify-content: center">B</span>
+<span class="label-medium" style="color: var(--on-surface)">id-1 · hue 55</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#6d390b / #ffdcc5</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.3:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-2-container); color: var(--on-id-2-container); display: flex; align-items: center; justify-content: center">C</span>
+<span class="label-medium" style="color: var(--on-surface)">id-2 · hue 100</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#524700 / #f6e388</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-3-container); color: var(--on-id-3-container); display: flex; align-items: center; justify-content: center">D</span>
+<span class="label-medium" style="color: var(--on-surface)">id-3 · hue 145</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#255023 / #bdf0b3</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-4-container); color: var(--on-id-4-container); display: flex; align-items: center; justify-content: center">E</span>
+<span class="label-medium" style="color: var(--on-surface)">id-4 · hue 190</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#00504b / #9df2e9</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.3:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-5-container); color: var(--on-id-5-container); display: flex; align-items: center; justify-content: center">F</span>
+<span class="label-medium" style="color: var(--on-surface)">id-5 · hue 235</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#004c69 / #c4e7ff</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-6-container); color: var(--on-id-6-container); display: flex; align-items: center; justify-content: center">G</span>
+<span class="label-medium" style="color: var(--on-surface)">id-6 · hue 280</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#3b4279 / #dfe0ff</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div>
+<div data-theme="dark" style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 12px; border-radius: var(--corner-medium); background: var(--surface)">
+<span class="title-medium" style="width: 56px; height: 56px; border-radius: var(--corner-full); background: var(--id-7-container); color: var(--on-id-7-container); display: flex; align-items: center; justify-content: center">H</span>
+<span class="label-medium" style="color: var(--on-surface)">id-7 · hue 325</span>
+<span class="label-small mono" style="color: var(--on-surface-variant)">#603768 / #fdd6ff</span>
+<span class="label-medium" style="color: var(--on-surface)">Contrast 7.2:1</span>
+</div></div>
+<h2 class="headline-small" style="margin: 24px 0 0">Component sources</h2>
+<div style="display: flex; flex-direction: column"><div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">Design system (M3E)</span><span class="body-medium">FABMenu, IconButton, Button (incl. toggle), ButtonGroup (connected), Card, ProgressIndicator, LoadingIndicator</span><span class="body-medium" style="color: var(--on-surface-variant)">All screens</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Top app bar</span><span class="body-medium" style="color: var(--on-surface-variant)">Home, Chat, Outbox, Live area, Profile</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">Custom (page 6)</span><span class="body-medium">FloatingTabBar (icon-only, glass pill, Haze) with search inside it (button widens into a field, results in place on the tab); replaces NavigationBar</span><span class="body-medium" style="color: var(--on-surface-variant)">Chats, People, Outbox, Settings</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">List item with leading avatar, section subheader</span><span class="body-medium" style="color: var(--on-surface-variant)">Home, Profile, Onboarding permissions</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Badge (unread count)</span><span class="body-medium" style="color: var(--on-surface-variant)">Home rows</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Filled text field (normal, focused, error)</span><span class="body-medium" style="color: var(--on-surface-variant)">Onboarding identity, C13 PIN entry; composer uses the same tokens</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Snackbar</span><span class="body-medium" style="color: var(--on-surface-variant)">Home: "You left the area" (shown once)</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Bottom sheet (modal)</span><span class="body-medium" style="color: var(--on-surface-variant)">Fast transfer pairing</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">M3 baseline</span><span class="body-medium">Menu</span><span class="body-medium" style="color: var(--on-surface-variant)">Live area: tap nickname</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">App component (approved)</span><span class="body-medium">Message bubble</span><span class="body-medium" style="color: var(--on-surface-variant)">Chat, Live area</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">App component (approved)</span><span class="body-medium">Press-and-hold button</span><span class="body-medium" style="color: var(--on-surface-variant)">Emergency wipe</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">App component (approved)</span><span class="body-medium">QR frame</span><span class="body-medium" style="color: var(--on-surface-variant)">Onboarding QR, Verify scan</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">App component (approved)</span><span class="body-medium">Swipe actions (Android standard)</span><span class="body-medium" style="color: var(--on-surface-variant)">Home rows: next pass</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">App component (your fix)</span><span class="body-medium">Reachability badge on avatar (radar, only when reachable)</span><span class="body-medium" style="color: var(--on-surface-variant)">Home rows</span></div>
+<div style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 360px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--outline-variant)">
+<span class="label-large" style="color: var(--on-surface-variant)">Avoided</span><span class="body-medium">Page indicator (not in M3): replaced by "Step N of 4" text</span><span class="body-medium" style="color: var(--on-surface-variant)">Onboarding</span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,956 @@
+{
+ "v": 3,
+ "pages": [
+  {
+   "id": "proto",
+   "name": "Prototype"
+  },
+  {
+   "id": "core",
+   "name": "Core screens"
+  },
+  {
+   "id": "p2",
+   "name": "Pass 2: C1, C13, C7, C5"
+  },
+  {
+   "id": "p3",
+   "name": "Pass 3: C4, C6, C8, C10, C12"
+  },
+  {
+   "id": "p4",
+   "name": "Pass 4: reactions, actions, states from the code"
+  },
+  {
+   "id": "p5",
+   "name": "Pass 5: icon, more reactions, voice recorder"
+  },
+  {
+   "id": "a11y",
+   "name": "Accessibility"
+  },
+  {
+   "id": "comp",
+   "name": "Screen components"
+  },
+  {
+   "id": "spec",
+   "name": "Specs"
+  },
+  {
+   "id": "p6",
+   "name": "Pass 6: floating tab bar and search"
+  },
+  {
+   "id": "p7",
+   "name": "Pass 7: new icon, Library, local AI, radio, big emoji, gaps"
+  },
+  {
+   "id": "p13",
+   "name": "Pass 13: Live area v2, Chats v2, one chat surface"
+  },
+  {
+   "id": "p14",
+   "name": "Pass 14: generated avatars"
+  }
+ ],
+ "boards": {
+  "A11y-focus.dc.html": {
+   "h": 3240,
+   "page": "a11y",
+   "title": "A4 Focus order: Home, Chat, Wipe, Pairing, Verify success",
+   "w": 1900,
+   "x": 0,
+   "y": 6555
+  },
+  "A11y-focus2.dc.html": {
+   "h": 3864,
+   "page": "a11y",
+   "title": "A4 Focus order, part 2: Outbox, People, Profile, Settings, Group, Live, menus, sheets, dialogs",
+   "w": 2696,
+   "x": 1980,
+   "y": 6555
+  },
+  "A11y-labels.dc.html": {
+   "h": 4115,
+   "page": "a11y",
+   "title": "A3 Screen reader labels",
+   "w": 2400,
+   "x": 0,
+   "y": 2320
+  },
+  "A11y-motion.dc.html": {
+   "h": 1950,
+   "page": "a11y",
+   "title": "A5 Reduce motion",
+   "w": 1500,
+   "x": 2480,
+   "y": 2320
+  },
+  "A11y-screens.dc.html": {
+   "h": 6000,
+   "page": "a11y",
+   "title": "A6 Large text on Home, Chat, Profile, People, Outbox, Settings, Group, Live, message menu",
+   "w": 1500,
+   "x": 0,
+   "y": 9915
+  },
+  "A11y-screens2.dc.html": {
+   "h": 4060,
+   "page": "a11y",
+   "title": "A6b Large text: group, Live, menu, emoji picker",
+   "w": 1500,
+   "x": 1580,
+   "y": 10500
+  },
+  "A11y-specimens.dc.html": {
+   "h": 1500,
+   "page": "a11y",
+   "title": "A2 Large text specimens",
+   "w": 1500,
+   "x": 1680,
+   "y": 0
+  },
+  "A11y-text.dc.html": {
+   "h": 2200,
+   "page": "a11y",
+   "title": "A1 Large text: scaling tables and limits",
+   "w": 1600,
+   "x": 0,
+   "y": 0
+  },
+  "Album-states.dc.html": {
+   "h": 2036,
+   "page": "p3",
+   "title": "C3 / C4 Media grid in messages",
+   "w": 3600,
+   "x": 0,
+   "y": 11522
+  },
+  "Album.dc.html": {
+   "h": 264,
+   "page": "comp",
+   "title": "Album (component)",
+   "w": 264,
+   "x": 5640,
+   "y": 0
+  },
+  "Attach-states.dc.html": {
+   "h": 2036,
+   "page": "p3",
+   "title": "C3 Attachment sheet – photos only, Bluetooth 1 MB limit",
+   "w": 2720,
+   "x": 4560,
+   "y": 13678
+  },
+  "Attach.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Attachment sheet (component)",
+   "w": 390,
+   "x": 6454,
+   "y": 0
+  },
+  "Avatar.dc.html": {
+   "h": 1560,
+   "page": "p4",
+   "title": "Avatar – photo, initials, crop",
+   "w": 2100,
+   "x": 2480,
+   "y": 8624
+  },
+  "Brand.dc.html": {
+   "h": 2140,
+   "page": "p5",
+   "title": "App icon and splash (pixel bubble, redrawn 15 Dec)",
+   "w": 2200,
+   "x": 0,
+   "y": 0
+  },
+  "Chat-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C3 Private conversation – all states",
+   "w": 4480,
+   "x": 0,
+   "y": 2156
+  },
+  "Chat.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Private conversation (component)",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Components.dc.html": {
+   "h": 1300,
+   "page": "spec",
+   "title": "Identity palette and component sources",
+   "w": 1440,
+   "x": 3008,
+   "y": 0
+  },
+  "Composer-states.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C3 / C5 Composer – voice later, byte limits, blocked",
+   "w": 3160,
+   "x": 0,
+   "y": 4312
+  },
+  "Flow-leave-area.dc.html": {
+   "h": 1184,
+   "page": "spec",
+   "title": "Flow – the user leaves the area",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "Flow-outbox.dc.html": {
+   "h": 1024,
+   "page": "spec",
+   "title": "Flow – Outbox (store-and-forward)",
+   "w": 1040,
+   "x": 0,
+   "y": 1660
+  },
+  "Flow-verify.dc.html": {
+   "h": 1400,
+   "page": "spec",
+   "title": "Flow – peer verification",
+   "w": 1040,
+   "x": 1120,
+   "y": 1660
+  },
+  "Flow-wipe.dc.html": {
+   "h": 1024,
+   "page": "spec",
+   "title": "Flow – emergency wipe",
+   "w": 720,
+   "x": 2240,
+   "y": 1660
+  },
+  "Group-states.dc.html": {
+   "h": 2036,
+   "page": "p3",
+   "title": "C4 Local group chat – all states",
+   "w": 2720,
+   "x": 0,
+   "y": 0
+  },
+  "Group.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Group chat (component)",
+   "w": 390,
+   "x": 3760,
+   "y": 0
+  },
+  "Groupmgmt-states.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C4 Group management – rename, remove, leave, history",
+   "w": 3160,
+   "x": 0,
+   "y": 6468
+  },
+  "Home.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Home (component)",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Icons.dc.html": {
+   "h": 1536,
+   "page": "spec",
+   "title": "Status icon map",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Limits.dc.html": {
+   "h": 1500,
+   "page": "p4",
+   "title": "Limits – byte counters",
+   "w": 2500,
+   "x": 4660,
+   "y": 8624
+  },
+  "Lists-states.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C2 Home – muted chats and archive",
+   "w": 960,
+   "x": 3240,
+   "y": 4312
+  },
+  "Live-states.dc.html": {
+   "h": 2036,
+   "page": "p2",
+   "title": "C5 Live area – all states",
+   "w": 1840,
+   "x": 0,
+   "y": 11398
+  },
+  "Live.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Live area (component)",
+   "w": 390,
+   "x": 3290,
+   "y": 0
+  },
+  "Main.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C2 Home – all states, swipe and select",
+   "w": 4480,
+   "x": 0,
+   "y": 0
+  },
+  "Media-states.dc.html": {
+   "h": 3022,
+   "page": "p3",
+   "title": "C12 Media: request, transfer, viewer, iPhone fast transfer",
+   "w": 4480,
+   "x": 0,
+   "y": 8380
+  },
+  "Media.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Media viewer (component)",
+   "w": 390,
+   "x": 5170,
+   "y": 0
+  },
+  "Motion-nav.dc.html": {
+   "h": 1500,
+   "page": "proto",
+   "title": "Motion – navigation, sheets, menus, messages (tabs: instant)",
+   "w": 1500,
+   "x": 3120,
+   "y": 0
+  },
+  "Motion-profile.dc.html": {
+   "h": 2704,
+   "page": "proto",
+   "title": "Motion – title pill to header (Chat to Profile, Group to Members)",
+   "w": 1400,
+   "x": 1640,
+   "y": 0
+  },
+  "Motion-specimens.dc.html": {
+   "h": 1500,
+   "page": "proto",
+   "title": "Motion – live specimens and the motion scheme",
+   "w": 2408,
+   "x": 4700,
+   "y": 0
+  },
+  "MsgMenu.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Message menu (component)",
+   "w": 390,
+   "x": 5984,
+   "y": 0
+  },
+  "Msgact-states.dc.html": {
+   "h": 2036,
+   "page": "p3",
+   "title": "C3 / C4 / C5 Message actions: long press, swipe to reply, reply, info, chat menu",
+   "w": 4480,
+   "x": 0,
+   "y": 13678
+  },
+  "Msgact2-states.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C3 Message actions – select, forward, copy, delete, new messages",
+   "w": 4480,
+   "x": 0,
+   "y": 2156
+  },
+  "Nav-ios.dc.html": {
+   "h": 2036,
+   "page": "p2",
+   "title": "iOS navigation – edge swipe back",
+   "w": 1848,
+   "x": 1920,
+   "y": 11398
+  },
+  "Notifications.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "Notifications – local, private by default",
+   "w": 2400,
+   "x": 0,
+   "y": 8624
+  },
+  "Onboarding-states.dc.html": {
+   "h": 4008,
+   "page": "p2",
+   "title": "C1 Onboarding – Android and iOS",
+   "w": 3160,
+   "x": 0,
+   "y": 0
+  },
+  "Onboarding.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Onboarding (component)",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Outbox-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C9 Outbox – all states",
+   "w": 1840,
+   "x": 0,
+   "y": 4312
+  },
+  "Outbox.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Outbox (component)",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Pairing-states.dc.html": {
+   "h": 4008,
+   "page": "p2",
+   "title": "C13 Fast transfer pairing (on hold, needs a technical test)",
+   "w": 3600,
+   "x": 0,
+   "y": 4128
+  },
+  "Pairing.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Pairing (component)",
+   "w": 390,
+   "x": 2820,
+   "y": 0
+  },
+  "People-states.dc.html": {
+   "h": 2036,
+   "page": "p3",
+   "title": "C6 People and C8 New chat / New group",
+   "w": 3600,
+   "x": 0,
+   "y": 2156
+  },
+  "People.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "People / New chat (component)",
+   "w": 390,
+   "x": 4230,
+   "y": 0
+  },
+  "Profile-states.dc.html": {
+   "h": 3022,
+   "page": "p2",
+   "title": "C7 Peer profile and verification (mutual scan, safety number)",
+   "w": 8000,
+   "x": 0,
+   "y": 8256
+  },
+  "Profile.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Peer profile (component)",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "Proto.dc.html": {
+   "h": 2320,
+   "is_interactive": true,
+   "page": "proto",
+   "title": "Clickable prototype – main flows",
+   "w": 960,
+   "x": 0,
+   "y": 0
+  },
+  "Reactions-more.dc.html": {
+   "h": 2036,
+   "page": "p5",
+   "title": "C3b More reactions: any emoji, several each (beyond the code)",
+   "w": 2720,
+   "x": 2280,
+   "y": 0
+  },
+  "Reactions-spec.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C3 Reactions spec – emoji index, chip anatomy, motion",
+   "w": 1600,
+   "x": 2800,
+   "y": 0
+  },
+  "Reactions-states.dc.html": {
+   "h": 2036,
+   "page": "p4",
+   "title": "C3 Reactions – private chats only",
+   "w": 2720,
+   "x": 0,
+   "y": 0
+  },
+  "Settings-states.dc.html": {
+   "h": 3022,
+   "page": "p3",
+   "title": "C10 Settings: grouped rows, subpages, Theme dialog",
+   "w": 7120,
+   "x": 0,
+   "y": 4312
+  },
+  "Settings.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Settings (component)",
+   "w": 390,
+   "x": 4700,
+   "y": 0
+  },
+  "Voice-recorder.dc.html": {
+   "h": 1960,
+   "page": "p5",
+   "title": "Voice recorder: hold the mic (beyond the code)",
+   "w": 3080,
+   "x": 0,
+   "y": 2240
+  },
+  "Wipe-entry.dc.html": {
+   "h": 760,
+   "page": "core",
+   "title": "C11 Emergency wipe – fast entry points",
+   "w": 1280,
+   "x": 1920,
+   "y": 6468
+  },
+  "Wipe-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C11 Emergency wipe – all states",
+   "w": 1840,
+   "x": 0,
+   "y": 6468
+  },
+  "Wipe.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Emergency wipe (component)",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Nav6Bar.dc.html": {
+   "x": 6924,
+   "y": 0,
+   "w": 352,
+   "h": 64,
+   "page": "comp",
+   "title": "Floating tab bar (component, search inside it)"
+  },
+  "Nav6Phone.dc.html": {
+   "x": 7300,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "comp",
+   "title": "Tab screen with floating bar and search (component)"
+  },
+  "Nav6-proto.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1040,
+   "h": 1040,
+   "page": "p6",
+   "title": "N0 Prototype: floating tab bar, slide, icon motion, search",
+   "is_interactive": true
+  },
+  "Nav6-bar.dc.html": {
+   "x": 1120,
+   "y": 0,
+   "w": 2400,
+   "h": 3400,
+   "page": "p6",
+   "title": "N1 Floating tab bar v2: icon-only, glass pill, Haze, name bubble"
+  },
+  "Nav6-icons.dc.html": {
+   "x": 3600,
+   "y": 0,
+   "w": 2200,
+   "h": 2120,
+   "page": "p6",
+   "title": "N2 Tab icon motion (with live replay)",
+   "is_interactive": true
+  },
+  "Nav6-a11y.dc.html": {
+   "x": 3600,
+   "y": 2240,
+   "w": 2400,
+   "h": 1340,
+   "page": "p6",
+   "title": "N5 Accessibility: focus order, labels, targets"
+  },
+  "Nav6-search.dc.html": {
+   "x": 0,
+   "y": 3640,
+   "w": 2720,
+   "h": 3640,
+   "page": "p6",
+   "title": "N3 Search inside the tab bar (v3, Dec 12)"
+  },
+  "Nav6-rail.dc.html": {
+   "x": 2800,
+   "y": 3640,
+   "w": 3320,
+   "h": 2240,
+   "page": "p6",
+   "title": "N4 Rail for landscape, tablets and desktop"
+  },
+  "Nav6-spec.dc.html": {
+   "x": 6200,
+   "y": 3640,
+   "w": 2400,
+   "h": 5600,
+   "page": "p6",
+   "title": "N6 Handoff: NavigationSuiteScaffold, floating bar, search in the bar (v3)"
+  },
+  "Library.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 4040,
+   "h": 4100,
+   "title": "L Library: offline articles (parked 15 Dec, not in version 1)",
+   "page": "p7"
+  },
+  "Local-AI.dc.html": {
+   "x": 4120,
+   "y": 0,
+   "w": 3540,
+   "h": 6400,
+   "title": "A Local AI: assistant in chats and groups, app components and M3 Expressive (proposal, pass 8)",
+   "page": "p7"
+  },
+  "Radio-ptt.dc.html": {
+   "x": 0,
+   "y": 6520,
+   "w": 2720,
+   "h": 2700,
+   "title": "R Walkie-talkie: push to talk over the mesh (proposal)",
+   "page": "p7"
+  },
+  "Big-emoji.dc.html": {
+   "x": 2800,
+   "y": 6520,
+   "w": 2160,
+   "h": 1640,
+   "title": "E Big emoji: emoji-only messages shown large (proposal)",
+   "page": "p7"
+  },
+  "Gaps.dc.html": {
+   "x": 5040,
+   "y": 6520,
+   "w": 2720,
+   "h": 1900,
+   "title": "G Gaps: typing, mesh off, relay, newer database, search in chat",
+   "page": "p7"
+  },
+  "Assistant-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C14 Assistant – chats and groups (pass 9, from page 7)",
+   "w": 4040,
+   "x": 0,
+   "y": 8624
+  },
+  "Assistant-settings.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C15 Assistant – settings, models and onboarding (pass 9)",
+   "w": 3600,
+   "x": 0,
+   "y": 10780
+  },
+  "Saved-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C16 Saved messages – like Telegram, only on this phone (pass 9)",
+   "w": 1840,
+   "x": 0,
+   "y": 12936
+  },
+  "Extras-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C17 Big emoji, typing, search, live talk and gaps (pass 9)",
+   "w": 4920,
+   "x": 0,
+   "y": 15092
+  },
+  "Radio.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Radio – live talk (push to talk)",
+   "w": 390,
+   "x": 7770,
+   "y": 0
+  },
+  "ProviderMark.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "ProviderMark – AI provider slot",
+   "w": 40,
+   "x": 8240,
+   "y": 0
+  },
+  "Assistant-controls.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C18 Assistant – models, thinking, answer settings and photos (pass 10)",
+   "w": 4480,
+   "x": 0,
+   "y": 17248
+  },
+  "Assistant-tools.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C19 Assistant tools for text – in the assistant chat and in chats with people (pass 10)",
+   "w": 3600,
+   "x": 0,
+   "y": 19404
+  },
+  "AiChat.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "AiChat – assistant chat with models, thinking, settings and tools",
+   "w": 390,
+   "x": 8360,
+   "y": 0
+  },
+  "Appearance-states.dc.html": {
+   "h": 2036,
+   "page": "core",
+   "title": "C20 Appearance – theme, Material 3 colours, pure black, text size (pass 12)",
+   "w": 3160,
+   "x": 0,
+   "y": 21560
+  },
+  "Wallpaper-states.dc.html": {
+   "h": 3338,
+   "page": "core",
+   "title": "C21 Chat backgrounds – Pixel-style picker, 7 layered backgrounds (pass 12)",
+   "w": 2720,
+   "x": 0,
+   "y": 23716
+  },
+  "Appearance.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Appearance – theme, colour, pure black, text size, chat background",
+   "w": 390,
+   "x": 8830,
+   "y": 0
+  },
+  "Live2-states.dc.html": {
+   "h": 3202,
+   "page": "p13",
+   "title": "C5 v2 Live area: every chat feature that fits a public area",
+   "w": 2720,
+   "x": 0,
+   "y": 0
+  },
+  "Chats2-states.dc.html": {
+   "h": 2196,
+   "page": "p13",
+   "title": "C2 v2 Chats: bitMessages title, one list, wipe by a long press on the title",
+   "w": 2720,
+   "x": 2800,
+   "y": 0
+  },
+  "ChatSurface.dc.html": {
+   "h": 1560,
+   "page": "p13",
+   "title": "One chat surface: Chat, Saved messages, Live area, Group",
+   "w": 2704,
+   "x": 2800,
+   "y": 2316
+  },
+  "Live2.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Live area v2 (component)",
+   "w": 390,
+   "x": 9300,
+   "y": 0
+  },
+  "Chats2.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Chats v2 (component)",
+   "w": 390,
+   "x": 9770,
+   "y": 0
+  },
+  "AvatarPicker.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "p14",
+   "title": "Choose an avatar (interactive)",
+   "is_interactive": true
+  },
+  "Avatar-picker-states.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 1928,
+   "h": 1060,
+   "page": "p14",
+   "title": "Choose an avatar: shapes, emoji, letter, group"
+  },
+  "Av.dc.html": {
+   "x": 2478,
+   "y": 0,
+   "w": 120,
+   "h": 120,
+   "page": "p14",
+   "title": "Av: one avatar from a seed"
+  },
+  "Avatars-system.dc.html": {
+   "x": 0,
+   "y": 1180,
+   "w": 2400,
+   "h": 2920,
+   "page": "p14",
+   "title": "Avatar system: 80 shapes, 80 emoji, letters, 28 colours"
+  },
+  "Avatars-spec.dc.html": {
+   "x": 2480,
+   "y": 1180,
+   "w": 1440,
+   "h": 1800,
+   "page": "p14",
+   "title": "Avatar seed: 3 bytes in the announce and the group"
+  },
+  "Avatars-places.dc.html": {
+   "x": 0,
+   "y": 4220,
+   "w": 1856,
+   "h": 1960,
+   "page": "p14",
+   "title": "Where avatars show, groups included, light and dark"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Chat-states.dc.html",
+  "Outbox-states.dc.html",
+  "Wipe-states.dc.html",
+  "Wipe-entry.dc.html",
+  "Onboarding-states.dc.html",
+  "Pairing-states.dc.html",
+  "Profile-states.dc.html",
+  "Live-states.dc.html",
+  "Nav-ios.dc.html",
+  "Group-states.dc.html",
+  "People-states.dc.html",
+  "Settings-states.dc.html",
+  "Media-states.dc.html",
+  "Msgact-states.dc.html",
+  "Attach-states.dc.html",
+  "A11y-text.dc.html",
+  "A11y-specimens.dc.html",
+  "A11y-labels.dc.html",
+  "A11y-focus.dc.html",
+  "A11y-motion.dc.html",
+  "Proto.dc.html",
+  "A11y-screens.dc.html",
+  "A11y-screens2.dc.html",
+  "Motion-profile.dc.html",
+  "Motion-nav.dc.html",
+  "Home.dc.html",
+  "Chat.dc.html",
+  "Outbox.dc.html",
+  "Wipe.dc.html",
+  "Onboarding.dc.html",
+  "Profile.dc.html",
+  "Pairing.dc.html",
+  "Live.dc.html",
+  "Group.dc.html",
+  "People.dc.html",
+  "Settings.dc.html",
+  "Media.dc.html",
+  "Album-states.dc.html",
+  "Album.dc.html",
+  "MsgMenu.dc.html",
+  "Attach.dc.html",
+  "Icons.dc.html",
+  "Flow-leave-area.dc.html",
+  "Components.dc.html",
+  "Flow-outbox.dc.html",
+  "Flow-verify.dc.html",
+  "Flow-wipe.dc.html",
+  "Reactions-states.dc.html",
+  "Reactions-spec.dc.html",
+  "Msgact2-states.dc.html",
+  "Composer-states.dc.html",
+  "Lists-states.dc.html",
+  "Groupmgmt-states.dc.html",
+  "Notifications.dc.html",
+  "Avatar.dc.html",
+  "Limits.dc.html",
+  "Motion-specimens.dc.html",
+  "A11y-focus2.dc.html",
+  "Brand.dc.html",
+  "Reactions-more.dc.html",
+  "Voice-recorder.dc.html",
+  "Nav6Bar.dc.html",
+  "Nav6Phone.dc.html",
+  "Nav6-proto.dc.html",
+  "Nav6-bar.dc.html",
+  "Nav6-icons.dc.html",
+  "Nav6-a11y.dc.html",
+  "Nav6-search.dc.html",
+  "Nav6-rail.dc.html",
+  "Nav6-spec.dc.html",
+  "Library.dc.html",
+  "Local-AI.dc.html",
+  "Radio-ptt.dc.html",
+  "Big-emoji.dc.html",
+  "Gaps.dc.html",
+  "Assistant-states.dc.html",
+  "Assistant-settings.dc.html",
+  "Saved-states.dc.html",
+  "Extras-states.dc.html",
+  "Radio.dc.html",
+  "ProviderMark.dc.html",
+  "Assistant-controls.dc.html",
+  "Assistant-tools.dc.html",
+  "AiChat.dc.html",
+  "Appearance-states.dc.html",
+  "Wallpaper-states.dc.html",
+  "Appearance.dc.html",
+  "Live2-states.dc.html",
+  "Chats2-states.dc.html",
+  "ChatSurface.dc.html",
+  "Live2.dc.html",
+  "Chats2.dc.html",
+  "AvatarPicker.dc.html",
+  "Avatar-picker-states.dc.html",
+  "Av.dc.html",
+  "Avatars-system.dc.html",
+  "Avatars-spec.dc.html",
+  "Avatars-places.dc.html"
+ ]
+}

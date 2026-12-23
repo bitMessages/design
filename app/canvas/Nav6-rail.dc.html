@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N4 Rail for landscape, tablets and desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.n6r-it{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;width:96px;min-height:64px;padding:4px 0;color:var(--on-surface-variant);cursor:pointer}
+.n6r-it:focus-visible{outline:3px solid var(--primary);outline-offset:-3px;border-radius:16px}
+.n6r-ind{width:56px;height:32px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;position:relative}
+.n6r-wide{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-radius:var(--corner-full);color:var(--on-surface-variant);cursor:pointer;position:relative}
+.n6r-wide:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+</style>
+</helmet>
+<div data-theme="light" style="width: 3320px; height: 2240px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">N4 Rail for landscape, tablets and desktop</h1>
+<p class="body-large" style="margin: 0; max-width: 1600px">Below 600 dp wide the floating bar. From 600 dp, or on a phone turned sideways, the stock navigation rail from NavigationSuiteScaffold with the same animated icons, and New chat at the top of the rail as its primary action. Two panes from 840 dp, as today.</p>
+</div>
+
+<div style="display: flex; gap: 64px; align-items: flex-start">
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-theme="light" style="width: 844px; height: 390px; position: relative; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: 4px; background: var(--surface); display: flex">
+<nav aria-label="Main" style="width: 96px; flex: none; box-sizing: border-box; padding: 32px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 20px; background: var(--surface)">
+<button type="button" aria-label="New chat, new group or scan QR code" style="all: unset; width: 56px; height: 56px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center; box-shadow: var(--elevation-level1); cursor: pointer"><span class="m3e-icon i24" aria-hidden="true">add</span></button>
+<div role="tablist" aria-label="Main" style="display: flex; flex-direction: column; gap: 0">
+<sc-for list="{{rail}}" as="it" hint-placeholder-count="4">
+<button type="button" role="tab" class="n6r-it" aria-selected="{{it.selected}}" aria-label="{{it.aria}}" style="color: {{it.fg}}; min-height: 60px">
+<span class="n6r-ind" style="background: {{it.bg}}" aria-hidden="true"><sc-if value="{{it.bubbles}}" hint-placeholder-val="{{ false }}"><span class="{{it.cbCls}}"><i class="b"></i><i class="s"></i></span></sc-if><sc-if value="{{it.glyph}}" hint-placeholder-val="{{ true }}"><span class="{{it.iconCls}}">{{it.icon}}</span></sc-if><sc-if value="{{it.badge}}" hint-placeholder-val="{{ false }}"><span class="n6-badge" style="left: 32px; top: 0">1</span></sc-if></span>
+<span class="{{it.labelCls}}" aria-hidden="true">{{it.label}}</span>
+</button>
+</sc-for>
+</div>
+</nav>
+<div style="flex-grow: 1; min-width: 0; position: relative">
+<h1 class="sr-h">Chats</h1>
+<div style="position: absolute; left: 0; right: 0; top: 24px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; z-index: 2">
+<button type="button" class="n6-chip n6-glass" aria-label="Network: Bluetooth on, 3 people nearby. Open network details"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--primary)">radar</span><span class="label-large" aria-hidden="true" style="color: var(--on-surface)">3 nearby</span></button>
+<span style="flex-grow: 1"></span>
+<button type="button" class="n6-chip n6-glass" aria-label="Search chats and people" style="width: 40px; padding: 0; justify-content: center; color: var(--on-surface)"><span class="m3e-icon i24" aria-hidden="true">search</span></button>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 88px">
+<sc-for list="{{list4}}" as="r" hint-placeholder-count="4">
+<button type="button" class="n6-row" aria-label="{{r.aria}}" style="min-height: 64px">
+<span class="n6-av title-medium" aria-hidden="true" style="background: {{r.avBg}}; color: {{r.avFg}}">{{r.i}}</span>
+<span aria-hidden="true" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column"><span class="title-medium">{{r.n}}</span><span class="body-medium" style="color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.s}}</span></span>
+<span class="label-medium" aria-hidden="true" style="color: var(--on-surface-variant)">{{r.t}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div class="sys-status" aria-hidden="true" style="padding-left: 112px"><span>18:20</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+</div>
+<figcaption style="width: 844px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Phone sideways, 844 x 390: WideNavigationRailCollapsed</span><span class="body-medium" style="color: var(--on-surface-variant)">navigationSuiteType gives ShortNavigationBarMedium for a compact height. We map that to the rail instead, because a bar eats too much of a 390 dp tall screen. Icons play the same motion as on the bar; the indicator is the stock 56 x 32 pill that grows from the centre.</span></figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-theme="dark" style="width: 800px; height: 1280px; position: relative; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: 4px; background: var(--surface); color: var(--on-surface); display: flex">
+<nav aria-label="Main" style="width: 96px; flex: none; box-sizing: border-box; padding: 56px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 40px">
+<button type="button" aria-label="New chat, new group or scan QR code" style="all: unset; width: 56px; height: 56px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center; box-shadow: var(--elevation-level1); cursor: pointer"><span class="m3e-icon i24" aria-hidden="true">add</span></button>
+<div role="tablist" aria-label="Main" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{railPeople}}" as="it" hint-placeholder-count="4">
+<button type="button" role="tab" class="n6r-it" aria-selected="{{it.selected}}" aria-label="{{it.aria}}" style="color: {{it.fg}}">
+<span class="n6r-ind" style="background: {{it.bg}}" aria-hidden="true"><sc-if value="{{it.bubbles}}" hint-placeholder-val="{{ false }}"><span class="{{it.cbCls}}"><i class="b"></i><i class="s"></i></span></sc-if><sc-if value="{{it.glyph}}" hint-placeholder-val="{{ true }}"><span class="{{it.iconCls}}">{{it.icon}}</span></sc-if><sc-if value="{{it.badge}}" hint-placeholder-val="{{ false }}"><span class="n6-badge" style="left: 32px; top: 0">1</span></sc-if></span>
+<span class="{{it.labelCls}}" aria-hidden="true">{{it.label}}</span>
+</button>
+</sc-for>
+</div>
+</nav>
+<div style="flex-grow: 1; min-width: 0; position: relative">
+<h1 class="sr-h">People</h1>
+<div style="position: absolute; left: 0; right: 0; top: 24px; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; justify-content: flex-end">
+<button type="button" class="n6-chip n6-glass" aria-label="Search people" style="width: 40px; padding: 0; justify-content: center; color: var(--on-surface)"><span class="m3e-icon i24" aria-hidden="true">search</span></button>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 88px">
+<sc-for list="{{people}}" as="r" hint-placeholder-count="8">
+<button type="button" class="n6-row" aria-label="{{r.aria}}">
+<span class="n6-av title-medium" aria-hidden="true" style="background: {{r.avBg}}; color: {{r.avFg}}">{{r.i}}</span>
+<span aria-hidden="true" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column"><span class="title-medium">{{r.n}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{r.s}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div class="sys-status" aria-hidden="true"><span>18:20</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</div>
+<figcaption style="width: 800px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Tablet or unfolded phone, 600 to 839 dp, dark: collapsed rail, one pane</span><span class="body-medium" style="color: var(--on-surface-variant)">People selected. Search stays a circle at the top right of the pane (there is no floating bar to hold it). It widens into the same compact field in place, with no filter chips. No floating bar, no New chat button over the list: it moved to the rail.</span></figcaption>
+</figure>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-theme="light" style="width: 1280px; height: 800px; position: relative; overflow: hidden; border: 1px solid var(--outline-variant); border-radius: 4px; background: var(--surface-container); display: flex">
+<nav aria-label="Main" style="width: 220px; flex: none; box-sizing: border-box; padding: 48px 12px 12px; display: flex; flex-direction: column; gap: 24px">
+<button type="button" aria-label="New chat, new group or scan QR code" style="all: unset; align-self: flex-start; height: 56px; padding: 0 20px 0 16px; border-radius: 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; gap: 12px; box-shadow: var(--elevation-level1); cursor: pointer"><span class="m3e-icon i24" aria-hidden="true">add</span><span class="label-large">New chat</span></button>
+<div role="tablist" aria-label="Main" style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{wide}}" as="it" hint-placeholder-count="4">
+<button type="button" role="tab" class="n6r-wide" aria-selected="{{it.selected}}" aria-label="{{it.aria}}" style="background: {{it.bg}}; color: {{it.fg}}">
+<sc-if value="{{it.bubbles}}" hint-placeholder-val="{{ false }}"><span class="{{it.cbCls}}" aria-hidden="true"><i class="b"></i><i class="s"></i></span></sc-if><sc-if value="{{it.glyph}}" hint-placeholder-val="{{ true }}"><span class="{{it.iconCls}}" aria-hidden="true">{{it.icon}}</span></sc-if><span class="{{it.wideLabelCls}}" aria-hidden="true" style="flex-grow: 1">{{it.label}}</span>
+<sc-if value="{{it.badge}}" hint-placeholder-val="{{ false }}"><span class="label-medium" aria-hidden="true" style="color: var(--error)">1 failed</span></sc-if>
+</button>
+</sc-for>
+</div>
+</nav>
+<div style="width: 400px; flex: none; position: relative; background: var(--surface); border-radius: 24px 0 0 0; margin-top: 8px">
+<div aria-live="polite" class="sr-h">5 results</div>
+<div style="position: absolute; left: 4px; right: 16px; top: 8px; height: 48px; display: flex; align-items: center; gap: 4px">
+<button type="button" class="n6-ib" aria-label="Close search" style="color: var(--on-surface)"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button>
+<label style="flex-grow: 1; height: 48px; border-radius: var(--corner-full); background: var(--surface-container-high); display: flex; align-items: center; padding-left: 12px; gap: 8px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">search</span><input class="n6-in body-large" type="search" aria-label="Search chats and people" value="sa" readonly><button type="button" class="n6-ib" aria-label="Clear search"><span class="m3e-icon i24" aria-hidden="true">close</span></button></label>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 64px">
+<sc-for list="{{res}}" as="g" hint-placeholder-count="3">
+<h2 class="title-small" style="margin: 0; padding: 12px 16px 4px; color: var(--on-surface-variant)">{{g.title}}</h2>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+<button type="button" class="n6-row" aria-label="{{r.aria}}" style="background: {{r.bg}}">
+<span class="n6-av title-medium" aria-hidden="true" style="background: {{r.avBg}}; color: {{r.avFg}}">{{r.i}}</span>
+<span aria-hidden="true" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column"><span class="title-medium">{{r.a}}<mark class="n6-hl">{{r.b}}</mark>{{r.c}}</span><span class="body-medium" style="color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.s}}</span></span>
+</button>
+</sc-for>
+</sc-for>
+</div>
+</div>
+<div style="flex-grow: 1; min-width: 0; position: relative; background: var(--surface); margin-top: 8px; border-left: 1px solid var(--outline-variant)">
+<div style="height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+<span class="n6-av title-medium" aria-hidden="true" style="background: var(--id-5-container); color: var(--on-id-5-container)">S</span>
+<span style="display: flex; flex-direction: column"><span class="title-medium">Sam K.</span><span class="body-small" style="color: var(--on-surface-variant)">Nearby</span></span>
+</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div class="body-large" style="align-self: flex-start; max-width: 60%; padding: 10px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-container-high)">Are you still at the camp?</div>
+<div class="body-large" style="align-self: flex-end; max-width: 60%; padding: 10px 14px; border-radius: 20px 20px 6px 20px; background: var(--primary-container); color: var(--on-primary-container)">Yes, until tomorrow morning.</div>
+<div class="body-large" style="align-self: flex-start; max-width: 60%; padding: 10px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-container-high)">Battery at 40%. I stay near the tent.</div>
+</div>
+</div>
+</div>
+<figcaption style="width: 1280px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Wide window, 1200 dp and up: WideNavigationRailExpanded, two panes, search open</span><span class="body-medium" style="color: var(--on-surface-variant)">From 840 dp the list and the chat sit side by side (ChildPanelsMode.DUAL, unchanged). From 1200 dp the rail shows labels and an extended New chat. Search opens inside the list pane only, as a compact field with no filter chips; the chat pane stays. Opening a result shows it in the chat pane and keeps search open.</span></figcaption>
+</figure>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 8px; max-width: 2000px">
+<h2 class="headline-small" style="margin: 0 0 8px">Which layout when</h2>
+<sc-for list="{{spec}}" as="s" hint-placeholder-count="7">
+<div class="n6-tb" style="grid-template-columns: 340px minmax(0, 1fr)"><span class="title-small">{{s.k}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3320,"height":2240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = [['chats', 'Chats', 'chat'], ['people', 'People', 'person'], ['outbox', 'Outbox', 'outbox'], ['settings', 'Settings', 'settings']];
+    const items = (sel) => T.map(([id, label, icon]) => {
+      const on = id === sel;
+      return { label, icon, selected: String(on), aria: id === 'outbox' ? 'Outbox, 1 failed' : label, badge: id === 'outbox',
+        bg: on ? 'var(--secondary-container)' : 'transparent', fg: on ? 'var(--on-secondary-container)' : 'var(--on-surface-variant)',
+        iconCls: 'n6i' + (on ? ' f' : ''), bubbles: id === 'chats', glyph: id !== 'chats', cbCls: 'n6-cb' + (on ? ' f' : ''), labelCls: on ? 'emphasized-label-medium' : 'label-medium', wideLabelCls: on ? 'emphasized-label-large' : 'label-large' };
+    });
+    const id = (n) => ({ avBg: 'var(--id-' + n + '-container)', avFg: 'var(--on-id-' + n + '-container)' });
+    const row = (i, n, s, t, k) => Object.assign({ i, n, s, t, aria: n + ', ' + s }, id(k));
+    const hl = (i, a, b, c, s, k, cur) => Object.assign({ i, a, b, c, s, aria: a + b + c + ', ' + s, bg: cur ? 'var(--secondary-container)' : 'transparent' }, id(k));
+    return {
+      rail: items('chats'), railPeople: items('people'), wide: items('chats'),
+      list4: [row('M', 'Mariam Beridze', 'See you at the north gate at 18:00', '14:32', 0), row('S', 'Sam K.', 'Battery at 40%. I stay near the tent.', '14:10', 5), row('C', 'Camp B', 'Ana: Water point moved, same place as yesterday', '13:58', 6), row('L', 'Levan', 'Queued: Did you get the map photo?', '12:40', 2)],
+      people: [row('A', 'Ana', 'Nearby, verified', '', 4), row('G', 'Giorgi', 'Seen 2 h ago', '', 7), row('L', 'Levan', 'Out of range', '', 2), row('M', 'Mariam Beridze', 'Nearby, verified', '', 0), row('N', 'Nino', 'Seen yesterday', '', 3), row('S', 'Salome', 'Via 2 hops', '', 1), row('S', 'Sam K.', 'Nearby', '', 5), row('T', 'Tamar', 'Seen 3 days ago', '', 4)],
+      res: [
+        { title: 'Chats', rows: [hl('S', '', 'Sa', 'm K.', 'Battery at 40%. I stay near the tent.', 5, true)] },
+        { title: 'People', rows: [hl('S', '', 'Sa', 'lome', 'Via 2 hops', 1), hl('S', '', 'Sa', 'm K.', 'Nearby', 5)] },
+        { title: 'Messages', rows: [hl('C', 'Camp B', '', '', 'Ana: Water point moved, same place as yesterday', 6), hl('H', 'Hike crew', '', '', 'Salome: I will bring the stove', 1)] }
+      ],
+      spec: [
+        { k: 'Width under 600 dp', v: 'navigationSuiteType = ShortNavigationBarCompact: the floating bar (our own), stock suite set to None. Boards N1 to N3.' },
+        { k: 'Height under 480 dp (phone sideways)', v: 'Stock gives ShortNavigationBarMedium. We map it to WideNavigationRailCollapsed: a bar would take 15 % of the height, the rail takes width that is spare sideways.' },
+        { k: 'Width 600 to 839 dp', v: 'WideNavigationRailCollapsed, one pane. New chat is the rail’s primaryActionContent (FAB), not a button over the list.' },
+        { k: 'Width 840 to 1199 dp', v: 'Collapsed rail, two panes (ChildPanelsMode.DUAL, the existing 840 dp rule).' },
+        { k: 'Width 1200 dp and up', v: 'WideNavigationRailExpanded: labels beside icons, extended New chat. Two panes. A rail menu button to collapse it is left out on purpose: four tabs fit.' },
+        { k: 'Rail motion', v: 'Stock NavigationSuiteItem with icon = AnimatedTabIcon, so the icon motion is the same everywhere. The stock indicator grows from the centre; a sliding rail indicator that reuses the bar’s spring is a later option, not needed for the first release.' },
+        { k: 'Details only (a chat open on a phone)', v: 'As today: the navigation is hidden when only the details pane shows. For the floating bar that is FloatingTabBarState.hide(), for the rail the stock state.hide().' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

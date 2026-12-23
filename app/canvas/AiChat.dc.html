@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assistant chat with model controls and tools</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.ac-bub{all:unset;box-sizing:border-box;max-width:300px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.ac-bub:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-chip{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:2px 8px;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface-variant)}
+.ac-thought{all:unset;box-sizing:border-box;min-height:40px;padding:6px 8px 6px 10px;display:flex;align-items:center;gap:6px;border-radius:var(--corner-medium);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;align-self:stretch}
+.ac-thought:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-fchip{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--corner-small);border:1px solid var(--outline-variant);background:var(--surface-container-high);color:var(--on-surface-variant);cursor:pointer;position:relative;box-shadow:var(--elevation-level1)}
+.ac-fchip::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.ac-fchip[aria-checked="true"]{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.ac-fchip[aria-disabled="true"]{cursor:default}
+.ac-fchip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-row{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:8px 24px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.ac-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.ac-row[aria-disabled="true"]{cursor:default}
+.ac-opt{box-sizing:border-box;width:100%;padding:8px 24px;display:flex;flex-direction:column;gap:8px}
+.ac-lab{display:flex;align-items:center;gap:8px}
+.ac-tone{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;position:relative}
+.ac-tone::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.ac-tone:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-sign{width:220px;height:150px;box-sizing:border-box;border-radius:var(--corner-large);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center}
+.ac-plank{width:170px;box-sizing:border-box;padding:10px 12px;border-radius:6px;background:#a8743f;color:#fff8ee;font-family:"Roboto Mono",monospace;font-size:13px;line-height:18px;font-weight:500;box-shadow:0 2px 0 #6b4521;display:flex;flex-direction:column;gap:4px}
+.ac-thumb{width:64px;height:64px;flex:none;border-radius:var(--corner-medium);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center;position:relative}
+.ac-thumb>span.pl{width:44px;height:22px;border-radius:3px;background:#a8743f}
+.ac-x{position:absolute;right:-6px;top:-6px}
+.ac-sug{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);background:var(--surface-container-high);border:1px solid var(--outline-variant);color:var(--on-surface);cursor:pointer;box-shadow:var(--elevation-level1)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+
+<div class="fb-bar" style="top: {{insetTop}}">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to chats" on-click="{{goBack}}"></x-import></span>
+<button type="button" class="fb-pill" aria-label="{{headAria}}" aria-haspopup="dialog" onClick="{{openModels}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i20" data-fill="">neurology</span></span>
+<span style="min-width: 0; flex-grow: 1; display: flex; flex-direction: column" aria-hidden="true">
+<span class="title-small lt-trunc">Assistant</span>
+<span class="body-small" style="display: flex; align-items: center; gap: 2px; color: var(--on-surface-variant); white-space: nowrap; min-width: 0"><span class="lt-trunc">{{headSub}}</span><span class="m3e-icon i16">arrow_drop_down</span></span>
+</span>
+</button>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="tune" aria-label="Answer settings" aria-haspopup="dialog" on-click="{{openOptions}}"></x-import></span>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="more_vert" aria-label="More options" aria-haspopup="menu" on-click="{{openMenu}}"></x-import></span>
+</div>
+
+<div class="ch-list" style="flex-grow: 1; min-height: 0; overflow: hidden; box-sizing: border-box; padding: {{listPad}}; display: flex; flex-direction: column; justify-content: flex-end">
+<div class="ch-wall" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<sc-for list="{{msgs}}" as="x" hint-placeholder-count="5">
+<sc-if value="{{x.sys}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: {{x.mt}}; align-self: center; display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)"><span class="m3e-icon i16" aria-hidden="true">{{x.icon}}</span><span class="label-medium">{{x.text}}</span></div>
+</sc-if>
+<sc-if value="{{x.dots}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-label="{{x.aria}}" style="margin-top: {{x.mt}}; align-self: flex-start; display: flex; flex-direction: column; gap: 4px">
+<span style="box-sizing: border-box; min-height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 6px; border-radius: 16px 16px 16px 4px; background: var(--surface-container-high)" aria-hidden="true"><span class="m3e-icon i16" style="color: var(--on-surface-variant)">{{x.dotIcon}}</span><span class="label-medium" style="color: var(--on-surface-variant)">{{x.note}}</span></span>
+</div>
+</sc-if>
+<sc-if value="{{x.photo}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: {{x.mt}}; align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+<div class="ac-sign" role="img" aria-label="Your photo: a wooden trail sign"><div class="ac-plank" aria-hidden="true"><span>← CAMP B 2.4 km</span><span>↑ WATER 600 m</span><span style="opacity: 0.35">▒▒▒ ▒▒ ▒▒▒▒</span></div></div>
+<span class="label-small" style="color: var(--on-surface-variant)">{{x.time}}</span>
+</div>
+</sc-if>
+<sc-if value="{{x.bubble}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: {{x.mt}}; align-self: {{x.align}}; display: flex; flex-direction: column; align-items: {{x.align}}; gap: 2px">
+<button type="button" class="ac-bub" aria-label="{{x.aria}}" onPointerDown="{{x.lpStart}}" onPointerUp="{{lpEnd}}" onPointerLeave="{{lpEnd}}" onContextMenu="{{x.ctx}}" onClick="{{x.tap}}" style="border-radius: {{x.radius}}; background: {{x.bg}}; color: {{x.fg}}">
+<sc-if value="{{x.ai}}" hint-placeholder-val="{{ false }}"><span class="ac-chip label-medium" aria-hidden="true"><span class="m3e-icon i16">auto_awesome</span>{{x.label}}</span></sc-if>
+<sc-if value="{{x.thoughtOn}}" hint-placeholder-val="{{ false }}"><span class="ac-thought" aria-hidden="true"><span class="m3e-icon i20">psychology</span><span class="label-large" style="flex-grow: 1">{{x.thoughtT}}</span><span class="m3e-icon i20">{{x.thoughtI}}</span></span></sc-if>
+<sc-if value="{{x.thoughtOpen}}" hint-placeholder-val="{{ false }}"><span class="body-medium" aria-hidden="true" style="padding: 4px 0 4px 12px; border-left: 2px solid var(--outline-variant); color: var(--on-surface-variant); white-space: pre-line">{{x.thought}}</span></sc-if>
+<span class="body-large ch-txt" aria-hidden="true" style="white-space: pre-line">{{x.text}}</span>
+<span class="label-small" aria-hidden="true" style="align-self: flex-end; opacity: 0.8">{{x.time}}</span>
+</button>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: {{composerBottom}}; z-index: 3; box-sizing: border-box; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{chipsOn}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Answer options" style="display: flex; gap: 8px; padding: 0 4px; flex-wrap: wrap">
+<sc-if value="{{thinkChip}}" hint-placeholder-val="{{ true }}"><button type="button" class="ac-fchip label-large" role="switch" aria-checked="{{thinkChecked}}" aria-label="Think before answering. {{thinkHint}}" onClick="{{toggleThink}}"><span class="m3e-icon i20" aria-hidden="true">{{thinkIcon}}</span>Think</button></sc-if>
+<sc-if value="{{alwaysChip}}" hint-placeholder-val="{{ false }}"><span class="ac-fchip label-large" role="switch" aria-checked="true" aria-disabled="true" aria-label="This model always thinks before it answers"><span class="m3e-icon i20" aria-hidden="true">lock</span>Always thinks</span></sc-if>
+<button type="button" class="ac-fchip label-large" aria-haspopup="dialog" aria-label="Answer style: {{styleLabel}}. Open answer settings" onClick="{{openOptions}}"><span class="m3e-icon i20" aria-hidden="true">tune</span>{{styleLabel}}</button>
+</div>
+</sc-if>
+<div class="fb-bar fb-bottom" style="position: static; padding: 0; align-items: flex-end">
+<div class="fb-field">
+<span data-proto-local="" onClick="{{photoTap}}" style="display: inline-flex"><x-import component-from-global-scope="M3E.IconButton" size="s" icon="add_photo_alternate" aria-label="{{photoLabel}}"></x-import></span>
+<div class="fb-in">
+<sc-if value="{{attached}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; padding: 4px 0 6px"><span class="ac-thumb" role="img" aria-label="Photo to ask about: trail sign"><span class="pl" aria-hidden="true"></span><span class="ac-x"><x-import component-from-global-scope="M3E.IconButton" variant="filled" size="xs" icon="close" aria-label="Remove photo" on-click="{{removePhoto}}"></x-import></span></span><span class="body-small" style="align-self: flex-end; color: var(--on-surface-variant)">Stays on this phone</span></div>
+</sc-if>
+<label for="ac-msg" class="sr">Question for the assistant</label>
+<textarea id="ac-msg" class="body-large fb-ta" rows="1" placeholder="Ask the assistant">{{draft}}</textarea>
+</div>
+</div>
+<sc-if value="{{stopOn}}" hint-placeholder-val="{{ false }}"><span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="filled" size="s" icon="stop" aria-label="Stop the answer" on-click="{{stopTap}}"></x-import></span></sc-if>
+<sc-if value="{{sendOn}}" hint-placeholder-val="{{ true }}"><span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="filled" size="s" icon="send" aria-label="Send to the assistant" on-click="{{sendTap}}"></x-import></span></sc-if>
+</div>
+</div>
+
+<sc-if value="{{snack.show}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{snackBottom}}; z-index: 6; min-height: 48px; box-sizing: border-box; padding: 6px 8px 6px 16px; display: flex; align-items: center; gap: 8px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium" style="flex-grow: 1; padding: 8px 0">{{snack.text}}</span><sc-if value="{{snack.act}}" hint-placeholder-val="{{ false }}"><button type="button" class="label-large" onClick="{{snack.go}}" style="all: unset; min-height: 48px; padding: 0 12px; display: flex; align-items: center; color: var(--inverse-primary); cursor: pointer">{{snack.actLabel}}</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close menu" onClick="{{closeOv}}" style="all: unset; position: absolute; inset: 0; z-index: 7"></button>
+<div role="menu" aria-label="Assistant options" class="anim-menu" style="transform-origin: top right; position: absolute; right: 8px; top: {{menuTop}}; z-index: 8; min-width: 248px; padding: 8px 0; border-radius: var(--corner-large); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<sc-for list="{{menu}}" as="it" hint-placeholder-count="3"><button type="button" role="menuitem" class="mm-item" style="color: {{it.color}}" onClick="{{it.pick}}"><span class="m3e-icon i24" aria-hidden="true">{{it.icon}}</span><span class="body-large">{{it.label}}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{modelsOn}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="mm-scrim anim-scrim" aria-label="Close model list" onClick="{{closeOv}}" style="z-index: 7"></button>
+<div role="dialog" aria-modal="true" aria-label="Choose a model" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1)">
+<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<h2 class="headline-small" style="margin: 0; padding: 0 24px 4px">Model</h2>
+<p class="body-medium" style="margin: 0; padding: 0 24px 8px; color: var(--on-surface-variant)">All run only on this phone. Switching keeps this chat.</p>
+<div role="radiogroup" aria-label="Models">
+<sc-for list="{{models}}" as="r" hint-placeholder-count="5">
+<button type="button" class="ac-row" role="radio" aria-checked="{{r.checked}}" aria-label="{{r.aria}}" onClick="{{r.pick}}">
+<dc-import name="ProviderMark" provider="{{r.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px" aria-hidden="true"><span class="body-large">{{r.name}}</span><span class="body-small" style="color: var(--on-surface-variant)">{{r.caps}}</span><span class="body-small" style="color: {{r.subColor}}">{{r.sub}}</span></span>
+<sc-if value="{{r.ready}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i24" aria-hidden="true" data-fill="{{r.fill}}" style="color: {{r.radioColor}}">{{r.radio}}</span></sc-if>
+<sc-if value="{{r.dl}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--primary)">download</span></sc-if><sc-if value="{{r.wait}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">wifi_find</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="padding: 8px 16px 0; display: flex; justify-content: flex-end"><x-import component-from-global-scope="M3E.Button" variant="text" size="s" icon="settings" on-click="{{goSettings}}">Manage models</x-import></div>
+</div>
+</sc-if>
+
+<sc-if value="{{dlOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 9; background: var(--scrim); opacity: 0.32"></div>
+<div role="alertdialog" aria-modal="true" aria-label="Download {{dl.name}}?" class="anim-menu" style="position: absolute; left: 32px; right: 32px; top: 250px; z-index: 10; box-sizing: border-box; padding: 24px; border-radius: var(--corner-extra-large); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: center"><dc-import name="ProviderMark" provider="{{dl.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import></span>
+<h2 class="headline-small" style="margin: 0; text-align: center">Download {{dl.name}}?</h2>
+<p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{dl.body}}</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px"><x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{dlCancel}}">Cancel</x-import><x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{dlGo}}">Download on Wi-Fi</x-import></div>
+</div>
+</sc-if>
+
+<sc-if value="{{optsOn}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="mm-scrim anim-scrim" aria-label="Close answer settings" onClick="{{closeOv}}" style="z-index: 7"></button>
+<div role="dialog" aria-modal="true" aria-label="Answer settings" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1); max-height: 800px; overflow-y: auto">
+<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<h2 class="headline-small" style="margin: 0; padding: 0 24px 4px">Answer settings</h2>
+<p class="body-medium" style="margin: 0; padding: 0 24px 8px; display: flex; align-items: center; gap: 8px; color: var(--on-surface-variant)"><dc-import name="ProviderMark" provider="{{m.prov}}" size="24px" theme="{{theme}}" hint-size="24px,24px"></dc-import><span>For {{m.name}}. New answers use them.</span></p>
+<sc-if value="{{opt.thinkToggle}}" hint-placeholder-val="{{ true }}">
+<label class="ac-row" style="min-height: 72px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">psychology</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">Think before answering</span><span class="body-medium" style="color: var(--on-surface-variant)">Slower. Better for sums, plans and steps.</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{thinkOn}}" aria-label="Think before answering" on-change="{{toggleThink}}"></x-import></label>
+</sc-if>
+<sc-if value="{{opt.thinkFixed}}" hint-placeholder-val="{{ false }}">
+<div class="ac-row" role="note" aria-disabled="true" style="min-height: 72px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{opt.fixedIcon}}</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">{{opt.fixedT}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{opt.fixedB}}</span></span></div>
+</sc-if>
+<div class="ac-opt"><span class="ac-lab body-large"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">palette</span>Style</span><x-import component-from-global-scope="M3E.ButtonGroup" variant="connected" size="s" options="{{styleOpts}}" value="{{style}}" required="{{yes}}" aria-label="Answer style" on-change="{{onStyle}}"></x-import></div>
+<div class="ac-opt"><span class="ac-lab body-large"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">short_text</span>Answer length</span><x-import component-from-global-scope="M3E.ButtonGroup" variant="connected" size="s" options="{{lenOpts}}" value="{{len}}" required="{{yes}}" aria-label="Answer length" on-change="{{onLen}}"></x-import></div>
+<button type="button" class="ac-row" aria-expanded="{{advOpen}}" onClick="{{toggleAdv}}" style="min-height: 56px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">science</span><span class="body-large" style="flex-grow: 1">Advanced</span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{advIcon}}</span></button>
+<sc-if value="{{advOn}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{sliders}}" as="s" hint-placeholder-count="3">
+<div class="ac-opt" style="gap: 0"><span style="display: flex; align-items: baseline; gap: 8px"><span class="body-large" style="flex-grow: 1">{{s.label}}</span><span class="label-large" style="color: var(--on-surface-variant)">{{s.shown}}</span></span><span class="body-small" style="color: var(--on-surface-variant)">{{s.hint}}</span><x-import component-from-global-scope="M3E.Slider" min="{{s.min}}" max="{{s.max}}" step="{{s.step}}" value="{{s.value}}" width="340" aria-label="{{s.label}}" on-change="{{s.set}}"></x-import></div>
+</sc-for>
+<sc-if value="{{opt.greedy}}" hint-placeholder-val="{{ false }}">
+<label class="ac-row" style="min-height: 64px"><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">Always pick the likeliest words</span><span class="body-medium" style="color: var(--on-surface-variant)">Same answer every time. Turns off Temperature.</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{greedyOn}}" aria-label="Always pick the likeliest words" on-change="{{toggleGreedy}}"></x-import></label>
+</sc-if>
+<p class="body-small" style="margin: 0; padding: 4px 24px 0; color: var(--on-surface-variant)">{{opt.rt}}</p>
+</sc-if>
+<div style="padding: 12px 16px 0; display: flex; justify-content: flex-end; gap: 8px"><x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{resetOpts}}">Reset</x-import><x-import component-from-global-scope="M3E.Button" variant="filled" size="s" on-click="{{closeOv}}">Done</x-import></div>
+</div>
+</sc-if>
+
+<sc-if value="{{toolsOn}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="mm-scrim anim-scrim" aria-label="Close tools" onClick="{{closeOv}}" style="z-index: 7"></button>
+<div role="dialog" aria-modal="true" aria-label="Do more with this message" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1)">
+<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<h2 class="headline-small" style="margin: 0; padding: 0 24px 4px">Do more with this message</h2>
+<p class="body-medium lt-trunc" style="margin: 0; padding: 0 24px 8px; color: var(--on-surface-variant)">“{{toolText}}”</p>
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="5">
+<button type="button" class="ac-row" style="min-height: 56px" aria-label="{{t.aria}}" onClick="{{t.pick}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{t.icon}}</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">{{t.label}}</span><sc-if value="{{t.sub}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="color: var(--on-surface-variant)">{{t.sub}}</span></sc-if></span></button>
+</sc-for>
+<div role="group" aria-label="Rewrite in another tone" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 24px 8px 64px">
+<sc-for list="{{tones}}" as="t" hint-placeholder-count="3"><button type="button" class="ac-tone label-large" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<p class="body-small" style="margin: 0; padding: 4px 24px 0; display: flex; gap: 8px; color: var(--on-surface-variant)"><span class="m3e-icon i16" aria-hidden="true">smartphone</span>Runs on this phone with {{m.name}}. Nothing is sent.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav": {"editor": null, "tsType": "(k: string) => void"}, "theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "platform": {"editor": "enum", "options": ["android", "ios"], "default": "android"}, "textScale": {"editor": "enum", "options": ["100", "a200", "ax5"], "default": "100"}, "state": {"editor": "enum", "options": ["chat", "writing", "models", "download", "options", "options-builtin", "thinking", "thinking-open", "always-thinks", "photo", "photo-answer", "photo-text-only", "tools", "tool-result"], "default": "chat"}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Pass 10 (Dec 15): the assistant chat with a model switcher, a thinking switch, answer settings and message tools.
+    // Only controls the runtimes really have (see the note on the board):
+    //   Apple Foundation Models: temperature, sampling (likeliest word / random top-k or top-p), maximumResponseTokens. Text only. No thinking switch.
+    //   ML Kit GenAI Prompt API (Gemini Nano): temperature, topK, topP, seed, maxOutputTokens; photos in, up to 10. About 4,000 tokens of context. No thinking switch.
+    //   LiteRT-LM (Gemma 4 E2B): text, photo and audio in; thinking on or off with the <|think|> token; model card default temperature 1.0, top_p 0.95, top_k 64.
+    //   llama.cpp (Qwen3 4B, Ministral 3 3B, DeepSeek R1 Distill): temperature, top_k, top_p, max tokens. Qwen3: enable_thinking or /no_think. DeepSeek R1 always thinks.
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const theme = this.props.theme ?? 'light';
+    const S = this.state || {};
+    const ps = this.props.state ?? 'chat';
+    const local = () => { if (this.props.onNav) this.props.onNav('local'); };
+    const nav = (k) => () => { if (this.props.onNav) this.props.onNav(k); };
+    const set = (o) => { local(); this.setState(o); };
+    const BI = ios ? 'Apple Intelligence' : 'Gemini Nano';
+    // Catalogue. Sizes with "about" are my estimates for 4-bit files (not checked on a phone).
+    const CAT = {
+      builtin: { prov: ios ? 'apple' : 'gemini', name: BI, caps: ios ? 'Text' : 'Text · Photos', sub: 'Built into this phone', photo: !ios, think: 'none', rt: ios ? 'Apple Foundation Models. It also takes top-k or top-p; hidden here to keep it simple.' : 'ML Kit GenAI (Gemini Nano). About 4,000 words of memory for the whole chat.',
+        sliders: ios ? ['temp'] : ['temp', 'topk', 'topp'], greedy: ios, def: { temp: 0.7, topk: 16, topp: 0.95 } },
+      gemma: { prov: 'gemma', name: 'Gemma 4 E2B', caps: 'Text · Photos · Voice · Thinking', sub: '2.58 GB · Apache-2.0', photo: true, think: 'toggle', rt: 'LiteRT-LM. Defaults from the Gemma 4 model card.', sliders: ['temp', 'topk', 'topp'], def: { temp: 1.0, topk: 64, topp: 0.95 } },
+      qwen: { prov: 'qwen', name: 'Qwen3 4B', caps: 'Text · Thinking', sub: 'About 2.5 GB · Apache-2.0', photo: false, think: 'toggle', rt: 'llama.cpp. Qwen3 card: 0.7 and top-p 0.8 without thinking, 0.6 and 0.95 with it.', sliders: ['temp', 'topk', 'topp'], def: { temp: 0.7, topk: 20, topp: 0.8 } },
+      mistral: { prov: 'mistral', name: 'Ministral 3 3B', caps: 'Text · Photos', sub: 'About 2.5 GB · Apache-2.0', photo: true, think: 'none', noThinkWhy: 'Mistral ships thinking as a separate download, Ministral 3 3B Reasoning.', rt: 'llama.cpp, photos through its vision add-on. Defaults not checked.', sliders: ['temp', 'topk', 'topp'], def: { temp: 0.7, topk: 40, topp: 0.95 } },
+      deepseek: { prov: 'deepseek', name: 'DeepSeek R1 Distill 1.5B', caps: 'Text · Always thinks', sub: 'About 1.1 GB · MIT', photo: false, think: 'always', rt: 'llama.cpp. DeepSeek suggests temperature 0.6.', sliders: ['temp', 'topp'], def: { temp: 0.6, topk: 40, topp: 0.95 } }
+    };
+    const ORDER = ['builtin', 'gemma', 'qwen', 'mistral', 'deepseek'];
+    const init = {
+      chat: {}, writing: { writing: true }, paused: { paused: true }, models: { ov: 'models' }, download: { ov: 'models', dlAsk: 'mistral' },
+      options: { ov: 'options', adv: true }, 'options-builtin': { ov: 'options', adv: true, model: 'builtin' },
+      thinking: { think: true, asked: 'water' }, 'thinking-open': { think: true, asked: 'water', open: true },
+      'always-thinks': { model: 'deepseek', asked: 'water', open: false, extraDl: true },
+      photo: { attached: true, draft: 'What does the sign say?' }, 'photo-answer': { photoSent: true },
+      'photo-text-only': { model: 'qwen', snack: 'textonly' }, tools: { ov: 'tools' }, 'tool-result': { result: 'translate' }
+    }[ps] || {};
+    const g = (k, d) => (k in S ? S[k] : (k in init ? init[k] : d));
+    const model = g('model', 'gemma');
+    const m = CAT[model];
+    const think = m.think === 'always' ? true : m.think === 'none' ? false : !!g('think', false);
+    const ov = g('ov', '');
+    const downloaded = ['builtin', 'gemma', 'qwen'].concat(g('extraDl', false) ? ['deepseek'] : []);
+    const opts = Object.assign({}, m.def, (g('vals', {})[model]) || {});
+    const style = g('style', 'balanced');
+    const len = g('len', 'medium');
+    const greedy = !!g('greedy', false);
+    const adv = !!g('adv', false);
+    const asked = g('asked', '');
+    const open = !!g('open', false);
+    const photoSent = !!g('photoSent', false);
+    const result = g('result', '');
+    const writing = !!g('writing', false);
+    const paused = !!g('paused', false);
+    const label = 'AI · ' + m.name;
+
+    // Messages
+    const V = 'var(--on-surface-variant)';
+    const list = [{ sys: true, icon: 'smartphone', text: 'Runs only on this phone. Answers can be wrong.' }];
+    list.push({ out: true, text: 'What goes in a first aid kit for 4 people on a 3-day hike?', time: '14:20' });
+    const a1 = 'Bandages and gauze, tape, antiseptic wipes, blister plasters, pain relief, tweezers, gloves and an emergency blanket. Add your own medicines and check the dates.';
+    list.push({ ai: true, text: a1, time: '14:20', tool: true });
+    const RES = {
+      translate: ['Translated to Russian', 'Бинты и марля, пластырь, антисептические салфетки, пластыри от мозолей, обезболивающее, пинцет, перчатки и спасательное одеяло. Добавьте свои лекарства и проверьте сроки годности.'],
+      shorter: ['Shorter', 'Bandages, tape, wipes, blister plasters, painkillers, tweezers, gloves, a space blanket and your own medicines.'],
+      summary: ['Summary', 'A small kit for 4: dressings, cleaning, pain relief, tools and a blanket. Bring your own medicines.'],
+      proofread: ['Checked spelling and grammar', 'No mistakes found.'],
+      friendly: ['Friendlier', 'You’ll want bandages and gauze, tape, antiseptic wipes, blister plasters, pain relief, tweezers, gloves and an emergency blanket. Don’t forget your own medicines, and check the dates!'],
+      formal: ['More formal', 'The kit should contain bandages and gauze, adhesive tape, antiseptic wipes, blister plasters, pain relief, tweezers, gloves and an emergency blanket. Personal medicines should be added and their expiry dates checked.'],
+      simple: ['Simpler', 'Take bandages, tape, wipes, blister plasters, pain pills, tweezers, gloves and a warm foil blanket. Add your own pills. Check the dates.']
+    };
+    if (asked === 'water') {
+      list.push({ out: true, text: 'We have 3 L of water for 4 people and 10 km to the next spring. Is that enough?', time: '14:31' });
+      list.push({ ai: true, text: 'Not quite. 10 km is about 3 hours of walking, and each person needs about 0.5 L an hour, so plan on 6 L. Fill up before you leave or carry a filter.', time: '14:31',
+        thought: true, thoughtT: model === 'deepseek' ? 'Thought for 12 s' : 'Thought for 7 s',
+        thoughtText: '10 km at about 3.5 km/h is close to 3 hours.\n4 people × 3 h × 0.5 L = 6 L.\nThey have 3 L, so they are short by about 3 L.\nMention refilling or a filter.' });
+    } else if (!photoSent) {
+      list.push({ out: true, text: 'How do I treat a blister on the trail?', time: '14:31' });
+      if (paused) list.push({ sys: true, icon: 'device_thermostat', text: 'Paused at 14:31. The phone is too warm.' });
+      else if (writing) list.push({ dots: true, note: think ? 'Thinking on this phone…' : 'Writing on this phone…', dotIcon: think ? 'psychology' : 'edit' });
+      else list.push({ ai: true, text: 'Keep it closed if you can. Clean around it, cover it with a blister plaster and change wet socks.', time: '14:31' });
+    }
+    if (photoSent) {
+      list.push({ photo: true, time: '14:33' });
+      list.push({ out: true, text: 'What does the sign say?', time: '14:33' });
+      list.push({ ai: true, text: 'It says “Camp B 2.4 km” to the left and “Water 600 m” straight on. The bottom line is worn and I can’t read it.', time: '14:33' });
+    }
+    if (result && RES[result]) list.push({ ai: true, label: RES[result][0] + ' · ' + m.name, text: RES[result][1], time: '14:34' });
+    const msgs = list.map((o, i) => {
+      const p = list[i - 1];
+      const mt = i === 0 ? '0px' : (p && !p.sys && !o.sys && !!p.out === !!o.out && !p.photo && !o.photo ? '2px' : '8px');
+      if (o.sys) return { sys: true, icon: o.icon, text: o.text, mt };
+      if (o.dots) return { dots: true, note: o.note, dotIcon: o.dotIcon, aria: 'The assistant is ' + (think ? 'thinking' : 'writing'), mt };
+      if (o.photo) return { photo: true, time: o.time, mt };
+      const out = !!o.out;
+      const oThought = !!o.thought && think;
+      return {
+        bubble: true, mt, align: out ? 'flex-end' : 'flex-start', ai: !!o.ai, label: o.label || label, text: o.text, time: o.time,
+        radius: out ? '16px 16px 4px 16px' : '16px 16px 16px 4px', bg: out ? 'var(--primary-container)' : 'var(--surface-container-high)', fg: out ? 'var(--on-primary-container)' : 'var(--on-surface)',
+        thoughtOn: oThought, thoughtT: o.thoughtT, thoughtI: open ? 'expand_less' : 'expand_more', thoughtOpen: oThought && open, thought: o.thoughtText,
+        aria: (out ? 'You' : 'Assistant, AI answer from ' + m.name + ', can be wrong') + ': ' + (oThought ? o.thoughtT + (open ? '. Thoughts: ' + o.thoughtText.replace(/\n/g, ' ') + '. ' : ', double tap to show the thoughts. ') : '') + o.text + '. ' + o.time + '. Long press for more',
+        lpStart: () => { clearTimeout(this.lpT); this.lpDone = false; this.lpT = setTimeout(() => { this.lpDone = true; set({ ov: 'tools', toolT: o.text }); }, 450); },
+        ctx: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ ov: 'tools', toolT: o.text }); },
+        tap: () => { if (this.lpDone) { this.lpDone = false; return; } if (oThought) return set({ open: !open }); if (this.props.onNav) this.props.onNav('hint:Long press a message for more'); }
+      };
+    });
+
+    // Snack
+    const snackKey = g('snack', '');
+    const snack = snackKey === 'textonly' ? { show: true, text: m.name + ' reads text only. Gemma 4 E2B can read photos.', act: true, actLabel: 'Switch', go: () => set({ model: 'gemma', snack: '', attached: true, draft: 'What does the sign say?' }) }
+      : snackKey === 'dl' ? { show: true, text: 'Download starts on Wi-Fi. You can keep chatting.', act: false }
+      : snackKey === 'saved' ? { show: true, text: 'Saved to Saved messages', act: false }
+      : snackKey === 'copied' ? { show: true, text: 'Copied', act: false } : { show: false };
+    const flash = (k) => { set({ snack: k, ov: '' }); clearTimeout(this.snT); this.snT = setTimeout(() => this.setState({ snack: '' }), 2600); };
+
+    // Sliders
+    const SL = {
+      temp: ['Temperature', 'Low: steady and exact. High: more varied.', 0, 2, 0.1, (v) => v.toFixed(1)],
+      topk: ['Top-k', 'Picks each word from this many likely words.', 1, 100, 1, (v) => String(Math.round(v))],
+      topp: ['Top-p', 'Picks each word from the likeliest words that add up to this share.', 0.1, 1, 0.05, (v) => v.toFixed(2)]
+    };
+    const sliders = m.sliders.filter((k) => !(greedy && m.greedy)).map((k) => ({ label: SL[k][0], hint: SL[k][1], min: SL[k][2], max: SL[k][3], step: SL[k][4], value: opts[k], shown: SL[k][5](opts[k]),
+      set: (v) => { const all = Object.assign({}, g('vals', {})); all[model] = Object.assign({}, all[model] || {}, { [k]: Number(v) }); set({ vals: all }); } }));
+    const styleTemp = { precise: 0.2, balanced: null, creative: 1.2 };
+
+    const models = ORDER.map((k) => {
+      const c = CAT[k]; const on = k === model; const ready = downloaded.includes(k); const waiting = !ready && g('dlDone', []).includes(k);
+      return { prov: c.prov, name: c.name, caps: c.caps, sub: waiting ? 'Waits for Wi-Fi · ' + c.sub.replace('About ', 'about ') : (ready ? c.sub : c.sub + ' · tap to download'), subColor: V,
+        ready, dl: !ready && !waiting, wait: waiting, checked: String(on), radio: on ? 'radio_button_checked' : 'radio_button_unchecked', fill: on ? '' : undefined, radioColor: on ? 'var(--primary)' : V,
+        aria: c.name + '. ' + c.caps.replace(/ · /g, ', ') + '. ' + c.sub + (ready ? (on ? '. Selected' : '') : waiting ? '. Waiting for Wi-Fi to download' : '. Not downloaded. Double tap to download'),
+        pick: () => { if (waiting) return flash('dl'); if (!ready) return set({ dlAsk: k }); set({ model: k, ov: '', think: k === 'deepseek' ? true : g('think', false) }); } };
+    });
+    const dlK = g('dlAsk', '');
+    const dl = dlK ? { name: CAT[dlK].name, prov: CAT[dlK].prov, body: CAT[dlK].sub.replace('About', 'About') + '. Starts only on Wi-Fi and goes on in the background. Needs about 3 GB free. You can also get it from a friend nearby.' } : { name: '', prov: 'gemma', body: '' };
+
+    const tools = [
+      ['summarize', 'Summarise', '', 'summary'], ['short_text', 'Make shorter', '', 'shorter'], ['translate', 'Translate to Russian', 'Your app language', 'translate'],
+      ['spellcheck', 'Check spelling and grammar', '', 'proofread'], ['edit_note', 'Rewrite', 'Pick a tone below', ''],
+    ].map((t) => ({ icon: t[0], label: t[1], sub: t[2], aria: t[1] + (t[2] ? '. ' + t[2] : ''), pick: t[3] ? () => set({ ov: '', result: t[3] }) : () => {} }))
+      .concat([{ icon: 'content_copy', label: 'Copy', sub: '', aria: 'Copy', pick: () => flash('copied') }, { icon: 'bookmark', label: 'Save to Saved messages', sub: '', aria: 'Save to Saved messages', pick: () => flash('saved') }]);
+    const tones = [['Friendlier', 'friendly'], ['More formal', 'formal'], ['Simpler', 'simple']].map((t) => ({ label: t[0], pick: () => set({ ov: '', result: t[1] }) }));
+
+    const navInset = ios ? 34 : 24;
+    const chipsOn = true;
+    const compH = 64 + (g('attached', false) ? 76 : 0) + 40;
+    return {
+      theme, ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined, android: !ios, yes: true,
+      insetTop: ios ? '47px' : '24px', menuTop: ((ios ? 47 : 24) + 64) + 'px', sheetPad: ios ? '50px' : '48px',
+      listPad: ((ios ? 47 : 24) + 72) + 'px 16px ' + (navInset + compH + 8) + 'px', composerBottom: navInset + 'px', snackBottom: (navInset + compH + 8) + 'px',
+      m, msgs, headSub: paused ? 'Paused · phone too warm' : m.name + ' · on this phone', headAria: 'Assistant. Model: ' + m.name + (paused ? '. Paused, the phone is too warm' : ', on this phone') + '. Change model',
+      goBack: nav('back'), lpEnd: () => clearTimeout(this.lpT),
+      openModels: () => set({ ov: 'models', dlAsk: '' }), openOptions: () => set({ ov: 'options' }), openMenu: () => set({ ov: 'menu' }), closeOv: () => set({ ov: '', dlAsk: '' }),
+      menuOn: ov === 'menu', modelsOn: ov === 'models', optsOn: ov === 'options', toolsOn: ov === 'tools', dlOn: !!dlK && ov === 'models',
+      menu: [['settings', 'Assistant settings', 'settings:ai'], ['add_comment', 'New chat', 'np'], ['delete_sweep', 'Clear this chat', 'np', true]].map((x) => ({ icon: x[0], label: x[1], color: x[3] ? 'var(--error)' : 'var(--on-surface)', pick: () => { this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav(x[2]); } })),
+      models, dl, dlCancel: () => set({ dlAsk: '' }), dlGo: () => { const d = g('dlDone', []).concat([dlK]); set({ dlAsk: '', dlDone: d }); flash('dl'); },
+      goSettings: () => { this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('settings:ai'); },
+      chipsOn, thinkChip: m.think === 'toggle', alwaysChip: m.think === 'always', thinkChecked: String(think), thinkIcon: think ? 'check' : 'psychology',
+      thinkHint: think ? 'On. Slower, better for sums and plans' : 'Off', toggleThink: () => set({ think: !think }), thinkOn: think,
+      styleLabel: { precise: 'Precise', balanced: 'Balanced', creative: 'Creative' }[style],
+      opt: { thinkToggle: m.think === 'toggle', thinkFixed: m.think !== 'toggle',
+        fixedIcon: m.think === 'always' ? 'lock' : 'block', fixedT: m.think === 'always' ? 'Always thinks first' : 'No thinking mode',
+        fixedB: m.think === 'always' ? 'This model cannot answer without thinking. Answers take longer.' : (m.noThinkWhy || 'This model has no thinking mode. Pick Gemma 4 E2B or Qwen3 4B for it.'),
+        greedy: !!m.greedy, rt: m.rt },
+      styleOpts: [{ value: 'precise', label: 'Precise' }, { value: 'balanced', label: 'Balanced' }, { value: 'creative', label: 'Creative' }], style,
+      onStyle: (v) => { const all = Object.assign({}, g('vals', {})); const t = styleTemp[v]; all[model] = Object.assign({}, all[model] || {}, { temp: t == null ? m.def.temp : t }); set({ style: v, vals: all }); },
+      lenOpts: [{ value: 'short', label: 'Short' }, { value: 'medium', label: 'Medium' }, { value: 'long', label: 'Long' }], len, onLen: (v) => set({ len: v }),
+      advOpen: String(adv), advOn: adv, advIcon: adv ? 'expand_less' : 'expand_more', toggleAdv: () => set({ adv: !adv }),
+      sliders, greedyOn: greedy, toggleGreedy: () => set({ greedy: !greedy }),
+      resetOpts: () => { const all = Object.assign({}, g('vals', {})); delete all[model]; set({ vals: all, style: 'balanced', len: 'medium', greedy: false }); },
+      toolText: (g('toolT', a1)).slice(0, 60) + '…', tools, tones,
+      attached: !!g('attached', false), draft: g('draft', ''), removePhoto: () => set({ attached: false, draft: '' }),
+      photoLabel: m.photo ? 'Ask about a photo' : 'Ask about a photo. ' + m.name + ' reads text only',
+      photoTap: () => { if (!m.photo) { set({ snack: 'textonly' }); clearTimeout(this.snT); this.snT = setTimeout(() => this.setState({ snack: '' }), 4000); return; } set({ attached: true, draft: 'What does the sign say?' }); },
+      stopOn: writing, sendOn: !writing,
+      sendTap: () => {
+        if (g('attached', false)) return set({ attached: false, draft: '', photoSent: true, asked: '', result: '' });
+        set({ writing: true }); clearTimeout(this.wT); this.wT = setTimeout(() => this.setState({ writing: false }), 1600);
+      },
+      stopTap: () => set({ writing: false }),
+      snack
+    };
+  }
+}
+</script>
+</body>
+</html>

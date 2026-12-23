@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home – all states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 4480px; height: 2036px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Light">
+<h2 class="headline-small" style="margin: 0; height: 32px">Light</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Normal: network chip + search button</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="normal" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scrolled down: tab bar hidden</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="scrolled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Search in place: field in the tab bar, “sa” typed</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="search" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Tap status: network details (1-hop count)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="network" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Swipe: right = Pin, left = Archive</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="swipe" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Long press: multi-select (mute, delete)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="select" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Delete: snackbar with Undo</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="deleted" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Empty</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="empty" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">No peers (snackbar shows once)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="no-peers" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Error: Bluetooth off, 1 failed</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="error" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Dark">
+<h2 class="headline-small" style="margin: 0; height: 32px">Dark</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Normal: network chip + search button</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="normal" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scrolled down: tab bar hidden</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="scrolled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Search in place: field in the tab bar, “sa” typed</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="search" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Tap status: network details (1-hop count)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="network" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Swipe: right = Pin, left = Archive</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="swipe" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Long press: multi-select (mute, delete)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="select" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Delete: snackbar with Undo</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="deleted" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Empty</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="empty" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">No peers (snackbar shows once)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="no-peers" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Error: Bluetooth off, 1 failed</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="error" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4480,"height":2036}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

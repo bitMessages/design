@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accessibility: reduce motion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0} .tb{display:grid;gap:12px;align-items:start;padding:8px 0;border-top:1px solid var(--outline-variant)}</style>
+</helmet>
+<div data-theme="light" style="width: 1500px; height: 1950px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 24px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<h1 class="headline-medium" style="margin: 0">Accessibility 5: reduce motion</h1>
+<p class="body-large" style="margin: 0; max-width: 1300px; color: var(--on-surface-variant)">Trigger: iOS "Reduce Motion"; Android "Remove animations" (animator duration scale 0). The design system already drops to the standard motion scheme with prefers-reduced-motion; the spec asks for more: remove every non-essential animation. Essential = it shows a change of state that is not shown in another way. Fades are at most 100 to 150 ms and never bounce. Haptics stay on (wipe start, verification success, message failed).</p>
+<div style="display: flex; flex-direction: column"><div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr); border-top: none"><span class="label-large" style="color: var(--on-surface-variant)">Animation</span><span class="label-large" style="color: var(--on-surface-variant)">Where</span><span class="label-large" style="color: var(--on-surface-variant)">Default (M3E expressive scheme)</span><span class="label-large" style="color: var(--on-surface-variant)">With reduce motion on</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Button / IconButton press: corner morph</span><span class="body-medium">All buttons</span><span class="body-medium">Spatial spring, fast</span><span class="body-medium">No morph. State layer (pressed colour) only.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Toggle button shape swap (Favorite)</span><span class="body-medium">C7</span><span class="body-medium">Spatial spring</span><span class="body-medium">Instant shape and colour swap.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Icon FILL change (star, tab icon)</span><span class="body-medium">C7, floating tab bar</span><span class="body-medium">Effects, fast</span><span class="body-medium">Instant.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">FAB menu open / close, 30 ms stagger</span><span class="body-medium">C2</span><span class="body-medium">Spatial default + fade</span><span class="body-medium">Items appear together with a 100 ms fade. No movement, no stagger.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Tab bar glass pill slide and tab icon animation</span><span class="body-medium">All tabs</span><span class="body-medium">Spatial fast (page 6, N2)</span><span class="body-medium">Pill jumps, icons swap without motion (page 6, N5).</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Switch handle travel</span><span class="body-medium">C10</span><span class="body-medium">Spatial fast</span><span class="body-medium">Handle jumps to the end position.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Bottom sheet open (network, pairing)</span><span class="body-medium">C2, C13</span><span class="body-medium">Spatial default slide</span><span class="body-medium">100 ms fade, no slide.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Dialog open</span><span class="body-medium">C3, C10</span><span class="body-medium">Scale + fade</span><span class="body-medium">100 ms fade, no scale.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Snackbar in / out</span><span class="body-medium">C2</span><span class="body-medium">Slide + fade</span><span class="body-medium">Fade only.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Menu open (more, nickname)</span><span class="body-medium">C4, C5, C7</span><span class="body-medium">Scale from anchor</span><span class="body-medium">Instant, or 100 ms fade.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Screen push / pop</span><span class="body-medium">All</span><span class="body-medium">Shared axis X: 30 px move + fade (standard default spatial; effects for fades)</span><span class="body-medium">Crossfade 150 ms. iOS edge swipe follows the finger, no parallax.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Tab switch</span><span class="body-medium">Floating tab bar</span><span class="body-medium">Instant, no screen animation (as in the code)</span><span class="body-medium">Same. Nothing to reduce.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Message long press</span><span class="body-medium">C3, C4, C5</span><span class="body-medium">Scrim fade, bubble lift to 103% with level 3 shadow, reactions and menu scale in</span><span class="body-medium">Scrim and menu fade 150 ms; no lift.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Swipe to reply</span><span class="body-medium">C3</span><span class="body-medium">Bubble follows the finger; spring back on release</span><span class="body-medium">Follows the finger; jumps back on release.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Message sent</span><span class="body-medium">C3, C4</span><span class="body-medium">Bubble rises 48 px from the composer (expressive default spatial)</span><span class="body-medium">Fade 150 ms.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Status icon change</span><span class="body-medium">C3, C4</span><span class="body-medium">Fade in 150 ms</span><span class="body-medium">Instant.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Attachment sheet</span><span class="body-medium">C3, C4</span><span class="body-medium">Slide up (standard default spatial), scrim fade</span><span class="body-medium">Fade 150 ms.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Quote tap: highlight original</span><span class="body-medium">C3, C4</span><span class="body-medium">Scroll to the message; outline shows for 1 s</span><span class="body-medium">Jump without scroll animation; outline stays 1 s.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Title pill to header (Chat to Profile, Group to Members)</span><span class="body-medium">C3, C4, C7</span><span class="body-medium">Shared element: avatar and name move and grow (slow spatial); status fades out; content crossfades</span><span class="body-medium">One crossfade of 150 ms or less, both directions. Predictive back: the crossfade follows the gesture.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Swipe row reveal</span><span class="body-medium">C2</span><span class="body-medium">Follows finger, spring back</span><span class="body-medium">Follows the finger (user driven). Release: no spring, jumps to the end state.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">New message appears</span><span class="body-medium">C3, C4, C5</span><span class="body-medium">Slide up</span><span class="body-medium">Appears in place.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Mic to Send swap</span><span class="body-medium">C3</span><span class="body-medium">Icon crossfade</span><span class="body-medium">Instant swap.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Wipe hold: corner morph</span><span class="body-medium">C11</span><span class="body-medium">Spatial fast</span><span class="body-medium">Removed. The progress bar stays: it shows the state.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Wavy progress (transfer, wipe)</span><span class="body-medium">C3, C11</span><span class="body-medium">Wave travel</span><span class="body-medium">Flat linear bar.</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Loading indicator shape morph</span><span class="body-medium">C13 waiting</span><span class="body-medium">Looping morph</span><span class="body-medium">Static shape and the text "Pairing with Sam".</span></div>
+<div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Pull to refresh discovery</span><span class="body-medium">C2, C6</span><span class="body-medium">Stretch + bounce</span><span class="body-medium">Indicator shows without bounce.</span></div><div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Subpage small title appears on scroll</span><span class="body-medium">C10</span><span class="body-medium">Fade in, expressive fast effects</span><span class="body-medium">No change (fade only).</span></div><div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">Theme dialog, verify confirm dialog, fast-transfer dialog</span><span class="body-medium">C10, C7, C12</span><span class="body-medium">Scale and fade (menu motion)</span><span class="body-medium">Fade of 150 ms or less.</span></div><div class="tb" style="grid-template-columns: 330px 170px 280px minmax(0, 1fr)"><span class="body-medium">QR code time line (30 s)</span><span class="body-medium">C7 My QR code</span><span class="body-medium">Line shrinks, linear, restarts with each code</span><span class="body-medium">No change: it shows time left. No easing, nothing else moves.</span></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outbox</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain)">
+
+<h1 class="sr-h">Outbox</h1>
+
+<div style="position: absolute; left: 0; right: 0; top: {{listTop}}; bottom: {{listBottom}}; overflow: hidden; box-sizing: border-box; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="padding: 16px 0 4px; display: flex; flex-direction: column; gap: 4px">
+<h2 class="headline-small" style="margin: 0">{{summary}}</h2>
+<span class="body-medium" style="color: var(--on-surface-variant)">{{subline}}</span>
+</div>
+
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<x-import component-from-global-scope="M3E.Card" variant="outlined" aria-label="{{it.aria}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span class="title-medium" style="width: 40px; height: 40px; flex: none; border-radius: var(--corner-full); background: {{it.avBg}}; color: {{it.avFg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{it.initials}}</span>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span class="title-medium">{{it.name}}</span>
+<span class="body-medium" style="color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.preview}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="body-small" style="display: flex; align-items: center; gap: 6px; color: {{it.reasonColor}}"><span class="m3e-icon i20" aria-hidden="true">{{it.reasonIcon}}</span>{{it.reason}}</span>
+<sc-if value="{{it.prog}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="M3E.ProgressIndicator" type="linear" value="{{it.prog}}" width="{{progW}}" aria-hidden="true"></x-import></sc-if>
+<span class="body-small" style="display: flex; align-items: center; gap: 6px; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">{{it.timeIcon}}</span>{{it.left}}</span>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s">{{it.cancel}}</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="{{it.retryVariant}}" size="s" aria-label="{{it.retryAria}}">{{it.retry}}</x-import>
+</div>
+</div>
+</x-import>
+</sc-for>
+</div>
+
+<div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
+<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="outbox" mode="idle" badge="{{failedN}}" search="hidden" on-select="{{goTab}}" hint-size="352px,64px"></dc-import>
+</div>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","empty","no-peers","error"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const T = ios ? 47 : 24, Bm = ios ? 34 : 24;
+    const goTab = (v) => { if (this.props.onNav) this.props.onNav('tab:' + v); };
+    const state = this.props.state ?? 'normal';
+    const V = 'var(--on-surface-variant)';
+    const item = (o) => ({
+      name: o.name, initials: o.initials || o.name[0], preview: o.preview, prog: o.prog || 0, retryAria: o.retryAria || ((o.failed ? 'Send again to ' : 'Retry now to ') + o.name),
+      avBg: 'var(--id-' + o.av + '-container)', avFg: 'var(--on-id-' + o.av + '-container)',
+      reason: o.reason, reasonIcon: o.failed ? 'error' : o.reasonIcon, reasonColor: o.failed ? 'var(--error)' : V,
+      left: o.left, timeIcon: o.failed ? 'error' : 'outbox',
+      cancel: o.failed ? 'Delete' : 'Cancel',
+      retry: o.failed ? 'Send again' : 'Retry now',
+      retryVariant: o.failed ? 'filled' : 'tonal',
+      aria: (o.group ? 'Group message to ' : 'Message to ') + o.name + ': ' + o.preview + '. ' + o.reason + '. ' + o.left
+    });
+    const L = { name: 'Levan', av: 2, preview: 'Did you get the map photo?' };
+    const M = { name: 'Mariam Beridze', av: 0, preview: 'See you at the north gate at 18:00' };
+    const S = { name: 'Sam K.', av: 5, preview: 'Reply when you are back in range' };
+    const G = { name: 'Camp B', initials: 'CB', av: 6, group: true, preview: 'Fire moved to 19:30', reasonIcon: 'group', reason: 'Delivered to 3 of 7', prog: 3 / 7 };
+    const GF = { name: 'Camp B', initials: 'CB', av: 6, group: true, failed: true, preview: 'Water point is closed tonight', reason: 'Not delivered to 4 members', left: 'Delivered to 3 of 7. The Outbox time limit ended', retryAria: 'Send again to the 4 members of Camp B who did not get it' };
+    let items = [];
+    if (state === 'normal') items = [
+      Object.assign({}, L, { reasonIcon: 'link_off', reason: 'Peer out of range since 13:05', left: 'Fails in 70 h' }),
+      Object.assign({}, G, { left: 'Fails in 71 h' }),
+      Object.assign({}, S, { preview: 'Photo · 800 KB', reasonIcon: 'radar', reason: 'This photo goes when Sam is nearby.', left: 'Fails in 71 h' })
+    ];
+    if (state === 'no-peers') items = [
+      Object.assign({}, M, { reasonIcon: 'radar', reason: 'No peers nearby since 14:40', left: 'Fails in 71 h' }),
+      Object.assign({}, S, { reasonIcon: 'radar', reason: 'No peers nearby since 14:40', left: 'Fails in 71 h' }),
+      Object.assign({}, L, { reasonIcon: 'radar', reason: 'No peers nearby since 14:40', left: 'Fails in 70 h' }),
+      Object.assign({}, G, { reason: 'Waiting for 7 members', prog: 0, left: 'Fails in 71 h' })
+    ];
+    if (state === 'error') items = [
+      Object.assign({}, M, { failed: true, reason: 'Failed: the Outbox time limit ended', left: 'Not delivered after 72 h' }),
+      GF,
+      Object.assign({}, S, { reasonIcon: 'link_off', reason: 'Peer out of range since 14:20', left: 'Fails in 47 h' }),
+      Object.assign({}, L, { reasonIcon: 'link_off', reason: 'Peer out of range since 13:05', left: 'Fails in 46 h' })
+    ];
+    const n = items.length;
+    const failed = items.filter((x) => x.failed).length;
+    return {
+      ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
+      android: !ios, insetTop: T + 'px', insetBottom: Bm + 'px', listTop: T + 'px', listBottom: '0px', platform: ios ? 'ios' : 'android', failedN: failed,
+      hzBotH: (Bm + 8 + 64 + 40) + 'px', barBottom: (Bm + 8) + 'px',
+      theme, goTab,
+      items: items.map(item),
+      empty: n === 0,
+      showInfo: n > 0,
+      summary: n === 0 ? 'Nothing waiting' : (n - failed) + ' waiting' + (failed ? ' · ' + failed + ' failed' : ''),
+      progW: 300,
+      subline: n === 0 ? 'Messages to out-of-range peers and group members wait here.' : (ios ? 'Delivery is slower when the app is not open.' : 'Battery optimization can stop the app in the background.'),
+      navItems: [
+        { value: 'chats', icon: 'chat', label: 'Chats' },
+        { value: 'people', icon: 'person', label: 'People' },
+        { value: 'outbox', icon: 'outbox', label: 'Outbox', badge: failed || undefined },
+        { value: 'settings', icon: 'settings', label: 'Settings' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Appearance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/appearance.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+/* Same grouped-settings look as Settings subpages: page surface-container, rows surface-bright,
+   2 dp between rows, outer corners large-increased, inner extra-small. */
+.st-page{flex-grow:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 16px}
+.st-group{display:flex;flex-direction:column;gap:2px;margin:0 0 16px}
+.st-row{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:12px 16px;display:flex;align-items:center;gap:16px;cursor:pointer;background:var(--surface-bright);border-radius:var(--corner-extra-small)}
+.st-group > .st-row:first-child{border-top-left-radius:var(--corner-large-increased);border-top-right-radius:var(--corner-large-increased)}
+.st-group > .st-row:last-child{border-bottom-left-radius:var(--corner-large-increased);border-bottom-right-radius:var(--corner-large-increased)}
+.st-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.st-static{cursor:default}
+.st-col{flex-direction:column;align-items:stretch;gap:12px}
+.st-label{margin:0;padding:8px 16px 8px;color:var(--on-surface-variant)}
+.st-t{flex-grow:1;min-width:0;display:flex;flex-direction:column}
+.st-note{display:flex;gap:8px;align-items:flex-start;padding:0 16px 16px;margin-top:-8px;color:var(--on-surface-variant)}
+.sp-back{position:absolute;left:8px;z-index:4;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.sp-title{margin:0;min-height:64px;box-sizing:border-box;padding:16px 0 16px 56px;display:flex;align-items:center;overflow-wrap:anywhere}
+/* Pixel-style top: two live previews (Light, Dark) on a swipe track, the one in use in the middle.
+   Each preview is the real Chat screen at 45%, so background, palette, pure black and text size all show. */
+.ap-car{position:relative;height:420px;margin:0 -16px 16px;overflow:hidden;touch-action:pan-y}
+.ap-track{position:absolute;top:0;left:0;display:flex;gap:16px;transition:transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)}
+.ap-card{box-sizing:border-box;outline:none;width:176px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.ap-card:focus-visible .ap-scr{outline:3px solid var(--primary);outline-offset:3px}
+.ap-cap{color:var(--on-surface-variant);transition:color var(--duration-short4) linear}
+.ap-card[aria-current="true"] .ap-cap{color:var(--on-surface)}
+.ap-scr{position:relative;isolation:isolate;width:176px;height:381px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--outline-variant);transition:opacity var(--duration-short4) linear}
+.ap-card[aria-current="false"] .ap-scr{opacity:0.72}
+.ap-scale{position:absolute;top:0;left:0;width:390px;height:844px;transform:scale(0.4513);transform-origin:0 0;pointer-events:none}
+/* Pixel-style background row: big rounded tiles you pick like photos. The one in use is wide and named. */
+.ap-wlbox{margin:0 0 16px;padding:16px 0 4px;border-radius:var(--corner-extra-large);background:var(--surface-bright)}
+.ap-row{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.ap-row::-webkit-scrollbar{display:none}
+.ap-pick{all:unset;box-sizing:border-box;flex:none;width:76px;height:156px;scroll-snap-align:start;cursor:pointer;position:relative;isolation:isolate;border-radius:var(--corner-full);overflow:hidden;background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-variant);transition:width var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial),border-radius var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)}
+.ap-pick[aria-checked="true"]{width:164px;border-radius:var(--corner-extra-large)}
+.ap-pick:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ap-pick .ap-none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--on-surface-variant)}
+.ap-name{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;color:#fff;background:linear-gradient(to bottom,transparent,rgb(0 0 0 / 0.48))}
+.ap-more{all:unset;box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;color:var(--on-surface);border-radius:var(--corner-full)}
+.ap-more:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.wl-tile{--wl-tile:150px}
+/* Full-screen background preview bubbles */
+.ap-msgs{box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.ap-bub{box-sizing:border-box;max-width:288px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.ap-in{align-self:flex-start;background:var(--surface-container-high);color:var(--on-surface);border-radius:16px 16px 16px 4px}
+.ap-out{align-self:flex-end;background:var(--primary-container);color:var(--on-primary-container);border-radius:16px 16px 4px 16px}
+.ap-meta{align-self:flex-end;display:flex;align-items:center;gap:4px}
+/* Palette swatches: top half primary, bottom halves secondary and tertiary container (as in Android's Wallpaper and style). */
+.ap-sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.ap-sw{all:unset;box-sizing:border-box;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border-radius:var(--corner-medium);padding:4px 0}
+.ap-sw:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ap-sw[aria-disabled="true"]{cursor:default;opacity:0.38}
+.ap-dot{position:relative;width:52px;height:52px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.ap-sw[aria-checked="true"] .ap-dot{border-radius:var(--corner-large);outline:3px solid var(--primary);outline-offset:3px}
+.ap-chk{width:28px;height:28px;border-radius:var(--corner-full);background:var(--surface-bright);color:var(--on-surface);display:flex;align-items:center;justify-content:center}
+.ap-size{display:flex;flex-direction:column;gap:2px}
+.ap-ends{display:flex;justify-content:space-between;padding:0 6px;color:var(--on-surface-variant)}
+/* Background picker tiles: each tile paints its own background with a .wl-name class. */
+.ap-wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.ap-wl{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;cursor:pointer;border-radius:var(--corner-large)}
+.ap-wl:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.ap-tile{position:relative;isolation:isolate;height:224px;box-sizing:border-box;padding:12px 8px;border-radius:var(--corner-large);overflow:hidden;background:var(--surface);border:1px solid var(--outline-variant);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.ap-wl[aria-checked="true"] .ap-tile{outline:3px solid var(--primary);outline-offset:2px;border-radius:var(--corner-extra-large)}
+.ap-tb{height:14px;border-radius:7px 7px 7px 2px;background:var(--surface-container-high)}
+.ap-tb.o{align-self:flex-end;border-radius:7px 7px 2px 7px;background:var(--primary-container)}
+.ap-tchk{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:var(--corner-full);background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center}
+/* Full-screen background preview */
+.ap-pv-top{box-sizing:border-box;min-height:64px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:8px;background:var(--surface-container)}
+.ap-pv-bot{box-sizing:border-box;padding:16px;display:flex;gap:12px;background:var(--surface-container)}
+.ap-pv-bot > *{flex:1 1 0}
+</style>
+</helmet>
+
+<div data-theme="{{effTheme}}" data-ts="{{ts}}" data-pal="{{palAttr}}" data-black="{{blackAttr}}" data-msg="{{msg}}" data-wall="{{wall}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div style="height: {{insetTop}}; flex: none"></div>
+
+<sc-if value="{{isLook}}" hint-placeholder-val="{{ true }}">
+<div class="sp-back" style="top: calc({{insetTop}} + 8px)"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to Settings" on-click="{{goBack}}"></x-import></div>
+<div class="st-page" style="padding-bottom: {{insetBottom}}">
+<h1 class="headline-small sp-title">Appearance</h1>
+
+<div class="ap-car" role="group" aria-label="Preview" onPointerDown="{{carDown}}" onPointerUp="{{carUp}}">
+<div class="ap-track" style="transform: translateX({{trackX}}px)">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<div class="ap-card" role="button" tabindex="0" aria-current="{{c.cur}}" aria-label="{{c.aria}}" onClick="{{c.pick}}" onKeyDown="{{c.key}}">
+<span class="title-small ap-cap">{{c.label}}</span>
+<span class="ap-scr" aria-hidden="true" data-theme="{{c.theme}}"><span class="ap-scale" inert=""><dc-import name="Chat" theme="{{c.theme}}" platform="{{platform}}" state="normal" hint-size="390px,844px"></dc-import></span></span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<section class="ap-wlbox" aria-label="Chat background">
+<div class="ap-row" role="radiogroup" aria-label="Chat background">
+<sc-for list="{{picks}}" as="t" hint-placeholder-count="8">
+<button type="button" class="ap-pick wl-tile {{t.cls}}" role="radio" aria-checked="{{t.checked}}" aria-label="{{t.aria}}" onClick="{{t.pick}}"><span class="ch-wall"><i></i><i></i><i></i><i></i></span><sc-if value="{{t.none}}" hint-placeholder-val="{{ false }}"><span class="ap-none" aria-hidden="true"><span class="m3e-icon i24">format_color_reset</span></span></sc-if><sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><span class="title-medium ap-name" aria-hidden="true">{{t.name}}</span></sc-if></button>
+</sc-for>
+</div>
+<button type="button" class="ap-more" onClick="{{openWall}}"><span class="m3e-icon i24" aria-hidden="true">photo_library</span><span class="title-medium">More backgrounds</span></button>
+</section>
+
+<h2 class="title-small st-label">Theme</h2>
+<div class="st-group">
+<div class="st-row st-static st-col">
+<x-import component-from-global-scope="M3E.ButtonGroup" variant="connected" size="s" options="{{modeOpts}}" value="{{mode}}" required="{{yes}}" aria-label="Theme" on-change="{{onMode}}"></x-import>
+</div>
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">contrast</span><span class="st-t"><span class="body-large">Pure black</span><span class="body-medium" style="color: var(--on-surface-variant)">{{blackSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{blackOn}}" aria-label="Pure black background in dark theme" on-change="{{onBlack}}"></x-import></label>
+</div>
+
+<h2 class="title-small st-label">Colour</h2>
+<div class="st-group">
+<sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">wallpaper</span><span class="st-t"><span class="body-large">Wallpaper colours</span><span class="body-medium" style="color: var(--on-surface-variant)">{{dynSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{dynOn}}" aria-label="Use colours from your wallpaper" on-change="{{onDyn}}"></x-import></label></sc-if>
+<div class="st-row st-static st-col" role="radiogroup" aria-label="Colour palette">
+<div class="ap-sw-grid">
+<sc-for list="{{swatches}}" as="w" hint-placeholder-count="8">
+<button type="button" class="ap-sw" role="radio" aria-checked="{{w.checked}}" aria-disabled="{{w.disabled}}" aria-label="{{w.aria}}" onClick="{{w.pick}}">
+<span class="ap-dot" style="background: {{w.bg}}" aria-hidden="true"><sc-if value="{{w.on}}" hint-placeholder-val="{{ false }}"><span class="ap-chk"><span class="m3e-icon i20">check</span></span></sc-if></span>
+<span class="label-medium" aria-hidden="true">{{w.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="st-note"><span class="m3e-icon i20" aria-hidden="true">info</span><span class="body-small">{{colNote}}</span></div>
+
+<h2 class="title-small st-label">Messages</h2>
+<div class="st-group">
+<div class="st-row st-static st-col">
+<span style="display: flex; align-items: baseline; gap: 8px"><span class="body-large" style="flex-grow: 1">Text size in chats</span><span class="label-large" style="color: var(--on-surface-variant)">{{sizeShown}}</span></span>
+<div class="ap-size"><x-import component-from-global-scope="M3E.Slider" min="{{zero}}" max="{{four}}" step="{{one}}" value="{{sizeIdx}}" width="326" format="{{sizeFmt}}" aria-label="Message text size" on-change="{{onSize}}"></x-import><span class="ap-ends" aria-hidden="true"><span class="label-medium">A</span><span class="title-large">A</span></span></div>
+</div>
+</div>
+<div class="st-note"><span class="m3e-icon i20" aria-hidden="true">info</span><span class="body-small">Text size changes only messages in chats. It also grows with your phone’s text size.</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWall}}" hint-placeholder-val="{{ false }}">
+<div class="sp-back" style="top: calc({{insetTop}} + 8px)"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to Appearance" on-click="{{toLook}}"></x-import></div>
+<div class="st-page" style="padding-bottom: {{insetBottom}}">
+<h1 class="headline-small sp-title">Chat backgrounds</h1>
+<div class="ap-wl-grid" role="radiogroup" aria-label="Chat background">
+<sc-for list="{{walls}}" as="t" hint-placeholder-count="8">
+<button type="button" class="ap-wl" role="radio" aria-checked="{{t.checked}}" aria-label="{{t.aria}}" onClick="{{t.pick}}">
+<span class="ap-tile {{t.cls}}" aria-hidden="true"><span class="ch-wall"><i></i><i></i><i></i><i></i></span><sc-if value="{{t.none}}" hint-placeholder-val="{{ false }}"><span class="ap-none" aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--on-surface-variant)"><span class="m3e-icon i24">format_color_reset</span></span></sc-if><sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><span class="ap-tchk"><span class="m3e-icon i20">check</span></span></sc-if></span>
+<span class="body-medium" aria-hidden="true" style="text-align: center">{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="padding: 16px 16px 16px; display: flex; gap: 8px; align-items: flex-start; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">info</span><span class="body-small">The background follows light, dark, pure black and your colour. It is only on this phone: people you write to don’t see it.</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPrev}}" hint-placeholder-val="{{ false }}">
+<div class="ap-pv-top">
+<x-import component-from-global-scope="M3E.IconButton" variant="standard" size="s" icon="close" aria-label="Cancel" on-click="{{toWall}}"></x-import>
+<span class="st-t"><h1 class="title-large" style="margin: 0">Preview</h1><span class="body-medium" style="color: var(--on-surface-variant)">{{prevName}}</span></span>
+</div>
+<div class="ap-msgs {{prevCls}}" style="flex-grow: 1; min-height: 0; padding: 16px; position: relative; isolation: isolate" aria-label="Sample chat with this background"><span class="ch-wall"><i></i><i></i><i></i><i></i></span>
+<span class="label-medium" style="align-self: center; padding: 4px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); margin-bottom: 8px">Today</span>
+<div class="ap-bub ap-in"><span class="body-large ch-txt">Anyone near the river camp?</span><span class="ap-meta"><span class="label-small">10:40</span></span></div>
+<div class="ap-bub ap-in"><span class="body-large ch-txt">Is the north gate open?</span><span class="ap-meta"><span class="label-small">10:42</span></span></div>
+<div class="ap-bub ap-out" style="margin-top: 8px"><span class="body-large ch-txt">Yes, until 22:00. Bring a torch.</span><span class="ap-meta"><span class="label-small">10:43</span><span class="m3e-icon i20" style="color: var(--primary)">done_all</span></span></div>
+<div class="ap-bub ap-out"><span class="body-large ch-txt">I’m 2 hops away, it reached Sam.</span><span class="ap-meta"><span class="label-small">10:44</span><span class="m3e-icon i20" style="color: var(--on-primary-container)">done</span></span></div>
+</div>
+<div class="ap-pv-bot" style="padding-bottom: calc({{insetBottom}} + 16px)">
+<x-import component-from-global-scope="M3E.Button" variant="tonal" size="m" on-click="{{toWall}}">Cancel</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="m" on-click="{{setWall}}">Set background</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{snackOn}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: calc({{insetBottom}} + 16px); z-index: 30; min-height: 48px; box-sizing: border-box; padding: 14px 16px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium">Chat background set</span></div>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["look","look-black","look-palette","look-dynamic","look-text","wall","wall-preview","wall-set"],"default":"look"},"pal":{"editor":"string","default":""},"black":{"editor":"string","default":""},"msg":{"editor":"string","default":""},"wall":{"editor":"string","default":""},"mode":{"editor":"string","default":""},"dyn":{"editor":"string","default":""},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.snT); }
+  renderVals() {
+    const P = this.props || {};
+    const S = this.state || {};
+    const ios = (P.platform ?? 'android') === 'ios';
+    const st = P.state || 'look';
+    const WN = { ridge: 'Ridges', flow: 'Flow', aurora: 'Aurora', terrain: 'Terrain', doodles: 'Doodles', mesh: 'Mesh', signals: 'Signals', plain: 'None' };
+    const wk = (k) => (WN[k] ? k : 'plain');
+    // Presets for the canvas states. Values from the prototype (props) win, then what was tapped here.
+    const pre = {
+      look: { wall: 'ridge' }, 'look-black': { mode: 'dark', black: 'on', wall: 'aurora' }, 'look-palette': { pal: 'teal', wall: 'flow' }, 'look-dynamic': { dyn: 'on', wall: 'terrain' },
+      'look-text': { msg: 'xl', wall: 'doodles' }, wall: { wall: 'ridge' }, 'wall-preview': { wall: 'ridge', pv: 'aurora' }, 'wall-set': { wall: 'aurora' }
+    }[st] || {};
+    const pick = (k, d) => (P[k] ? P[k] : (S[k] !== undefined ? S[k] : (pre[k] !== undefined ? pre[k] : d)));
+    const mode = pick('mode', 'system');
+    const pal = pick('pal', 'purple');
+    const black = pick('black', 'off') === 'on';
+    const msg = pick('msg', 'm');
+    const wall = wk(pick('wall', 'plain'));
+    const dyn = !ios && pick('dyn', 'off') === 'on';
+    const effThemeOf = () => (mode === 'system' ? (P.theme ?? 'light') : mode);
+    const page = S.page || (st === 'wall' ? 'wall' : st === 'wall-preview' ? 'prev' : 'look');
+    const pv = wk(S.pv || pre.pv || wall);
+    const carI = S.car !== undefined ? S.car : (effThemeOf() === 'dark' ? 1 : 0);
+    const snack = S.snack !== undefined ? S.snack : st === 'wall-set';
+    const effTheme = effThemeOf();
+    const tellNav = (k) => { if (this.props.onNav) this.props.onNav(k); };
+    // set: change locally, and tell the prototype so the whole app restyles.
+    const set = (k, v) => { const o = {}; o[k] = v; this.setState(o); tellNav('look:' + k + ':' + v); };
+    const SW = {"purple": {"name": "Purple", "light": {"primary": "#6750a4", "pc": "#eaddff", "sc": "#e8def8", "tc": "#ffd8e4"}, "dark": {"primary": "#d0bcff", "pc": "#4f378b", "sc": "#4a4458", "tc": "#633b48"}}, "blue": {"name": "Blue", "light": {"primary": "#425e91", "pc": "#d7e2ff", "sc": "#dae2f9", "tc": "#fad7fc"}, "dark": {"primary": "#acc7ff", "pc": "#294677", "sc": "#3f4759", "tc": "#573e5b"}}, "teal": {"name": "Teal", "light": {"primary": "#006b5f", "pc": "#9ef2e3", "sc": "#cce8e2", "tc": "#cbe6ff"}, "dark": {"primary": "#82d5c7", "pc": "#005048", "sc": "#334b47", "tc": "#2d4a60"}}, "green": {"name": "Green", "light": {"primary": "#3b693a", "pc": "#bcf0b4", "sc": "#d5e8cf", "tc": "#bcebf0"}, "dark": {"primary": "#a1d39a", "pc": "#235024", "sc": "#3b4b38", "tc": "#1f4d52"}}, "amber": {"name": "Amber", "light": {"primary": "#7b580c", "pc": "#ffdea8", "sc": "#f7dfbb", "tc": "#cfebc1"}, "dark": {"primary": "#eec06d", "pc": "#5e4200", "sc": "#54442a", "tc": "#364d2e"}}, "red": {"name": "Red", "light": {"primary": "#904a45", "pc": "#ffdad6", "sc": "#ffdad6", "tc": "#fedea6"}, "dark": {"primary": "#ffb3ac", "pc": "#73332f", "sc": "#5d3f3c", "tc": "#584419"}}, "pink": {"name": "Pink", "light": {"primary": "#8e4958", "pc": "#ffd9de", "sc": "#ffd9de", "tc": "#ffdcbb"}, "dark": {"primary": "#ffb2bf", "pc": "#713341", "sc": "#5c3f44", "tc": "#5f401d"}}, "mono": {"name": "Grey", "light": {"primary": "#000000", "pc": "#3b3b3b", "sc": "#d4d4d4", "tc": "#747474"}, "dark": {"primary": "#ffffff", "pc": "#d4d4d4", "sc": "#474747", "tc": "#919191"}}};
+    const order = ['purple', 'blue', 'teal', 'green', 'amber', 'red', 'pink', 'mono'];
+    const tone = effTheme === 'dark' ? 'dark' : 'light';
+    const SIZES = [['s', 14, 'Small'], ['m', 16, 'Default'], ['l', 18, 'Large'], ['xl', 20, 'Larger'], ['xxl', 24, 'Largest']];
+    const sizeIdx = Math.max(0, SIZES.findIndex((x) => x[0] === msg));
+    const sz = SIZES[sizeIdx];
+    const palName = dyn ? 'Wallpaper colours' : SW[pal] ? SW[pal].name : 'Purple';
+    return {
+      ts: (P.textScale && P.textScale !== '100') ? P.textScale : undefined,
+      effTheme, palAttr: dyn ? 'wall' : pal, blackAttr: black ? 'on' : 'off', msg, wall,
+      android: !ios, yes: true, zero: 0, one: 1, four: 4,
+      insetTop: ios ? '47px' : '24px', insetBottom: ios ? '34px' : '24px',
+      isLook: page === 'look', isWall: page === 'wall', isPrev: page === 'prev',
+      prevAria: 'Preview: ' + (effTheme === 'dark' ? (black ? 'pure black' : 'dark') : 'light') + ' theme, ' + palName + ', ' + WN[wall] + ' background, ' + sz[2].toLowerCase() + ' text',
+      mode, modeOpts: [{ value: 'system', label: 'System', icon: 'brightness_auto' }, { value: 'light', label: 'Light', icon: 'light_mode' }, { value: 'dark', label: 'Dark', icon: 'dark_mode' }],
+      onMode: (v) => { if (v) { this.setState({ car: undefined }); set('mode', v); } },
+      blackOn: black,
+      blackSub: effTheme === 'dark' ? (black ? 'On. Black background, so OLED screens use less battery' : 'Black background in dark theme. OLED screens use less battery') : (black ? 'On. Used when the theme is dark' : 'Used when the theme is dark'),
+      onBlack: () => set('black', black ? 'off' : 'on'),
+      dynOn: dyn, dynSub: dyn ? 'On. Colours come from your wallpaper' : 'Match your wallpaper · Android 12 and later',
+      onDyn: () => set('dyn', dyn ? 'off' : 'on'),
+      colNote: dyn ? 'Turn off Wallpaper colours to pick one of these.' : ios ? 'iPhone has no system colour for apps, so the colour is picked here.' : 'Colours follow Material 3. Text and buttons keep their contrast in every palette.',
+      swatches: order.map((k) => { const c = SW[k][tone]; const on = !dyn && pal === k; return {
+        name: SW[k].name, on, checked: String(on), disabled: dyn ? 'true' : undefined,
+        aria: SW[k].name + (k === 'purple' ? ', default' : '') + (dyn ? '. Turn off Wallpaper colours first' : ''),
+        bg: 'linear-gradient(to bottom, ' + c.primary + ' 50%, transparent 50%), linear-gradient(to right, ' + c.sc + ' 50%, ' + c.tc + ' 50%)',
+        pick: () => { if (dyn) { tellNav('hint:Turn off Wallpaper colours first'); return; } set('pal', k); } }; }),
+      sizeIdx, sizeShown: sz[1] + ' · ' + sz[2], sizeFmt: (v) => String(SIZES[v] ? SIZES[v][1] : ''),
+      onSize: (v) => { const x = SIZES[Math.round(v)]; if (x && x[0] !== msg) set('msg', x[0]); },
+      platform: ios ? 'ios' : 'android',
+      trackX: 107 - carI * 192,
+      cards: [['light', 'Light'], ['dark', black ? 'Dark · pure black' : 'Dark']].map(([t, label], i) => ({
+        theme: t, label, cur: String(i === carI),
+        aria: label + ' theme preview' + (i === carI ? '' : '. Shows this preview'),
+        pick: () => { if (i !== carI) { this.setState({ car: i }); tellNav('local'); } },
+        key: (e) => { if ((e.key === 'Enter' || e.key === ' ') && i !== carI) { e.preventDefault(); this.setState({ car: i }); tellNav('local'); } } })),
+      carDown: (e) => { this.px = e.clientX; },
+      carUp: (e) => { if (this.px === undefined) return; const dx = e.clientX - this.px; this.px = undefined;
+        if (dx < -32 && carI < 1) { this.setState({ car: 1 }); tellNav('local'); } else if (dx > 32 && carI > 0) { this.setState({ car: 0 }); tellNav('local'); } },
+      picks: [wall].concat(Object.keys(WN).filter((k) => k !== wall)).map((k) => { const on = wall === k; return { name: WN[k], on, none: k === 'plain', checked: String(on),
+        cls: k === 'plain' ? '' : 'wl-' + k,
+        aria: WN[k] + (k === 'plain' ? ', plain background' : '') + (on ? ', in use' : ''),
+        pick: () => { if (on) return; clearTimeout(this.snT); set('wall', k); this.setState({ snack: true }); this.snT = setTimeout(() => this.setState({ snack: false }), 2200); } }; }),
+      openWall: () => { this.setState({ page: 'wall', snack: false }); tellNav('local'); },
+      toLook: () => { this.setState({ page: 'look' }); tellNav('local'); },
+      toWall: () => { this.setState({ page: 'wall' }); tellNav('local'); },
+      walls: Object.keys(WN).map((k) => { const on = wall === k; return { name: WN[k], on, none: k === 'plain', checked: String(on), cls: k === 'plain' ? '' : 'wl-' + k,
+        aria: WN[k] + (on ? ', current' : '') + '. Opens a preview',
+        pick: () => { this.setState({ page: 'prev', pv: k }); tellNav('local'); } }; }),
+      prevName: WN[pv], prevCls: pv === 'plain' ? '' : 'wl-' + pv,
+      setWall: () => { clearTimeout(this.snT); this.setState({ page: 'look', snack: true, wall: pv }); tellNav('look:wall:' + pv); this.snT = setTimeout(() => this.setState({ snack: false }), 2200); },
+      snackOn: !!snack,
+      goBack: () => tellNav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

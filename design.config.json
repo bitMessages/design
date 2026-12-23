@@ -1,0 +1,17 @@
+{
+  "title": "bitMessages design",
+  "preview": "preview",
+  "canvases": [
+    {
+      "id": "app",
+      "title": "App",
+      "artifact": "6508f538-f2ab-491b-8e6d-3da9b113452c",
+      "folder": "app",
+      "prototype": { "board": "Proto", "x": 64, "y": 64, "w": 392, "h": 846 }
+    }
+  ],
+  "shared": [
+    { "from": "app/canvas/theme/tokens.css", "to": "tokens/tokens.css" },
+    { "from": "app/canvas/ds/m3e/tokens.json", "to": "tokens/tokens.json" }
+  ]
+}

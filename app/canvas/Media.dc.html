@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Media viewer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="dark" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface-container-lowest); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div style="height: {{insetTop}}; flex: none"></div>
+<div style="height: 64px; flex: none; box-sizing: border-box; padding: 0 4px; display: flex; align-items: center; gap: 4px">
+<x-import component-from-global-scope="M3E.IconButton" variant="tonal" icon="close" aria-label="Close viewer"></x-import>
+<div style="flex-grow: 1; display: flex; flex-direction: column">
+<span class="title-medium">Sam K.</span>
+<span class="body-small" style="color: var(--on-surface-variant)">Today 14:10 · 18 MB</span>
+</div>
+<x-import component-from-global-scope="M3E.IconButton" variant="tonal" icon="share" aria-label="Share photo"></x-import>
+</div>
+<div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 0 0 64px">
+<div role="img" aria-label="Photo from Sam, IMG_2041.jpg" style="width: 390px; height: 292px; box-sizing: border-box; border: 2px dashed var(--outline); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--on-surface-variant)">
+<span class="m3e-icon i32" aria-hidden="true">image</span>
+<span class="label-medium">[Photo, full width, pinch to zoom]</span>
+</div>
+</div>
+<sc-if value="{{share}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: var(--scrim); opacity: 0.32"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 440px; box-sizing: border-box; padding: 24px; border-radius: 28px 28px 0 0; border: 2px dashed var(--outline); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="color: var(--on-surface-variant)">{{who}}</span>
+<span class="title-medium">Share sheet</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">The app passes the photo file only. It adds no text and no link. Do not redesign this sheet.</span>
+</div>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["viewer","share"],"default":"viewer"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    return {
+      share: (this.props.state ?? 'viewer') === 'share',
+      who: ios ? 'System share sheet drawn by iOS' : 'System share sheet drawn by Android',
+      android: !ios, insetTop: ios ? '47px' : '24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

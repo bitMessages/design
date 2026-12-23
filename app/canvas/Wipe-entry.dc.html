@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Emergency wipe – fast entry points</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 1280px; height: 760px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 32px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">Emergency wipe: fast entry points</h1>
+<p class="body-large" style="margin: 0; color: var(--on-surface-variant); max-width: 960px">Long press on the app icon. The label is "Emergency wipe". It opens the C11 screen directly, with the 3 s hold confirmation. The OS draws both menus: these are schematics of what the app supplies, not redesigns.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+
+<section style="display: flex; flex-direction: column; gap: 24px" aria-label="Android app shortcut">
+<h2 class="title-large" style="margin: 0">Android: app shortcut</h2>
+<div style="height: 220px; box-sizing: border-box; padding: 24px; border-radius: var(--corner-large); background: var(--surface); border: 1px dashed var(--outline); display: flex; gap: 24px; align-items: flex-start">
+<span style="width: 56px; height: 56px; flex: none; border-radius: var(--corner-large); background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i28">chat</span></span>
+<div style="width: 240px; border-radius: var(--corner-large); background: var(--surface-container-high); padding: 8px 0; box-shadow: var(--elevation-level2)">
+<div style="height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">delete_forever</span>
+<span class="body-large">Emergency wipe</span>
+</div>
+<div class="label-medium" style="padding: 4px 16px; color: var(--on-surface-variant)">Menu drawn by the launcher</div>
+</div>
+</div>
+<div class="body-medium" style="display: flex; flex-direction: column; gap: 8px">
+<span><b>Type:</b> static shortcut (<span class="mono">shortcuts.xml</span>), so it works before the app is open.</span>
+<span><b>shortLabel / longLabel:</b> Emergency wipe</span>
+<span><b>Icon:</b> Material Symbols <span class="mono">delete_forever</span>, Rounded, as the shortcut's adaptive icon.</span>
+<span><b>Intent:</b> opens the wipe confirmation (C11) on top of a fresh task.</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px" aria-label="iOS Home Screen quick action">
+<h2 class="title-large" style="margin: 0">iOS: Home Screen quick action</h2>
+<div style="height: 220px; box-sizing: border-box; padding: 24px; border-radius: var(--corner-large); background: var(--surface); border: 1px dashed var(--outline); display: flex; gap: 24px; align-items: flex-start">
+<span style="width: 56px; height: 56px; flex: none; border-radius: var(--corner-large); background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i28">chat</span></span>
+<div style="width: 240px; border-radius: var(--corner-large); background: var(--surface-container-high); padding: 8px 0; box-shadow: var(--elevation-level2)">
+<div style="height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 12px">
+<span class="body-large" style="flex-grow: 1">Emergency wipe</span>
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">delete_forever</span>
+</div>
+<div class="label-medium" style="padding: 4px 16px; color: var(--on-surface-variant)">Menu drawn by iOS</div>
+</div>
+</div>
+<div class="body-medium" style="display: flex; flex-direction: column; gap: 8px">
+<span><b>Type:</b> static <span class="mono">UIApplicationShortcutItems</span> in Info.plist.</span>
+<span><b>Title:</b> Emergency wipe</span>
+<span><b>Icon:</b> template image made from <span class="mono">delete_forever</span> (G1 bans SF Symbols).</span>
+<span><b>Action:</b> opens the wipe confirmation (C11). No wipe without the hold.</span>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

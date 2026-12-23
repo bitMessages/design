@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iOS navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 1848px; height: 2036px; box-sizing: border-box; padding: 64px; display: flex; gap: 48px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<div style="display: flex; flex-direction: column; gap: 64px">
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 class="headline-small" style="margin: 0; height: 32px">iOS · Light</h2><div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Home (iOS safe areas)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Edge swipe back, mid-gesture</span>
+<div data-theme="light" style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; position: relative; background: var(--surface)">
+<div style="position: absolute; left: -60px; top: 0"><dc-import name="Home" theme="light" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div>
+<div style="position: absolute; inset: 0; background: var(--scrim); opacity: 0.16"></div>
+<div style="position: absolute; left: 180px; top: 0; box-shadow: var(--elevation-level3)"><dc-import name="Chat" theme="light" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Private conversation (iOS)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div></div>
+</div></section>
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 class="headline-small" style="margin: 0; height: 32px">iOS · Dark</h2><div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Home (iOS safe areas)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Edge swipe back, mid-gesture</span>
+<div data-theme="dark" style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; position: relative; background: var(--surface)">
+<div style="position: absolute; left: -60px; top: 0"><dc-import name="Home" theme="dark" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div>
+<div style="position: absolute; inset: 0; background: var(--scrim); opacity: 0.16"></div>
+<div style="position: absolute; left: 180px; top: 0; box-shadow: var(--elevation-level3)"><dc-import name="Chat" theme="dark" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Private conversation (iOS)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="ios" state="normal" hint-size="390px,844px"></dc-import></div></div>
+</div></section>
+</div>
+<aside style="width: 400px; display: flex; flex-direction: column; gap: 12px; padding-top: 48px">
+<h2 class="title-large" style="margin: 0">What changes on iOS</h2>
+<p class="body-medium" style="margin: 0">Same M3 Expressive UI as Android. Only these differ:</p>
+<ul class="body-medium" style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
+<li>Safe areas: 47 pt top, 34 pt bottom. The floating tab bar sits 8 pt above the home indicator; a Haze band fades the list behind both.</li>
+<li>Back: edge swipe from the left edge, with the previous screen moving in from behind. The back arrow stays.</li>
+<li>Permission text (C1) and system sheets: fast transfer PIN (C13), share sheet (C12), camera permission (C7).</li>
+</ul>
+<p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">Android uses the system back gesture with predictive back. Reduce motion: the swipe follows the finger with no parallax.</p>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1848,"height":2036}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

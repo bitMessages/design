@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N2 Tab icon motion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 2200px; height: 2120px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">N2 Tab icon motion</h1>
+<p class="body-large" style="margin: 0; max-width: 1500px">When a tab becomes selected its icon fills from the centre and plays one short motion that says what the tab is for. Each frame below is the icon at that moment. All of it is common Compose code: two painters (outline and filled), a clip for the fill and graphicsLayer for the motion. No AnimatedVectorDrawable, so iOS gets the same thing.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: 200px repeat(6, 88px) 160px minmax(0, 1fr); gap: 16px; align-items: end">
+<span></span>
+<sc-for list="{{times}}" as="t" hint-placeholder-count="6"><span class="label-medium" style="text-align: center; color: var(--on-surface-variant)">{{t}}</span></sc-for>
+<span class="label-medium" style="color: var(--on-surface-variant)">Live</span>
+<span class="label-medium" style="color: var(--on-surface-variant)">Motion</span>
+</div>
+<sc-for list="{{tabs}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 200px repeat(6, 88px) 160px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--outline-variant)">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="title-large">{{r.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{r.idea}}</span></div>
+<sc-for list="{{r.frames}}" as="f" hint-placeholder-count="6">
+<div aria-hidden="true" style="width: 88px; height: 72px; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="width: 72px; height: 56px; border-radius: var(--corner-full); background: var(--secondary-container); opacity: {{f.pill}}; position: absolute"></div>
+<span style="position: relative; display: inline-flex; color: {{f.color}}; transform: {{f.tf}}; transform-origin: {{r.origin}}">
+<sc-if value="{{r.bubbles}}" hint-placeholder-val="{{ false }}">
+<span class="n6-cb nt"><i class="b"></i><i class="s" style="transform: {{f.sb}}"></i></span>
+<span class="n6-cb nt f" style="position: absolute; inset: 0; clip-path: {{f.clip}}"><i class="b"></i><i class="s" style="transform: {{f.sb}}"></i></span>
+</sc-if>
+<sc-if value="{{r.glyph}}" hint-placeholder-val="{{ true }}">
+<span class="n6i" style="transition: none">{{r.icon}}</span>
+<span class="n6i f" style="transition: none; position: absolute; inset: 0; clip-path: {{f.clip}}">{{r.icon}}</span>
+</sc-if>
+</span>
+</div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 12px">
+<div aria-hidden="true" style="width: 72px; height: 56px; border-radius: var(--corner-full); background: var(--secondary-container); color: var(--on-secondary-container); display: flex; align-items: center; justify-content: center"><span class="{{r.liveAnim}}" style="display: inline-flex"><sc-if value="{{r.bubbles}}" hint-placeholder-val="{{ false }}"><span class="n6-cb f"><i class="b"></i><i class="s"></i></span></sc-if><sc-if value="{{r.glyph}}" hint-placeholder-val="{{ true }}"><span class="n6i f">{{r.icon}}</span></sc-if></span></div>
+<x-import component-from-global-scope="M3E.IconButton" variant="tonal" icon="replay" aria-label="{{r.playAria}}" on-click="{{r.play}}"></x-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="body-medium">{{r.motion}}</span>
+<span class="label-medium" style="color: var(--on-surface-variant); font-family: var(--font-mono)">{{r.tokens}}</span>
+</div>
+</div>
+</sc-for>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--outline-variant)">
+<span class="title-large">Deselected</span>
+<span class="body-medium">The old tab only drops its fill: filled fades to outline over expressive fast effects (150 ms). No scale, no turn, so the eye goes to the new tab.</span>
+</div>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--outline-variant)">
+<span class="title-large">Reduce motion</span>
+<span class="body-medium">Android “Remove animations” or iOS Reduce Motion: no scale, turn or hop, the fill swaps at once (AppMotion.stateChange snaps), the pill cross-fades in 150 ms instead of sliding (ReducedMotionScheme.FadeMillis), sliding still works but the lens does not scale. Same rule as every other motion on this canvas.</span>
+</div>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--outline-variant)">
+<span class="title-large">When it plays</span>
+<span class="body-medium">On selection by tap, slide release or keyboard. Not on app start, not when the same tab is tapped again (that scrolls the list to the top), not when a deep link or back navigation changes the tab.</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="headline-small" style="margin: 0">Compose sketch, common code</h2>
+<p class="body-medium" style="margin: 0; max-width: 1500px">Uses the app’s AppMotion (shared/ui Motion.kt), so reduce motion is handled in one place. Pivot per tab: Chats TransformOrigin(0.22f, 0.88f), the tail of the big bubble, and the small bubble pops from its own tail at TransformOrigin(0.88f, 0.92f) on a second layer; People and Outbox (0.5f, 1f); Settings the centre. The gear has 8 teeth, so a half turn ends looking the same and is reset with snapTo.</p>
+<pre class="n6-code">@Composable
+fun AnimatedTabIcon(tab: Tab, selected: Boolean, motion: AppMotion, modifier: Modifier = Modifier) {
+    val scale = remember { Animatable(1f) }
+    val turn = remember { Animatable(0f) }
+    val lift = remember { Animatable(0f) }                       // dp
+    val fill = remember { Animatable(if (selected) 1f else 0f) }   // 0 outline .. 1 filled
+    val reply = remember { Animatable(1f) }                      // Chats only: small bubble scale
+    var first by remember { mutableStateOf(true) }
+
+    LaunchedEffect(selected) {
+        if (first) { first = false; return@LaunchedEffect }          // no motion on start
+        if (!selected) { fill.animateTo(0f, motion.fastEffects()); return@LaunchedEffect }
+        launch { fill.animateTo(1f, motion.fastEffects()) }          // snaps under reduce motion
+        if (motion.reduceMotion) return@LaunchedEffect
+        when (tab) {
+            Tab.Chats -&gt; { turn.snapTo(-12f); scale.snapTo(0.86f); reply.snapTo(0.2f)
+                launch { turn.animateTo(0f, motion.fastSpatial(), initialVelocity = 240f) }
+                launch { delay(80); reply.animateTo(1f, motion.fastSpatial()) }   // reply bubble pops in
+                scale.animateTo(1f, motion.fastSpatial()) }
+            Tab.People -&gt; { scale.snapTo(0.88f)
+                launch { lift.animateTo(0f, motion.fastSpatial(), initialVelocity = -160f) }  // hop
+                scale.animateTo(1f, motion.fastSpatial()) }
+            Tab.Outbox -&gt; { lift.snapTo(3f); scale.snapTo(0.9f)
+                launch { lift.animateTo(0f, motion.fastSpatial(), initialVelocity = -220f) }  // send up
+                scale.animateTo(1f, motion.fastSpatial()) }
+            Tab.Settings -&gt; { scale.snapTo(0.9f)
+                launch { scale.animateTo(1f, motion.defaultSpatial()) }
+                turn.animateTo(180f, motion.defaultSpatial()); turn.snapTo(0f) }
+        }
+    }
+
+    Box(modifier.size(24.dp).graphicsLayer {
+        scaleX = scale.value; scaleY = scale.value
+        rotationZ = turn.value
+        translationY = lift.value.dp.toPx()
+        transformOrigin = tab.pivot
+    }) {
+        if (tab == Tab.Chats) {                                    // two ImageVectors per state: big + small bubble
+            ChatBubbles(fill.value, replyScale = reply.value)        // small layer: graphicsLayer(scale, TransformOrigin(0.88f, 0.92f))
+            return@Box
+        }
+        Icon(painterResource(tab.icon), null, Modifier.graphicsLayer { alpha = 1f - fill.value })
+        Icon(painterResource(tab.selectedIcon), null, Modifier.drawWithContent {
+            val path = if (tab == Tab.Outbox) bottomUp(size, fill.value) else circle(size, fill.value)
+            clipPath(path) { this@drawWithContent.drawContent() }
+        })
+    }
+}
+
+// Chats icon (Dec 11): two bubbles, big top left, small bottom right, 1.5 dp gap cut out of the big one.
+// chats_bubble_big / _filled:   M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z
+// chats_bubble_small / _filled: M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z
+@Composable
+private fun ChatBubbles(fill: Float, replyScale: Float) {
+    Box(Modifier.size(24.dp)) {
+        BubbleLayer(Res.drawable.chats_bubble_big, Res.drawable.chats_bubble_big_filled, fill, Modifier)
+        BubbleLayer(Res.drawable.chats_bubble_small, Res.drawable.chats_bubble_small_filled, fill,
+            Modifier.graphicsLayer { scaleX = replyScale; scaleY = replyScale; transformOrigin = TransformOrigin(0.88f, 0.92f) })
+    }
+}
+// BubbleLayer = outline painter at alpha 1 - fill, filled painter clipped by circle(size, fill), as above.</pre>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2200,"height":2120}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { play: null }; }
+  renderVals() {
+    const sel = 'var(--on-secondary-container)', un = 'color-mix(in srgb, var(--on-surface) 55%, transparent)';
+    const circ = (r) => 'circle(' + r + '% at 50% 50%)';
+    const up = (r) => 'inset(' + (100 - r) + '% 0 0 0)';
+    const fr = (tf, r, pill, kind, sb) => ({ tf, clip: kind === 'up' ? up(r) : circ(r), pill: String(pill), color: r > 0 ? sel : un, sb: sb || 'none' });
+    const play = (id) => () => { this.setState({ play: null }); setTimeout(() => this.setState({ play: id }), 30); };
+    const T = [
+      { id: 'chats', name: 'Chats', icon: 'chat', bubbles: true, idea: 'A reply pops up', origin: '22% 88%',
+        frames: [fr('none', 0, 0.3), fr('scale(0.86) rotate(-12deg)', 40, 0.8, '', 'scale(0.2)'), fr('scale(1.14) rotate(5deg)', 75, 1, '', 'scale(0.75)'), fr('scale(0.97) rotate(-1deg)', 75, 1, '', 'scale(1.18)'), fr('scale(1.01)', 75, 1, '', 'scale(0.96)'), fr('none', 75, 1)],
+        motion: 'Two bubbles (Dec 11). Fill from the centre. The big bubble tips back from its tail; 80 ms later the small reply bubble shrinks to a dot and pops back from its own tail, past full size, then settles.', tokens: 'big: turn -12 to 0, scale 0.86 to 1, fast spatial (0.6 / 800), about 420 ms. small: scale 0.2 to 1, fast spatial, starts at 80 ms, about 380 ms' },
+      { id: 'people', name: 'People', icon: 'person', idea: 'Someone is nearby', origin: '50% 100%',
+        frames: [fr('none', 0, 0.3), fr('scale(0.88)', 40, 0.8), fr('translateY(-5px) scale(1.06)', 75, 1), fr('translateY(1px) scale(0.99)', 75, 1), fr('translateY(-0.5px)', 75, 1), fr('none', 75, 1)],
+        motion: 'Fill from the centre. A short hop of 5 dp from the feet, a small landing, done.', tokens: 'lift 0 to 0 with kick -160 dp/s, scale 0.88 to 1: fast spatial, about 400 ms' },
+      { id: 'outbox', name: 'Outbox', icon: 'outbox', idea: 'Messages go out', origin: '50% 100%',
+        frames: [fr('none', 0, 0.3, 'up'), fr('translateY(3px) scale(0.9)', 35, 0.8, 'up'), fr('translateY(-6px) scale(1.04)', 80, 1, 'up'), fr('translateY(1px)', 100, 1, 'up'), fr('translateY(-0.5px)', 100, 1, 'up'), fr('none', 100, 1, 'up')],
+        motion: 'Fill rises from the bottom like a tray filling. The tray dips 3 dp, then sends upward and settles.', tokens: 'lift 3 to 0 with kick -220 dp/s, scale 0.9 to 1: fast spatial, about 420 ms' },
+      { id: 'settings', name: 'Settings', icon: 'settings', idea: 'Gears turn', origin: '50% 50%',
+        frames: [fr('none', 0, 0.3), fr('rotate(40deg) scale(0.9)', 40, 0.8), fr('rotate(120deg) scale(0.98)', 75, 1), fr('rotate(196deg) scale(1.04)', 75, 1), fr('rotate(184deg)', 75, 1), fr('rotate(180deg)', 75, 1)],
+        motion: 'Fill from the centre. The gear turns half a turn with a slight overshoot, then rests.', tokens: 'turn 0 to 180 (8 teeth, so it looks the same), scale 0.9 to 1: expressive default spatial (0.8 / 380), about 520 ms' }
+    ];
+    return {
+      times: ['0 ms', '60 ms', '160 ms', '240 ms', '320 ms', '450 ms'],
+      tabs: T.map((t) => Object.assign({}, t, { bubbles: !!t.bubbles, glyph: !t.bubbles, liveAnim: this.state.play === t.id ? 'n6-a-' + t.id : '', play: play(t.id), playAria: 'Play the ' + t.name + ' icon motion' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

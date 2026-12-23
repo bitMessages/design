@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live area v2 (pass 13)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.lv-nick{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:var(--corner-small);padding:0 4px;margin-left:-4px}
+.lv-nick:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.lv-bub{all:unset;box-sizing:border-box;max-width:288px;padding:8px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.lv-bub:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.lv-quote{all:unset;box-sizing:border-box;max-width:264px;min-height:44px;padding:6px 10px;display:flex;align-items:center;gap:8px;border-radius:var(--corner-medium);background:color-mix(in srgb, var(--on-surface) 8%, transparent);cursor:pointer}
+.lv-quote:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.lv-mi{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.lv-mi:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.lv-rx{all:unset;box-sizing:border-box;min-height:32px;padding:0 10px;display:inline-flex;align-items:center;gap:4px;border-radius:var(--corner-small);border:1px solid var(--outline-variant);color:var(--on-surface);cursor:pointer;position:relative}
+.lv-rx::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.lv-rx[aria-pressed="true"]{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.lv-e{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.lv-er{all:unset;box-sizing:border-box;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:var(--corner-full);font-size:26px;cursor:pointer}
+.lv-er:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.lv-hl{background:var(--tertiary-container);color:var(--on-tertiary-container);border-radius:2px;padding:0 1px}
+.lv-sel{position:absolute;left:-34px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center}
+.lv-sh-row{display:flex;gap:16px;align-items:flex-start;padding:10px 24px}
+</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+
+<sc-if value="{{barNormal}}" hint-placeholder-val="{{ true }}">
+<div class="fb-bar" style="top: {{insetTop}}">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to chats" on-click="{{goBack}}"></x-import></span>
+<button type="button" class="fb-pill" aria-label="Live area, public chat. {{reach}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i20">public</span></span>
+<span style="min-width: 0; flex-grow: 1; display: flex; flex-direction: column" aria-hidden="true">
+<span class="title-small lt-trunc">Live area</span>
+<span class="body-small fb-st-full lt-wrap" style="display: flex; align-items: center; column-gap: 4px; color: {{reachColor}}; white-space: nowrap"><span class="m3e-icon i16">{{reachIcon}}</span><span>{{reach}}</span></span>
+<span class="fb-st-mini"><span class="m3e-icon i16">{{reachIcon}}</span></span>
+</span>
+</button>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="search" aria-label="Search in the Live area" on-click="{{goSearch}}"></x-import></span>
+</div>
+</sc-if>
+<sc-if value="{{barSelect}}" hint-placeholder-val="{{ false }}">
+<div class="fb-bar" style="top: {{insetTop}}" role="toolbar" aria-label="Selected messages">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="close" aria-label="Cancel selection" on-click="{{closeOv}}"></x-import></span>
+<div class="fb-pill" role="status" style="cursor: default"><span class="title-medium" style="padding-left: 8px">2 selected</span></div>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="content_copy" aria-label="Copy"></x-import></span>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="forward" aria-label="Forward to a private chat"></x-import></span>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="visibility_off" aria-label="Hide on this phone"></x-import></span>
+</div>
+</sc-if>
+<sc-if value="{{barSearch}}" hint-placeholder-val="{{ false }}">
+<div class="fb-bar" style="top: {{insetTop}}" role="search">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Close search" on-click="{{closeOv}}"></x-import></span>
+<div class="fb-pill" style="cursor: text; padding-left: 16px"><span class="body-large" style="flex-grow: 1">power</span><span class="label-medium" style="color: var(--on-surface-variant)" aria-live="polite">1 of 2</span></div>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="keyboard_arrow_up" aria-label="Previous match"></x-import></span>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="keyboard_arrow_down" aria-label="Next match"></x-import></span>
+</div>
+</sc-if>
+
+<div style="padding: {{bannerPad}}">
+<x-import component-from-global-scope="M3E.Card" variant="filled">
+<div style="display: flex; gap: 12px; align-items: center" role="note">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{bannerIcon}}</span>
+<span class="body-medium">{{bannerText}}</span>
+</div>
+</x-import>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow: hidden; box-sizing: border-box; padding: {{listPad}}; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+<sc-if value="{{m.sys}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: center; display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)">
+<span class="m3e-icon i20" aria-hidden="true">{{m.icon}}</span><span class="label-medium">{{m.text}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.divider}}" hint-placeholder-val="{{ false }}">
+<div role="separator" aria-label="{{m.text}}" style="display: flex; align-items: center; gap: 8px; color: var(--primary)"><span style="flex-grow: 1; height: 1px; background: var(--outline-variant)"></span><span class="label-medium">{{m.text}}</span><span style="flex-grow: 1; height: 1px; background: var(--outline-variant)"></span></div>
+</sc-if>
+<sc-if value="{{m.in}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding-left: {{m.selPad}}; transform: translateX({{m.tx}}); opacity: {{m.op}}">
+<sc-if value="{{m.selShow}}" hint-placeholder-val="{{ false }}"><span class="lv-sel" aria-hidden="true" style="left: 0; background: {{m.selBg}}; border: {{m.selBorder}}; color: var(--on-primary)"><sc-if value="{{m.selected}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i16">check</span></sc-if></span></sc-if>
+<sc-if value="{{m.swipe}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -44px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: var(--corner-full); background: var(--secondary-container); color: var(--on-secondary-container); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">reply</span></span></sc-if>
+<sc-if value="{{m.showNick}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="lv-nick" aria-label="{{m.nickAria}}" aria-haspopup="menu">
+<span class="label-medium" style="width: 24px; height: 24px; flex: none; border-radius: var(--corner-full); background: {{m.avBg}}; color: {{m.avFg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{m.initial}}</span>
+<span class="title-small">{{m.nick}}</span>
+<sc-if value="{{m.verified}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" style="color: var(--on-surface-variant)" aria-hidden="true">verified</span></sc-if>
+<sc-if value="{{m.fp}}" hint-placeholder-val="{{ false }}"><span class="label-medium mono" style="color: var(--on-surface-variant)">{{m.fp}}</span></sc-if>
+<span class="label-small" style="color: var(--on-surface-variant)">{{m.time}}</span>
+</button>
+</sc-if>
+<sc-if value="{{m.big}}" hint-placeholder-val="{{ false }}"><span class="lv-e" role="img" aria-label="{{m.bigAria}}" style="font-size: 48px; line-height: 1.1; padding: 0 4px">{{m.text}}</span></sc-if>
+<sc-if value="{{m.bubble}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="lv-bub" aria-label="{{m.aria}}" onClick="{{m.open}}" style="border-radius: 4px 16px 16px 16px; background: {{m.bg}}; outline: {{m.hl}}; outline-offset: 2px">
+<sc-if value="{{m.quote}}" hint-placeholder-val="{{ false }}"><span class="lv-quote" aria-hidden="true"><span class="m3e-icon i20" style="color: var(--primary)">reply</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="title-small" style="color: var(--primary)">{{m.qWho}}</span><span class="body-small lt-trunc" style="color: var(--on-surface-variant)">{{m.qText}}</span></span></span></sc-if>
+<span class="body-large">{{m.a}}<sc-if value="{{m.b}}" hint-placeholder-val="{{ false }}"><mark class="lv-hl">{{m.b}}</mark></sc-if>{{m.c}}</span>
+</button>
+</sc-if>
+<sc-if value="{{m.rx}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; flex-wrap: wrap; padding-top: 4px">
+<sc-for list="{{m.rx}}" as="r" hint-placeholder-count="2"><button type="button" class="lv-rx anim-pop" aria-pressed="{{r.mine}}" aria-label="{{r.aria}}"><span class="lv-e" aria-hidden="true">{{r.e}}</span><span class="label-medium" aria-hidden="true">{{r.n}}</span></button></sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.out}}" hint-placeholder-val="{{ false }}">
+<div class="{{m.anim}}" style="align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; opacity: {{m.op}}; transform-origin: right bottom">
+<button type="button" class="lv-bub" aria-label="{{m.aria}}" onClick="{{m.open}}" style="border-radius: 16px 16px 4px 16px; background: var(--primary-container); color: var(--on-primary-container)">
+<sc-if value="{{m.quote}}" hint-placeholder-val="{{ false }}"><span class="lv-quote" aria-hidden="true"><span class="m3e-icon i20">reply</span><span style="display: flex; flex-direction: column; min-width: 0"><span class="title-small">{{m.qWho}}</span><span class="body-small lt-trunc">{{m.qText}}</span></span></span></sc-if>
+<span class="body-large">{{m.a}}<sc-if value="{{m.b}}" hint-placeholder-val="{{ false }}"><mark class="lv-hl">{{m.b}}</mark></sc-if>{{m.c}}</span>
+<span class="label-small" style="align-self: flex-end; display: flex; align-items: center; gap: 4px"><sc-if value="{{m.err}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i16" style="color: var(--error)">error</span></sc-if>{{m.time}} · {{m.st}}</span>
+</button>
+<sc-if value="{{m.err}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 4px"><span class="body-small" style="color: var(--error)">Not sent. Nobody is in range right now.</span><x-import component-from-global-scope="M3E.Button" variant="text" size="s">Send again</x-import></div>
+</sc-if>
+<sc-if value="{{m.rx}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{m.rx}}" as="r" hint-placeholder-count="2"><button type="button" class="lv-rx anim-pop" aria-pressed="{{r.mine}}" aria-label="{{r.aria}}"><span class="lv-e" aria-hidden="true">{{r.e}}</span><span class="label-medium" aria-hidden="true">{{r.n}}</span></button></sc-for></div>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div class="fb-bar fb-bottom" style="top: auto; bottom: {{composerBottom}}; align-items: flex-end">
+<div class="fb-field" style="padding-left: 4px; flex-direction: column; align-items: stretch">
+<sc-if value="{{replyOn}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Replying to Alex #B71C: Does anyone have a spare power bank?" style="display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; padding: 4px 4px 4px 10px; border-radius: var(--corner-medium); background: var(--surface-container-highest)">
+<span class="m3e-icon i20" aria-hidden="true" style="color: var(--primary)">reply</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column"><span class="title-small" style="color: var(--primary)">Alex <span class="mono label-medium">#B71C</span></span><span class="body-small lt-trunc" style="color: var(--on-surface-variant)">Does anyone have a spare power bank?</span></span>
+<x-import component-from-global-scope="M3E.IconButton" icon="close" size="xs" aria-label="Cancel reply" on-click="{{closeOv}}"></x-import>
+</div>
+</sc-if>
+<div style="display: flex; align-items: flex-end; gap: 4px">
+<x-import component-from-global-scope="M3E.IconButton" icon="mood" size="s" aria-label="Emoji"></x-import>
+<div class="fb-in">
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="color: var(--on-surface-variant)">You can read this history. Sending is off until you are back in the area.</span></sc-if>
+<label for="lv-msg" class="sr">Message everyone in this area</label>
+<textarea id="lv-msg" class="body-large fb-ta" rows="1" placeholder="Message everyone in this area" disabled="{{left}}">{{draft}}</textarea>
+</div>
+</div>
+</div>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="{{sendVariant}}" size="s" icon="send" aria-label="Send to everyone in this area" disabled="{{sendOff}}" on-click="{{send}}"></x-import></span>
+</div>
+
+<sc-if value="{{snack}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{snackBottom}}; z-index: 4; min-height: 48px; box-sizing: border-box; padding: 4px 8px 4px 16px; display: flex; align-items: center; gap: 8px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)">
+<span class="body-medium" style="flex-grow: 1">{{snack}}</span><button type="button" class="label-large" onClick="{{closeOv}}" style="all: unset; cursor: pointer; color: var(--inverse-primary); padding: 12px 8px">Undo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{keyboard}}" hint-placeholder-val="{{ false }}">
+<div class="fb-kb" style="height: {{kbH}}; z-index: 5"><span class="label-large">System keyboard (drawn by the OS)</span></div>
+</sc-if>
+
+<sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
+<div class="anim-fade" onClick="{{closeOv}}" style="position: absolute; inset: 0; z-index: 7; background: color-mix(in srgb, var(--scrim) 32%, transparent)"></div>
+<div style="position: absolute; left: 16px; top: 214px; z-index: 8; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+<sc-if value="{{rxRow}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="React. One reaction per person, public" class="anim-pop" style="transform-origin: left bottom; display: flex; align-items: center; gap: 0; padding: 2px 4px; border-radius: var(--corner-full); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<sc-for list="{{rxPick}}" as="e" hint-placeholder-count="6"><button type="button" class="lv-er lv-e" aria-label="{{e.aria}}" onClick="{{e.pick}}">{{e.e}}</button></sc-for>
+</div>
+</sc-if>
+<div class="body-large anim-lift" style="max-width: 288px; box-sizing: border-box; padding: 8px 12px; border-radius: 4px 16px 16px 16px; background: var(--surface-container-high); box-shadow: var(--elevation-level2); transform-origin: left center">Does anyone have a spare power bank?</div>
+<div role="menu" aria-label="Message from Alex #B71C" class="anim-menu" style="transform-origin: left top; width: 248px; padding: 8px 0; border-radius: var(--corner-large); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<sc-for list="{{menu}}" as="it" hint-placeholder-count="7">
+<sc-if value="{{it.sep}}" hint-placeholder-val="{{ false }}"><div role="separator" style="height: 1px; margin: 4px 0; background: var(--outline-variant)"></div></sc-if>
+<sc-if value="{{it.label}}" hint-placeholder-val="{{ true }}"><button type="button" role="menuitem" class="lv-mi" onClick="{{it.go}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{it.icon}}</span><span class="body-large" style="flex-grow: 1">{{it.label}}</span></button></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{infoOn}}" hint-placeholder-val="{{ false }}">
+<div class="anim-fade" onClick="{{closeOv}}" style="position: absolute; inset: 0; z-index: 7; background: color-mix(in srgb, var(--scrim) 32%, transparent)"></div>
+<div role="dialog" aria-label="Message info" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPadB}}; border-radius: var(--corner-extra-large) var(--corner-extra-large) 0 0; background: var(--surface-container-low)">
+<div style="display: flex; justify-content: center; padding: 16px 0 8px" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: 2px; background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<h2 class="title-large" style="margin: 0; padding: 8px 24px 4px">Message info</h2>
+<p class="body-medium lt-trunc" style="margin: 0; padding: 0 24px 8px; color: var(--on-surface-variant)">“Does anyone have a spare power bank?”</p>
+<sc-for list="{{info}}" as="r" hint-placeholder-count="6">
+<div class="lv-sh-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{r.icon}}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="body-large">{{r.k}}</span><span class="body-medium {{r.cls}}" style="color: var(--on-surface-variant)">{{r.v}}</span></span></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true" style="z-index: 9"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true" style="z-index: 9"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","swipe-reply","replying","reply-sent","msg-menu","msg-menu-rx","select","info","not-sent","search","hidden","reactions","left"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ov: '' }; }
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    // In the clickable prototype the normal state reacts to taps: a local overlay state stands in for the props state.
+    const base = this.props.state ?? 'normal';
+    const st = base === 'normal' && this.state && this.state.ov ? this.state.ov : base;
+    const say = (k) => { if (this.props.onNav) this.props.onNav(k); };
+    const loc = (v) => () => { say('local'); this.setState({ ov: v }); };
+    const np = () => say('np');
+    const goBack = () => { if (this.props.onNav) this.props.onNav('back'); };
+    const sel = st === 'select';
+    const srch = st === 'search';
+    const q = srch ? 'power' : '';
+    const split = (t) => { const k = q ? t.toLowerCase().indexOf(q) : -1; return k < 0 ? [t, '', ''] : [t.slice(0, k), t.slice(k, k + q.length), t.slice(k + q.length)]; };
+    const inn = (o) => {
+      const [a, b, c] = split(o.text);
+      return {
+        in: true, out: false, sys: false, divider: false, open: o.fp === '#B71C' ? loc('msg-menu-rx') : () => say('hint:Tap Alex #B71C’s power bank question to see the actions'), nick: o.nick, initial: o.nick[0], time: o.time, fp: o.fp || '', verified: !!o.v,
+        showNick: o.showNick !== false, big: !!o.big, bubble: !o.big, text: o.text, a, b, c,
+        bigAria: o.nick + ': ' + o.text + ', ' + o.time,
+        bg: o.selected ? 'color-mix(in srgb, var(--primary) 16%, var(--surface-container-high))' : 'var(--surface-container-high)',
+        hl: o.hl ? '2px solid var(--primary)' : 'none',
+        quote: !!o.quote, qWho: o.quote ? o.quote[0] : '', qText: o.quote ? o.quote[1] : '',
+        rx: o.rx || null, swipe: !!o.swipe, tx: o.swipe ? '56px' : '0px', op: o.dim ? '0.38' : '1',
+        selShow: sel, selected: !!o.selected, selPad: sel ? '34px' : '0px',
+        selBg: o.selected ? 'var(--primary)' : 'transparent', selBorder: o.selected ? 'none' : '2px solid var(--outline)',
+        avBg: 'var(--id-' + o.id + '-container)', avFg: 'var(--on-id-' + o.id + '-container)',
+        nickAria: o.nick + (o.v ? ', verified' : '') + (o.fp ? ', fingerprint starts ' + o.fp.slice(1) : '') + '. Open options',
+        aria: o.nick + (o.quote ? ', reply to ' + o.quote[0] : '') + ': ' + o.text + ', ' + o.time + '. Tap for options, swipe right to reply'
+      };
+    };
+    const out = (o) => {
+      const [a, b, c] = split(o.text);
+      return { out: true, in: false, sys: false, divider: false, open: np, text: o.text, a, b, c, time: o.time, st: o.err ? 'Not sent' : 'Sent', err: !!o.err,
+        quote: !!o.quote, qWho: o.quote ? o.quote[0] : '', qText: o.quote ? o.quote[1] : '', rx: o.rx || null, op: o.dim ? '0.38' : '1', anim: o.anim ? 'anim-msg-new' : '',
+        aria: 'You' + (o.quote ? ', reply to ' + o.quote[0] : '') + ': ' + o.text + ', ' + o.time + ', ' + (o.err ? 'not sent' : 'sent') };
+    };
+    const sys = (icon, text) => ({ sys: true, in: false, out: false, divider: false, icon, text });
+    const div = (text) => ({ divider: true, sys: false, in: false, out: false, text });
+    const rxOn = st === 'reactions';
+    const R = (e, n, mine, nm) => ({ e, n: String(n), mine: mine ? 'true' : 'false', aria: nm + ', ' + n + (n === 1 ? ' person' : ' people') + (mine ? ', including you. Double tap to remove yours' : '. Double tap to add yours') });
+    const powerQ = ['Alex #B71C', 'Does anyone have a spare power bank?'];
+    let msgs = [
+      sys('radar', 'Alex joined the area'),
+      inn({ nick: 'Alex', id: 1, time: '14:10', text: 'Is the water point still open?', fp: '#A04E', selected: sel, dim: st === 'hidden' && false }),
+      inn({ nick: 'Nino', id: 3, time: '14:11', text: 'Yes, until 20:00. East side.', v: true, quote: ['Alex #A04E', 'Is the water point still open?'], rx: rxOn ? [R('👍', 4, true, 'Thumbs up'), R('🙏', 1, false, 'Folded hands')] : null }),
+      inn({ nick: 'Alex', id: 1, time: '14:11', text: '🙏', fp: '#A04E', big: true }),
+      div('2 new messages'),
+      inn({ nick: 'Alex', id: 6, time: '14:12', text: 'Does anyone have a spare power bank?', fp: '#B71C', selected: sel, swipe: st === 'swipe-reply', hl: false, rx: rxOn ? [R('🔋', 2, false, 'Battery')] : null }),
+      inn({ nick: 'Sam', id: 5, time: '14:12', text: 'Try the info tent, they had power banks this morning', fp: '#3F02' })
+    ];
+    if (st === 'hidden') msgs = msgs.filter((m) => !(m.nick === 'Sam'));
+    if (['reply-sent', 'reactions', 'search', 'info', 'msg-menu', 'msg-menu-rx', 'select', 'hidden'].includes(st)) msgs = msgs.concat([out({ text: 'I have one at tent 4', time: '14:13', quote: powerQ, anim: st === 'reply-sent', rx: rxOn ? [R('❤️', 3, false, 'Red heart')] : null })]);
+    if (st === 'not-sent') msgs = msgs.concat([sys('link_off', 'Everyone left the area'), out({ text: 'I have one at tent 4', time: '14:13', quote: powerQ, err: true })]);
+    if (st === 'left') msgs = msgs.concat([out({ text: 'I have one at tent 4', time: '14:13', quote: powerQ }), sys('link_off', 'You left the area at 14:40')]);
+    if (st === 'normal') msgs = msgs.concat([out({ text: 'I have one at tent 4', time: '14:13', quote: powerQ })]);
+    const kb = st === 'replying';
+    const kbH = ios ? 336 : 300;
+    const insetB = ios ? 34 : 24;
+    const compB = kb ? kbH : insetB;
+    const compH = st === 'replying' ? 112 : (st === 'left' ? 96 : 64);
+    const snack = st === 'hidden' ? 'Hidden on this phone. Others in the area still see it.' : '';
+    const peopleIn = { 'not-sent': 0, left: 0 }[st];
+    const reach = st === 'left' ? 'Out of range' : (st === 'not-sent' ? 'Nobody in range' : '12 in this area · Public');
+    const menuOn = st === 'msg-menu' || st === 'msg-menu-rx';
+    const menu = [
+      { icon: 'reply', label: 'Reply', go: loc('replying') }, { icon: 'content_copy', label: 'Copy' }, { icon: 'forward', label: 'Forward to a private chat' },
+      { icon: 'check_circle', label: 'Select', go: loc('select') }, { icon: 'info', label: 'Info', go: loc('info') }, { sep: true, label: '' },
+      { icon: 'lock', label: 'Message privately' }, { icon: 'visibility_off', label: 'Hide on this phone', go: loc('hidden') }, { icon: 'block', label: 'Block Alex #B71C' }
+    ].map((x) => Object.assign({ sep: false, go: np }, x));
+    const nm = { '👍': 'Thumbs up', '❤️': 'Red heart', '😂': 'Face with tears of joy', '🙏': 'Folded hands', '🔋': 'Battery', '👀': 'Eyes' };
+    return {
+      ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
+      theme, goBack, msgs, android: !ios,
+      insetTop: ios ? '47px' : '24px',
+      barNormal: !sel && !srch, barSelect: sel, barSearch: srch,
+      bannerPad: (ios ? 119 : 96) + 'px 16px 0',
+      bannerIcon: st === 'left' ? 'link_off' : 'public',
+      bannerText: st === 'left' ? 'You are no longer in this area.' : 'Public. Not encrypted. Anyone in this area can read this.',
+      reach, reachIcon: (st === 'left' || st === 'not-sent') ? 'link_off' : 'radar', reachColor: st === 'not-sent' ? 'var(--error)' : 'var(--on-surface-variant)',
+      listPad: '12px 16px ' + (compB + compH + 8) + 'px',
+      composerBottom: compB + 'px', keyboard: kb, kbH: kbH + 'px', replyOn: st === 'replying',
+      draft: st === 'replying' ? 'I have one at tent 4' : '', left: st === 'left', sendOff: st === 'left', sendVariant: st === 'replying' ? 'filled' : 'tonal',
+      snack, snackBottom: (compB + compH + 8) + 'px',
+      menuOn, menu, rxRow: st === 'msg-menu-rx',
+      rxPick: ['👍', '❤️', '😂', '🙏', '👀', '🔋'].map((e) => ({ e, aria: 'React with ' + nm[e], pick: loc('reactions') })),
+      goSearch: loc('search'), closeOv: loc(''), send: st === 'replying' ? loc('reply-sent') : np,
+      infoOn: st === 'info', sheetPadB: (insetB + 16) + 'px',
+      info: [
+        { icon: 'person', k: 'From Alex', v: 'B71C 9F20 44AE 0D13 (not verified)', cls: 'mono' },
+        { icon: 'schedule', k: 'Sent 14:12:07', v: 'By the sender’s clock. Received 14:12:08.', cls: '' },
+        { icon: 'route', k: 'Direct, 1 hop', v: 'Live messages travel one hop only.', cls: '' },
+        { icon: 'verified_user', k: 'Signature valid', v: 'Signed with Alex’s key, so nobody changed it on the way.', cls: '' },
+        { icon: 'public', k: 'Public', v: 'Not encrypted. Anyone in range could read it.', cls: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

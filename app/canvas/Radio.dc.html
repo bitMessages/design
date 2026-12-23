@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live talk (walkie-talkie)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.rd-ptt{all:unset;box-sizing:border-box;width:168px;height:168px;border-radius:var(--corner-full);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:none;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial),transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.rd-ptt:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.rd-ptt[data-on="true"]{border-radius:var(--corner-extra-large);transform:scale(1.04)}
+.rd-ptt[aria-disabled="true"]{cursor:default}
+.rd-ic{--_icon:48px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 48 !important}
+.rd-av{width:56px;height:56px;box-sizing:border-box;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion: reduce){.rd-ptt{transition:none}.rd-ptt[data-on="true"]{transform:none}}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div class="fb-bar" style="top: {{insetTop}}">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="End live talk and go back" on-click="{{goBack}}"></x-import></span>
+<div class="fb-pill" role="heading" aria-level="1" style="cursor: default">
+<span class="label-large" aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--id-1-container); color: var(--on-id-1-container); display: flex; align-items: center; justify-content: center">HT</span>
+<span style="min-width: 0; display: flex; flex-direction: column"><span class="title-small">Hike team · live talk</span><span class="body-small" style="color: var(--on-surface-variant)">{{reach}}</span></span>
+</div>
+</div>
+<div style="flex-grow: 1; box-sizing: border-box; padding: {{padTop}} 24px {{padBot}}; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div role="list" aria-label="People in live talk" style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap">
+<sc-for list="{{people}}" as="pp" hint-placeholder-count="4">
+<div role="listitem" aria-label="{{pp.aria}}" style="width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: {{pp.op}}">
+<span class="rd-av title-medium" aria-hidden="true" style="background: {{pp.bg}}; color: {{pp.fg}}; outline: {{pp.ring}}; outline-offset: 3px">{{pp.initial}}</span>
+<span class="label-medium" aria-hidden="true" style="text-align: center">{{pp.name}}</span>
+<span class="label-small" aria-hidden="true" style="color: {{pp.subColor}}; text-align: center">{{pp.sub}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{away}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: stretch"><x-import component-from-global-scope="M3E.Card" variant="filled">
+<div style="display: flex; gap: 12px; align-items: flex-start"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">link_off</span><div style="display: flex; flex-direction: column; gap: 4px"><span class="title-small">No one is in range</span><span class="body-medium" style="color: var(--on-surface-variant)">Live talk needs people nearby. A voice message waits in the Outbox and goes when they are back.</span></div></div>
+</x-import></div>
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="m" icon="mic">Record a voice message</x-import>
+</sc-if>
+<sc-if value="{{notAway}}" hint-placeholder-val="{{ true }}">
+<p class="title-medium" role="status" aria-live="polite" style="margin: 0; text-align: center">{{status}}</p>
+<sc-if value="{{talking}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="M3E.ProgressIndicator" type="linear" value="0.1" width="200" aria-label="6 of 60 seconds"></x-import></sc-if>
+<button type="button" class="rd-ptt" data-proto-local="" onPointerDown="{{holdOn}}" onPointerUp="{{holdOff}}" onPointerLeave="{{holdOff}}" data-on="{{onStr}}" aria-disabled="{{offStr}}" aria-label="{{pttAria}}" style="background: {{pttBg}}; color: {{pttFg}}">
+<span class="m3e-icon rd-ic" aria-hidden="true" data-fill="">{{pttIcon}}</span>
+<span class="emphasized-title-medium" aria-hidden="true">{{pttLabel}}</span>
+</button>
+<p class="body-medium" style="margin: 0; text-align: center; color: var(--on-surface-variant)">Up to 60 s each turn. Nothing is saved. One person talks at a time.</p>
+</sc-if>
+</div>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["ready","talking","listening","away"],"default":"ready"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Proposal (ADR-052 draft): TALK_REQUEST / GRANT / FRAME / END, Opus 8 to 12 kbps. Beyond the code.
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const st = (this.state && this.state.ov) || (this.props.state ?? 'ready');
+    const V = 'var(--on-surface-variant)';
+    const p = (name, id, sub, near, speaking) => ({ name, initial: name[0], sub, op: near ? '1' : '0.38', bg: 'var(--id-' + id + '-container)', fg: 'var(--on-id-' + id + '-container)',
+      ring: speaking ? '3px solid var(--primary)' : 'none', subColor: speaking ? 'var(--primary)' : V, aria: name + '. ' + sub });
+    const away = st === 'away';
+    const people = [
+      p('You', 4, st === 'talking' ? 'talking' : 'in range', !away, st === 'talking'),
+      p('Nino', 3, st === 'listening' ? 'talking' : away ? 'out of range' : 'in range', !away, st === 'listening'),
+      p('Ana', 1, away ? 'out of range' : 'in range', !away, false),
+      p('Luka', 2, 'out of range', false, false)
+    ];
+    const talking = st === 'talking'; const listening = st === 'listening';
+    return {
+      theme: this.props.theme ?? 'light', android: !ios, insetTop: ios ? '47px' : '24px',
+      padTop: ((ios ? 47 : 24) + 96) + 'px', padBot: (ios ? 50 : 48) + 'px',
+      goBack: () => { if (this.props.onNav) this.props.onNav('back'); },
+      holdOn: () => { if (st === 'away' || st === 'listening') return; if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'talking' }); },
+      holdOff: () => { if (this.state && this.state.ov === 'talking') this.setState({ ov: '' }); },
+      reach: away ? 'No one in range · not saved' : '3 of 4 in range · not saved',
+      people, away, notAway: !away, talking,
+      status: talking ? 'You are talking · 0:06' : listening ? 'Nino is talking' : 'Ready',
+      onStr: talking ? 'true' : 'false', offStr: listening ? 'true' : 'false',
+      pttBg: talking ? 'var(--primary)' : listening ? 'var(--surface-container-highest)' : 'var(--primary-container)',
+      pttFg: talking ? 'var(--on-primary)' : listening ? V : 'var(--on-primary-container)',
+      pttIcon: talking ? 'graphic_eq' : 'settings_voice', pttLabel: talking ? 'Release to stop' : listening ? 'Hold to talk next' : 'Hold to talk',
+      pttAria: talking ? 'Talking. Release to stop' : listening ? 'Nino is talking. Hold to talk next' : 'Hold to talk to 2 people in range'
+    };
+  }
+}
+</script>
+</body>
+</html>

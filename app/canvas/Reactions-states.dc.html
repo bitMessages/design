@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C3 Reactions – private chats only</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 2720px; height: 2036px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Light">
+<h2 class="headline-small" style="margin: 0; height: 32px">Light</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Chips: Sam’s on yours, yours filled</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="reactions" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Long press: your reaction selected</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="reaction-menu" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">New reaction pops in</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="reaction-new" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Sam out of range: yours waits, pale</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="reaction-pending" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Group: no emoji row, no reactions</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Group" theme="light" state="msg-menu" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Home: preview until the next message</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="light" state="reaction" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Dark">
+<h2 class="headline-small" style="margin: 0; height: 32px">Dark</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Chips: Sam’s on yours, yours filled</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="reactions" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Long press: your reaction selected</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="reaction-menu" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">New reaction pops in</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="reaction-new" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Sam out of range: yours waits, pale</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="reaction-pending" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Group: no emoji row, no reactions</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Group" theme="dark" state="msg-menu" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Home: preview until the next message</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Home" theme="dark" state="reaction" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":2036}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

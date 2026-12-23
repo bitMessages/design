@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N3 Search inside the tab bar (v3)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 2720px; height: 3640px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">N3 Search inside the tab bar (v3, Dec 12)</h1>
+<p class="body-large" style="margin: 0; max-width: 1600px">Search is a round glass button at the right end of the floating tab bar on Chats and People. Tapping it widens the button right to left into a compact field inside the bar, while the tab group folds into one round Close button. The screen under it does not change pages: its own list switches to its search state and shows the results in place. Closing reverses both. There is no search page over the tabs any more.</p>
+</div>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="headline-small" style="margin: 0">The bar alone, Android light</h2>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<figure style="margin: 0; width: 392px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 392px; height: 104px; box-sizing: border-box; border: 1px solid var(--outline-variant); border-radius: 4px; background: var(--surface); display: flex; align-items: center; justify-content: center"><dc-import name="Nav6Bar" theme="light" platform="android" sel="{{b.sel}}" search="{{b.search}}" query="{{b.q}}" placeholder="Search chats" hint-size="352px,64px"></dc-import></div>
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><span class="title-medium">{{b.t}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{b.d}}</span></figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="headline-small" style="margin: 0">{{row.title}}</h2>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<sc-for list="{{row.phones}}" as="p" hint-placeholder-count="6">
+<figure style="margin: 0; width: 392px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; border-radius: 4px"><dc-import name="Nav6Phone" theme="{{p.theme}}" platform="{{p.platform}}" tab="{{p.tab}}" state="{{p.state}}" query="{{p.q}}" msgs="{{p.msgs}}" hint-size="390px,844px"></dc-import></div>
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><span class="title-medium">{{p.t}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{p.d}}</span></figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<section style="display: flex; flex-direction: column; gap: 8px; max-width: 2000px">
+<h2 class="headline-small" style="margin: 0 0 8px">Spec</h2>
+<sc-for list="{{spec}}" as="s" hint-placeholder-count="12">
+<div class="n6-tb" style="grid-template-columns: 260px minmax(0, 1fr)"><span class="title-small">{{s.k}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":3640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = (state, t, d, q, msgs) => ({ theme: 'light', platform: 'android', tab: 'chats', state, t, d, q: q == null ? 'sa' : q, msgs: msgs !== false });
+    const i = (tab, state, t, d, q, msgs) => ({ theme: 'dark', platform: 'ios', tab, state, t, d, q: q == null ? 'sa' : q, msgs: msgs !== false });
+    return {
+      bars: [
+        { sel: 'chats', search: 'button', q: '', t: 'A. Closed', d: 'Tab group 296 dp, 8 dp gap, glass search circle 48 dp (56 dp target) at the right end.' },
+        { sel: 'chats', search: 'opening', q: '', t: 'B. Opening, halfway', d: 'The circle keeps its right edge and widens left. The pill shrinks toward a 48 dp circle at the left, other icons fade.' },
+        { sel: 'chats', search: 'open', q: '', t: 'C. Open, nothing typed', d: 'Close circle with the Chats icon, then the 296 dp field: search icon, “Search chats”.' },
+        { sel: 'chats', search: 'open', q: 'sa', t: 'D. Typing “sa”', d: 'A clear button appears at the right end of the field once there is text.' },
+        { sel: 'chats', search: 'back', q: 'sa', t: 'E. Predictive back, 60 %', d: 'The gesture runs the same motion backwards: the field narrows, the tabs come back.' },
+        { sel: 'outbox', search: 'hidden', q: '', t: 'F. Outbox and Settings', d: 'No search here. The slot stays empty so the tabs never move when you switch tabs.' }
+      ],
+      rows: [
+        { title: 'From Chats, Android light', phones: [
+          a('idle', '1. Closed', 'The search button sits at the right end of the tab bar. The top row keeps only the network chip.'),
+          a('search-expanding', '2. Opening, about 200 ms in', 'Button widens right to left inside the bar, the tabs fold into the Close circle. The chip and New chat fade out and the keyboard starts to rise.'),
+          a('search-empty', '3. Open, nothing typed', 'The Chats list stays and becomes the search state: Recent searches (up to 5, each removable, Clear all), then All chats.'),
+          a('search-results', '4. Typing “sa”', 'The same list filters in place: Chats, then Messages. The match is marked. Results update 150 ms after the last key.'),
+          a('search-none', '5. No results', 'Says what was searched and where search looks, so the person knows it is not a fault.'),
+          a('search-back', '6. Predictive back, Android', 'Back gesture in progress: the keyboard goes, the field narrows toward its circle and the tabs return. Let go to close, swipe back to stay.')
+        ] },
+        { title: 'From People, iOS dark, and phase 1', phones: [
+          i('people', 'idle', '7. People, closed', 'Same button in the bar. On People it searches people only.'),
+          i('people', 'search-results', '8. People, typing “sa”', 'The People list filters in place. The QR buttons hide while search is open.'),
+          i('people', 'search-back', '9. iOS edge swipe', 'Swipe from the left edge: same reverse motion, tied to the finger. The Close circle and Esc close at once.'),
+          { theme: 'light', platform: 'android', tab: 'chats', state: 'search-results', q: 'sa', msgs: false, t: '10. Phase 1, no message text', d: 'Until the database can search message text, Chats search finds chats only. No Messages group.' },
+          { theme: 'light', platform: 'android', tab: 'chats', state: 'search-none', q: 'zebra', msgs: false, t: '11. Phase 1, no results', d: 'The hint says message text comes later, so nobody thinks a message is lost.' },
+          { theme: 'dark', platform: 'android', tab: 'chats', state: 'search-empty', q: '', msgs: true, t: '12. Open, Android dark', d: 'Glass field in the bar over the list, the bar rides above the keyboard.' }
+        ] }
+      ],
+      spec: [
+        { k: 'Where', v: 'Chats and People only. The button is part of FloatingTabBar, not of the screen. Outbox and Settings pass search = hidden: the slot is kept empty so the bar is the same width on every tab (352 dp: 296 tab group + 8 gap + 48 circle).' },
+        { k: 'Closed', v: 'Glass circle 48 dp, 56 dp touch target, search icon 24 dp on-surface, same glass and Haze as the tab group. The top-row search circle from v2 is gone; Chats keeps the network chip there.' },
+        { k: 'Opening motion', v: 'The circle keeps its right edge and widens left to 296 dp. At the same time the tab group folds: the pill becomes a 48 dp circle at its left end, the selected icon slides into it, the other icons fade to 0. Widths and edges on expressive default spatial (0.8 / 380, about 500 ms), fades on fast effects (150 ms). The keyboard is requested when the motion starts, not after.' },
+        { k: 'Field', v: 'Inside the bar, 296 × 48 dp: search icon 20 dp, text field (body large), clear button once there is text. Placeholder “Search chats” or “Search people”. No back arrow in the field: the folded tab circle on the left is the Close button.' },
+        { k: 'Screen state', v: 'The tab’s own content switches state, it is not covered. Nothing typed: Recent searches, then the full list (“All chats” or “Everyone”). Typing: the list filters in place, grouped. Chats: Chats, then Messages (phase 2). People: People. Opening a result saves the query in Recent and closes search.' },
+        { k: 'Other chrome', v: 'While search is open the network chip, New chat and the People QR buttons fade out and take no touches. The top row height goes; the list starts 8 dp under the status bar.' },
+        { k: 'Keyboard', v: 'The bar stays visible and rides 8 dp above the keyboard (bottom = IME height + 8). It no longer hides when the keyboard is up. It still hides on scroll down like before, and comes back on scroll up.' },
+        { k: 'Close', v: 'The Close circle, Esc, system back, or opening a result: the reverse motion, the list returns to its normal state, the keyboard goes. The query is dropped unless a result was opened.' },
+        { k: 'Predictive back', v: 'Android 14+: gesture progress drives the reverse motion of the bar (field width, pill, icon fades) and dims the results to 70 %. Cancel springs back. iOS: the same progress from the left edge swipe. No page shrink any more, because there is no page.' },
+        { k: 'Recent searches', v: 'Per tab (Chats and People keep their own). Saved only when a result is opened or the search key is pressed. Kept on this phone, removed by Emergency wipe, never sent.' },
+        { k: 'Messages', v: 'Phase 2. The data layer has no message text search today. Until it has, the Messages group is hidden (frames 10 and 11).' },
+        { k: 'Dropped from v2', v: 'The search page over the tabs, the Nearby now strip, the scope filter chips (All, Chats, People, Messages), the page shrink on back, and hiding the tab bar while search is open.' },
+        { k: 'Screen reader', v: 'Button “Search chats” or “Search people”. When open, the tab group is hidden from the screen reader and the Close circle reads “Close search, back to Chats”. Focus moves to the field. Result count announced politely after typing stops.' },
+        { k: 'Reduce motion', v: 'No widening: the closed and open bars cross-fade in 150 ms. Predictive back still follows the finger, opacity only.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

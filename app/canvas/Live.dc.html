@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live area</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.la-nick{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:var(--corner-small);padding:0 4px;margin-left:-4px}
+.la-nick:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.la-field{box-sizing:border-box;flex-grow:1;min-width:0;height:48px;padding:0 16px;border:none;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface);font:inherit}
+.la-field::placeholder{color:var(--on-surface-variant)}
+.la-field:disabled{opacity:0.38}
+.la-mi{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 12px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.la-mi:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+
+<div class="fb-bar" style="top: {{insetTop}}">
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to chats" on-click="{{goBack}}"></x-import></span>
+<button type="button" class="fb-pill" aria-label="Live area, public chat. {{reach}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i20">public</span></span>
+<span style="min-width: 0; flex-grow: 1; display: flex; flex-direction: column; gap: 0" aria-hidden="true">
+<span style="display: flex; align-items: center; gap: 4px; min-width: 0"><span class="title-small lt-trunc">Live area</span></span>
+<span class="body-small fb-st-full lt-wrap" style="display: flex; align-items: center; column-gap: 4px; color: var(--on-surface-variant); white-space: nowrap"><span class="m3e-icon i16">{{reachIcon}}</span><span>{{reach}}</span></span>
+<span class="fb-st-mini"><span class="m3e-icon i16">{{reachIcon}}</span></span>
+</span>
+</button>
+
+</div>
+
+<div style="padding: {{bannerPad}}">
+<x-import component-from-global-scope="M3E.Card" variant="filled">
+<div style="display: flex; gap: 12px; align-items: center" role="note">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{bannerIcon}}</span>
+<span class="body-medium">{{bannerText}}</span>
+</div>
+</x-import>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; overflow: hidden; box-sizing: border-box; padding: {{listPad}}; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px; text-align: center">
+<span class="m3e-icon i32" aria-hidden="true" style="color: var(--on-surface-variant)">public</span>
+<span class="title-medium">No messages yet</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">12 people in this area can read what you send here.</span>
+</div>
+</sc-if>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+<sc-if value="{{m.sys}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: center; display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)">
+<span class="m3e-icon i20" aria-hidden="true">{{m.icon}}</span>
+<span class="label-medium">{{m.text}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.in}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px">
+<sc-if value="{{m.showMenu}}" hint-placeholder-val="{{ false }}">
+<div role="menu" aria-label="Alex #B71C" style="position: absolute; left: 0; bottom: 100%; z-index: 2; width: 232px; padding: 8px 0; border-radius: var(--corner-extra-small); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<button type="button" role="menuitem" class="la-mi" onClick="{{pickNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">lock</span><span class="body-large">Message privately</span></button>
+<button type="button" role="menuitem" class="la-mi" onClick="{{pickNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">person</span><span class="body-large">View profile</span></button>
+<button type="button" role="menuitem" class="la-mi" onClick="{{pickNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">block</span><span class="body-large">Block</span></button>
+</div>
+</sc-if>
+<button type="button" class="la-nick" aria-label="{{m.nickAria}}" aria-haspopup="menu">
+<span class="label-medium" style="width: 24px; height: 24px; flex: none; border-radius: var(--corner-full); background: {{m.avBg}}; color: {{m.avFg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true">{{m.initial}}</span>
+<span class="title-small">{{m.nick}}</span>
+<sc-if value="{{m.verified}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" style="color: var(--on-surface-variant)" aria-hidden="true">verified</span></sc-if>
+<sc-if value="{{m.fp}}" hint-placeholder-val="{{ false }}"><span class="label-medium mono" style="color: var(--on-surface-variant)">{{m.fp}}</span></sc-if>
+<span class="label-small" style="color: var(--on-surface-variant)">{{m.time}}</span>
+</button>
+<div class="body-large" style="max-width: 288px; box-sizing: border-box; padding: 8px 12px; border-radius: 4px 16px 16px 16px; background: var(--surface-container-high)">{{m.text}}</div>
+</div>
+</sc-if>
+<sc-if value="{{m.out}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 288px; box-sizing: border-box; padding: 8px 12px; border-radius: 16px 16px 4px 16px; background: var(--primary-container); color: var(--on-primary-container); display: flex; flex-direction: column; gap: 2px">
+<span class="body-large">{{m.text}}</span>
+<span class="label-small" style="align-self: flex-end">{{m.time}} · Sent</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+
+<div class="fb-bar fb-bottom" style="top: auto; bottom: {{composerBottom}}; align-items: flex-end">
+<div class="fb-field" style="padding-left: 12px">
+<div class="fb-in">
+<sc-if value="{{left}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="color: var(--on-surface-variant)">You can read this history. Sending is off until you are back in the area.</span></sc-if>
+<label for="la-msg" class="sr">Message everyone in this area</label>
+<textarea id="la-msg" class="body-large fb-ta" rows="{{rows}}" placeholder="Message everyone in this area" disabled="{{left}}" aria-describedby="la-count">{{draft}}</textarea>
+<sc-if value="{{counter.show}}" hint-placeholder-val="{{ false }}">
+<span id="la-count" style="display: flex; align-items: flex-start; gap: 8px; padding-top: 2px" aria-live="polite">
+<span class="body-small" style="flex-grow: 1; color: {{counter.hintColor}}">{{counter.hint}}</span>
+<span class="label-medium" style="flex: none; color: {{counter.color}}">{{counter.text}}</span>
+</span>
+</sc-if>
+</div>
+</div>
+<span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="{{sendVariant}}" size="s" icon="send" aria-label="Send to everyone in this area" disabled="{{sendOff}}"></x-import></span>
+</div>
+<sc-if value="{{scrollBtn}}" hint-placeholder-val="{{ false }}">
+<span class="fb-btn" style="position: absolute; right: 8px; bottom: {{scrollBtnBottom}}; z-index: 3"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="keyboard_arrow_down" aria-label="Scroll to the latest message"></x-import></span>
+</sc-if>
+<sc-if value="{{keyboard}}" hint-placeholder-val="{{ false }}">
+<div class="fb-kb" style="height: {{kbH}}"><span class="label-large">System keyboard (drawn by the OS)</span></div>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+<sc-if value="{{mmOn}}" hint-placeholder-val="{{ false }}"><dc-import name="MsgMenu" data="{{mmData}}" on-pick="{{mmPick}}" hint-size="390px,844px"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","menu","msg-menu","empty","left","limit-near","limit-over"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const goBack = () => { if (this.props.onNav) this.props.onNav('back'); };
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const state = this.props.state ?? 'normal';
+    const inn = (nick, id, time, text, fp, verified) => ({
+      in: true, sys: false, out: false, nick, initial: nick[0], time, text, fp: fp || '', verified: !!verified, showMenu: false,
+      avBg: 'var(--id-' + id + '-container)', avFg: 'var(--on-id-' + id + '-container)',
+      nickAria: nick + (verified ? ', verified' : '') + (fp ? ', fingerprint starts ' + fp.slice(1) : '') + '. Open options'
+    });
+    const sys = (icon, text) => ({ sys: true, in: false, out: false, icon, text });
+    const out = (text, time) => ({ out: true, in: false, sys: false, text, time });
+    let msgs = [
+      sys('radar', 'Alex joined the area'),
+      inn('Alex', 1, '14:10', 'Is the water point still open?', '#A04E'),
+      inn('Nino', 3, '14:11', 'Yes, until 20:00. East side.', '', true),
+      sys('route', 'Sam is 3 hops away now'),
+      Object.assign(inn('Alex', 6, '14:12', 'Does anyone have a spare power bank?', '#B71C'), { showMenu: state === 'menu' }),
+      out('I have one at tent 4', '14:13')
+    ];
+    const lim = state === 'limit-near' || state === 'limit-over';
+    if (state === 'empty') msgs = [];
+    if (state === 'left') msgs = msgs.concat([sys('link_off', 'You left the area at 14:40')]);
+    return {
+      ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
+      theme, goBack, msgs,
+      android: !ios, insetTop: ios ? '47px' : '24px', composerBottom: ios ? '34px' : '24px',
+      listPad: '16px 16px ' + ((ios ? 34 : 24) + (state === 'left' ? 100 : lim ? 160 : 64) + 8) + 'px',
+      rows: lim ? 4 : 1, keyboard: false, kbH: '0px', scrollBtn: false, scrollBtnBottom: '0px',
+      // Live area: one packet, up to 500 bytes. Counter after 80% (400 B).
+      draft: lim ? (state === 'limit-over' ? 'Water point at the east side closes at 20:00 tonight. The fire is moved to the north gate because of the wind. Please bring your own cups, we have only twelve. If you have a spare power bank, tent 4 needs one for the radio. Kids meet at the blue tent at 18:00 for the games. The first aid kit is at tent 9 with Nino. Quiet time starts at 23:00, so please keep the music low after that. Breakfast is at 08:00 by the fire. Thank you all! Bring a plate and a spoon, we are short of both. Ask Ana if you need one.' : 'Water point at the east side closes at 20:00 tonight. The fire is moved to the north gate because of the wind. Please bring your own cups, we have only twelve. If you have a spare power bank, tent 4 needs one for the radio. Kids meet at the blue tent at 18:00 for the games. The first aid kit is at tent 9 with Nino. Quiet time starts at 23:00, so please keep the music low after that. Breakfast is at 08:00 by the fire. Thank you all!') : '',
+      counter: state === 'limit-near' ? { show: true, text: '65 left', color: 'var(--on-surface-variant)', hint: 'Live messages fit one packet.', hintColor: 'var(--on-surface-variant)' }
+        : state === 'limit-over' ? { show: true, text: '\u22129', color: 'var(--error)', hint: 'Too long for the Live area. Shorten it.', hintColor: 'var(--error)' } : { show: false },
+      sendOff: state === 'left' || state === 'limit-over', sendVariant: lim ? 'filled' : 'tonal',
+      empty: state === 'empty', left: state === 'left', menu: state === 'menu',
+      pickNp: () => { if (this.props.onNav) this.props.onNav('np'); },
+      mmOn: state === 'msg-menu', mmData: { ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined, out: false, who: 'Alex #B71C', text: 'Does anyone have a spare power bank?', time: '14:12', live: true, top: 260 },
+      mmPick: (k) => { if (this.props.onNav && k !== 'close') this.props.onNav('np'); },
+      bannerPad: (ios ? 119 : 96) + 'px 16px 0',
+      reachIcon: state === 'left' ? 'link_off' : 'radar',
+      reach: state === 'left' ? 'Out of range' : '12 in this area · Public',
+      bannerIcon: state === 'left' ? 'link_off' : 'public',
+      bannerText: state === 'left' ? 'You are no longer in this area.' : 'Public. Not encrypted. Anyone in this area can read this.'
+    };
+  }
+}
+</script>
+</body>
+</html>

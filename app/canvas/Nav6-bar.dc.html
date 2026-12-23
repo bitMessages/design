@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N1 Floating tab bar: states, surface, scroll</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 2400px; height: 3400px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">N1 Floating tab bar</h1>
+<p class="body-large" style="margin: 0; max-width: 1400px">Version 2, after Ruslan&#39;s review on Dec 11: no container and no labels. Four icons float over the content, which is softened by a progressive Haze blur and a light surface wash. Only the selected tab has a surface: a glass pill with a soft shadow and a highlight on its top edge. The pill moves on two springs, so it stretches toward the new tab and then settles. Press and slide, and the pill becomes a clearer, bigger lens with the tab name in a bubble above it.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="headline-small" style="margin: 0">States on both platforms, light and dark</h2>
+<div style="display: grid; grid-template-columns: 200px repeat(6, minmax(0, 1fr)); gap: 16px; align-items: end">
+<span></span>
+<sc-for list="{{heads}}" as="h" hint-placeholder-count="6"><div style="display: flex; flex-direction: column; gap: 4px"><span class="title-medium">{{h.t}}</span><span class="body-small" style="color: var(--on-surface-variant); min-height: 48px">{{h.d}}</span></div></sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 200px repeat(6, minmax(0, 1fr)); gap: 16px; align-items: stretch">
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 4px"><span class="title-medium">{{r.label}}</span><span class="body-small" style="color: var(--on-surface-variant)">{{r.sub}}</span></div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6">
+<div data-theme="{{c.theme}}" style="height: 168px; position: relative; overflow: hidden; border-radius: 16px; border: 1px solid var(--outline-variant); background: var(--surface); color: var(--on-surface)">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 72px; display: flex; flex-direction: column; gap: 10px; opacity: 0.9">
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--id-0-container)"></span><span class="body-medium">See you at the north gate at 18:00</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--id-5-container)"></span><span class="body-medium">Battery at 40%. I stay near the tent.</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--id-6-container)"></span><span class="body-medium">Water point moved</span></div>
+</div>
+<div class="{{c.hz}}" aria-hidden="true" style="height: 120px"></div>
+<div style="position: absolute; left: 50%; bottom: 16px; margin-left: -148px">
+<dc-import name="Nav6Bar" theme="{{c.theme}}" platform="{{c.platform}}" sel="{{c.sel}}" mode="{{c.mode}}" at="{{c.at}}" from="{{c.from}}" solid="{{c.solid}}" hint-size="296px,64px"></dc-import>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="headline-small" style="margin: 0">In the screen: rest, slide, hold, scroll</h2>
+<div style="display: flex; gap: 48px; align-items: flex-start">
+<sc-for list="{{phones}}" as="p" hint-placeholder-count="5">
+<figure style="margin: 0; width: 392px; display: flex; flex-direction: column; gap: 12px">
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; border-radius: 4px"><dc-import name="Nav6Phone" theme="{{p.theme}}" platform="{{p.platform}}" tab="{{p.tab}}" state="{{p.state}}" at="{{p.at}}" from="{{p.from}}" hint-size="390px,844px"></dc-import></div>
+<figcaption style="display: flex; flex-direction: column; gap: 4px"><span class="title-medium">{{p.t}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{p.d}}</span></figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 8px; max-width: 1800px">
+<h2 class="headline-small" style="margin: 0 0 8px">Spec</h2>
+<sc-for list="{{spec}}" as="s" hint-placeholder-count="10">
+<div class="n6-tb" style="grid-template-columns: 240px minmax(0, 1fr)"><span class="title-small">{{s.k}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const modes = [
+      { mode: 'idle', sel: 'chats', at: 0, from: 'chats' },
+      { mode: 'pressed', sel: 'chats', at: 1, from: 'chats' },
+      { mode: 'stretch', sel: 'outbox', at: 2, from: 'chats' },
+      { mode: 'drag', sel: 'chats', at: 1.55, from: 'chats' },
+      { mode: 'longpress', sel: 'chats', at: 2, from: 'chats' },
+      { mode: 'focus', sel: 'chats', at: 3, from: 'chats' }
+    ];
+    const mkRow = (label, sub, theme, platform, solid) => ({ label, sub, cells: modes.map((m) => Object.assign({ theme, platform, solid: !!solid, hz: 'n6-hz n6-hz-b' + (solid ? ' solid' : '') }, m)) });
+    return {
+      heads: [
+        { t: 'Rest', d: 'Chats selected. Outbox shows 1 failed.' },
+        { t: 'Pressed', d: 'State layer 10 % in the pill shape, icon shrinks to 0.86 and springs back.' },
+        { t: 'Moving, mid-way', d: 'Chats to Outbox: the leading edge is already there, the trailing edge follows.' },
+        { t: 'Sliding', d: 'Lens follows the finger: 1.16 x 1.24, clearer glass, bright rim. Tab name above it.' },
+        { t: 'Held 400 ms', d: 'Lens over the held tab and its name above. Letting go does not switch.' },
+        { t: 'Keyboard focus', d: '3 dp primary ring inside the tab.' }
+      ],
+      rows: [
+        mkRow('Android, light', 'No container. Pill: secondary-container 62 %, blur 16, soft shadow, top highlight', 'light', 'android'),
+        mkRow('Android, dark', 'Same; highlight 20 %, shadow 55 %', 'dark', 'android'),
+        mkRow('iOS, light', 'Neutral glass pill (on-surface 9 %) instead of the tonal tint', 'light', 'ios'),
+        mkRow('iOS, dark', 'Same in dark', 'dark', 'ios'),
+        mkRow('No blur, light', 'Android 11 and lower, or iOS Reduce Transparency: solid pill, stronger wash', 'light', 'android', true),
+        mkRow('No blur, dark', 'Same rule in dark', 'dark', 'ios', true)
+      ],
+      phones: [
+        { theme: 'light', platform: 'android', tab: 'chats', state: 'idle', at: 0, from: 'chats', t: 'Rest, Android light', d: 'Icons 8 dp above the gesture bar, no container. The list scrolls under a soft Haze band at the bottom and the top.' },
+        { theme: 'dark', platform: 'ios', tab: 'people', state: 'idle', at: 1, from: 'chats', t: 'Rest, iOS dark, People', d: 'Same bar on iOS. People has the search button at the right end of the bar and no New chat button.' },
+        { theme: 'light', platform: 'android', tab: 'chats', state: 'drag', at: 2.4, from: 'chats', t: 'Sliding toward Settings', d: 'The name bubble follows the lens. Content stays on Chats until the finger lifts. A haptic tick at each tab.' },
+        { theme: 'light', platform: 'ios', tab: 'outbox', state: 'longpress', at: 2, from: 'chats', t: 'Held on Outbox, iOS', d: 'Hold without moving: the lens and the name appear over Outbox. Letting go keeps Chats.' },
+        { theme: 'light', platform: 'android', tab: 'chats', state: 'scrolled', at: 0, from: 'chats', t: 'Scrolled down', d: 'The icons slide down out of view and the bottom Haze band shrinks to the gesture bar. Any upward scroll brings them back.' }
+      ],
+      spec: [
+        { k: 'Size and place', v: '4 slots of 72 x 56 dp inside 4 dp padding: 296 x 64 dp, centred, 8 dp above the system navigation inset. No container: the bar itself is transparent. With 5 tabs it grows to 368 dp; more than 5 is not supported.' },
+        { k: 'Background', v: 'A progressive Haze band behind the bar (and one behind the top row): blur 14 dp that fades to 0 over its height (HazeProgressive.verticalGradient), plus a surface wash from 78 % to 0 %. Bottom band: inset + 8 + 64 + 40 dp tall. Same HazeState as the list, so the blur shows the real content. No hard edge anywhere.' },
+        { k: 'Selected pill', v: '64 x 44 dp, centred in its slot, corner full. Android: secondary-container at 62 %, iOS: on-surface at 9 %. Its own Haze blur 16 dp, saturation 1.8. Haze shadow: 0 6 18 dp at 20 % (55 % dark) plus 0 1 2 at 8 %. Highlight: 1 dp inner top line white 50 % (20 % dark), 0.5 dp rim white 30 %, and a radial gloss from the top left at 42 %.' },
+        { k: 'Icons', v: '24 dp, no labels. Chats is two speech bubbles (big top left, small bottom right, Dec 11). Unselected: outlined, on-surface at 55 % alpha, so the selected tab stands out. Selected: filled, on-secondary-container (Android) or on-surface (iOS). Each tab keeps its name as the content description; Outbox adds the failed count.' },
+        { k: 'Tap', v: 'Content switches at once (approved: tabs are instant). The pill edges run on two springs: the leading edge on expressive fast spatial (damping 0.6, stiffness 800, about 350 ms), the trailing edge on expressive default spatial (0.8, 380, about 500 ms). The new icon plays its motion once (board N2).' },
+        { k: 'Press', v: 'State layer on-surface 10 % in the 64 x 44 pill shape. Icon scale 0.86 on press, spring back on fast spatial.' },
+        { k: 'Slide (lens)', v: 'Press and move past the touch slop (8 dp). The pill becomes a lens: follows the finger 1:1, scales 1.16 x 1.24 on fast spatial, tint drops to 30 % (iOS 4 %) so it reads as clear glass, rim goes to 1 dp white 62 %, a second gloss appears at the bottom right, shadow 0 12 28 at 28 %. The icon under its centre fills and grows to 1.14. Haptic tick at each tab centre. Release snaps to the nearest tab on fast spatial, then switches.' },
+        { k: 'Name bubble', v: 'Shown while sliding and on a 400 ms hold, 10 dp above the lens, centred on it, and it moves with the lens. Title small on inverse-surface, 32 dp tall, corner full, enters with scale 0.85 to 1 and 6 dp rise on fast spatial, leaves with a 100 ms fade on release. Release after a hold keeps the current tab. It replaces the labels, so the name is always one press away.' },
+        { k: 'Scroll', v: 'Hide after 24 dp of downward scroll: icons slide down by 64 + 8 dp + inset on default spatial, and the bottom Haze band shrinks to the inset + 16 dp. Show on any upward scroll, at the top of the list, on tab change and when focus enters the bar. Never hide while TalkBack or VoiceOver is on, or when the list fits the screen.' },
+        { k: 'Keyboard', v: 'v3 (Dec 12): while search is open the bar rides 8 dp above the keyboard, because the search field is in it. For any other field on a tab the bar still hides while the keyboard is up. Search inside the bar: board N3.' },
+        { k: 'New chat button', v: 'Chats only, right 16 dp, 16 dp above the bar. When the bar hides it moves to 16 dp above the inset on the same spring.' },
+        { k: 'Contrast', v: 'Unselected icons (on-surface 55 %) on plain surface: 3.8:1 light, 5.0:1 dark. Over a photo under the Haze wash about 3.3:1 light and 3.5:1 dark, so they pass 3:1 for icons; 50 % would drop to 2.9:1 on photos, so 55 % is the floor. Check again on real content. If it fails on real content, raise the wash at the icon line from 78 % to 88 % before adding a container back.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

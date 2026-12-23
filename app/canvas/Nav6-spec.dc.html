@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>N6 Handoff: NavigationSuiteScaffold, floating bar, search in the bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 2400px; height: 5600px; box-sizing: border-box; padding: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 class="headline-medium" style="margin: 0">N6 Handoff for the coding agent</h1>
+<p class="body-large" style="margin: 0; max-width: 1600px">What to keep from NavigationSuiteScaffold, what to build next to it, and the search state model. Versions in the repo today: Compose Multiplatform 1.13.0, material3-adaptive-navigation-suite 1.13.0, Decompose 3.6.2, MVIKotlin, Haze 2.2.0. API names below were read from androidx navigation-suite 1.5.0; check them against the CMP 1.13 artifact before coding.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">1. Component tree</h2>
+<pre class="n6-code">MainTabContent                      shared/ui .../screens/tab/main
+└─ AppNavigationSuite               new, wraps NavigationSuiteScaffold
+   ├─ NavigationSuiteScaffold(
+   │     navigationSuiteType = mapped type (2.),
+   │     primaryActionContent = NewChatFab   rail only,
+   │     state = suiteState)                 hide() when details only
+   │  ├─ navigationItems: NavigationSuiteItem x4   rail only
+   │  │     icon = AnimatedTabIcon, badge = OutboxBadge
+   │  └─ content
+   │     └─ Box
+   │        ├─ tab children (Chats, People, Outbox, Settings)   hazeSource
+   │        ├─ HazeBand top + bottom         new: progressive blur + wash
+   │        │   └─ TabTopRow                 NetworkChip only (Chats); hidden in search
+   │        └─ FloatingTabBar                bar layouts only, rides above the IME in search
+   │            ├─ GlassPill                 two edges, lens, highlight; folds to a circle
+   │            ├─ FloatingTabItem x4        AnimatedTabIcon + badge, no label
+   │            ├─ TabNameBubble             while sliding or held
+   │            └─ BarSearch                 v3: slot at the right end
+   │                ├─ SearchButton          48 dp glass circle (closed)
+   │                └─ BarSearchField        296 x 48 dp compact field (open)
+   └─ in each searchable tab (Chats, People): ListContent | InPlaceSearch
+         InPlaceSearch = Recents + full list | grouped results | NoResults</pre>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">2. Keep, extend or replace</h2>
+<sc-for list="{{keep}}" as="s" hint-placeholder-count="9">
+<div class="n6-tb" style="grid-template-columns: 260px 120px minmax(0, 1fr)"><span class="title-small" style="font-family: var(--font-mono); font-size: 13px">{{s.k}}</span><span class="label-large" style="color: {{s.c}}">{{s.a}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">3. MainTabContent, the new shape</h2>
+<pre class="n6-code">val info = currentWindowAdaptiveInfo()
+val suggested = NavigationSuiteScaffoldDefaults.navigationSuiteType(info)
+val wide = info.windowSizeClass.isWidthAtLeastBreakpoint(1200)
+val type = when (suggested) {
+    NavigationSuiteType.ShortNavigationBarCompact -&gt; NavigationSuiteType.None   // we draw the bar
+    NavigationSuiteType.ShortNavigationBarMedium -&gt; NavigationSuiteType.WideNavigationRailCollapsed
+    else -&gt; if (wide) NavigationSuiteType.WideNavigationRailExpanded
+            else NavigationSuiteType.WideNavigationRailCollapsed
+}
+val useBar = type == NavigationSuiteType.None
+
+NavigationSuiteScaffold(
+    navigationItems = { tabs.forEach { tab -&gt;
+        NavigationSuiteItem(
+            selected = tab == current, onClick = { select(tab) },
+            icon = { AnimatedTabIcon(tab, tab == current, motion) },
+            label = { TabLabel(tab) }, badge = { OutboxBadge(tab, failed) },
+            navigationSuiteType = type)
+    } },
+    navigationSuiteType = type,
+    state = suiteState,
+    primaryActionContent = { if (!useBar) NewChatFab(component) },
+) {
+    Box(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalFloatingBarPadding provides barPadding(useBar)) {
+            TabChildren(component)                  // lists add the bottom padding
+        }
+        if (useBar) FloatingTabBar(tabs, current, ::select, barState, hazeState,
+            Modifier.align(Alignment.BottomCenter))
+        SearchOverlay(component.searchSlot)
+    }
+}</pre>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">4. FloatingTabBar API</h2>
+<pre class="n6-code">@Stable
+class FloatingTabBarState {
+    var visible by mutableStateOf(true); private set
+    fun show() { visible = true }
+    fun hide() { visible = false }
+    // hides after 24 dp of downward scroll, shows on any upward scroll;
+    // ignored while a screen reader is on or the list fits
+    val nestedScroll: NestedScrollConnection
+}
+
+@Composable
+fun FloatingTabBar(
+    tabs: List&lt;TabSpec&gt;,          // id, name (content description), icon, selectedIcon, badge
+    selected: Tab,
+    onSelect: (Tab) -&gt; Unit,
+    state: FloatingTabBarState,
+    hazeState: HazeState,          // same hazeSource as the tab content
+    modifier: Modifier = Modifier,
+    motion: AppMotion = rememberAppMotion(),
+    search: BarSearch = BarSearch.None,  // v3, see below
+)
+
+// v3 (Dec 12): search lives in the bar
+sealed interface BarSearch {
+    data object None : BarSearch       // no slot (rail, previews)
+    data object Hidden : BarSearch     // Outbox, Settings: empty 56 dp slot, same width
+    data class Available(
+        val open: Boolean,
+        val query: String,
+        val placeholder: StringResource, // Search chats / Search people
+        val backProgress: Float,         // 0..1, predictive back
+        val onOpen: () -&gt; Unit,
+        val onQueryChange: (String) -&gt; Unit,
+        val onClose: () -&gt; Unit,
+        val onSubmit: () -&gt; Unit,
+    ) : BarSearch
+}
+// Width: 296 tab group + 8 gap + 48 circle = 352 dp for every tab.
+// One float p (0 closed .. 1 open) = animateFloatAsState(open, defaultSpatial)
+//   then lerp(p, 1 - backProgress). From p:
+//   field: right edge fixed, width lerp(48, 296); tab group pill:
+//   left 0, right lerp(pillRight, 248), top/bottom lerp(6, 8) = 48 dp circle;
+//   selected icon translateX to 24 dp centre; other icons alpha 1 - p (fastEffects).
+// Open: the tab group is clearAndSetSemantics, the folded circle is a Button
+//   "Close search, back to %s"; focus requested on the field when p reaches 1.
+// Keyboard: shown = state.visible (no longer && !keyboardUp) while
+//   search.open; offset = max(navBarInset, imeInset) + 8 dp.
+
+val LocalFloatingBarPadding = compositionLocalOf { 0.dp }
+// = 64 dp bar + 8 dp gap + navigation bar inset + 16 dp air
+
+// Item colours: selected onSecondaryContainer (Android) / onSurface (iOS);
+//   unselected onSurface.copy(alpha = 0.55f), outlined. 3.8:1 light, 5.0:1
+//   dark on surface, ~3.3:1 over photos under the wash. Not below 0.55f.
+// Chats icon: two bubbles (big top left, small bottom right, 1.5 dp gap),
+//   four ImageVectors: chats_bubble_big(_filled), chats_bubble_small(_filled);
+//   paths on board N2. The small bubble is its own layer for the reply pop.
+// No container: the Row of items has no background. Readability comes from
+// HazeBand(bottom): Modifier.hazeEffect(hazeState) { blurRadius = 14.dp;
+//   progressive = HazeProgressive.verticalGradient(startIntensity = 1f, endIntensity = 0f)
+//   (bottom to top) } + a surface wash 78 % to 0 %. Same for the top row.
+//   (Progressive API name from Haze 1.x docs; check it in 2.2.0.)
+// Pill: 64 x 44 dp, CircleShape, its own hazeEffect (blur 16 dp, tint
+//   secondaryContainer 62 % Android / onSurface 9 % iOS), dropShadow
+//   0/6/18 dp at 20 %, highlight drawn in drawWithContent: 1 dp top line,
+//   0.5 dp rim, radial gloss from the top left (values on board N1).
+// Edges: two Animatable&lt;Float&gt; (px). select(): leading fastSpatial(),
+//   trailing defaultSpatial().
+// slide: awaitTouchSlopOrCancellation, then snapTo(finger) on both edges,
+//   lens: scale 1.16 x 1.24, tint 30 %, rim 1 dp, second gloss,
+//   icon under it 1.14 and filled; HapticFeedbackType.SegmentTick per tab
+// TabNameBubble: shown while sliding or after a 400 ms hold, 10 dp above
+//   the pill, x follows the pill centre; HapticFeedbackType.LongPress on hold.
+//   Not a PlainTooltip: it must move with the lens. Screen readers get the
+//   name from contentDescription, the bubble is invisible to them.
+// release: both edges fastSpatial() to the nearest tab, then onSelect;
+//   after a hold without moving, keep the current tab</pre>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">5. Search state, per tab (v3)</h2>
+<pre class="n6-code">// v3: no searchSlot over the tabs. Search is a state of the tab.
+// ChatsComponent and PeopleComponent each own one SearchComponent
+// (child created with the tab, kept while the tab lives).
+
+interface SearchComponent {            // keep the PR #7 interface, trimmed
+    val model: Value&lt;Model&gt;
+    val backProgress: Value&lt;Float&gt;     // 0..1, now drives the bar, not a page
+
+    data class Model(
+        val active: Boolean,           // new: field open, list in search state
+        val query: String,
+        val recents: List&lt;String&gt;,     // newest first, max 5, per tab
+        val results: Results?,         // null while the query is blank
+        val searching: Boolean,
+    )                                  // dropped: nearby, scope, scopes
+    data class Results(
+        val chats: List&lt;ChatHit&gt;,      // Chats tab
+        val people: List&lt;PeerHit&gt;,     // People tab
+        val messages: List&lt;MessageHit&gt;?, // Chats tab, null in phase 1
+    )
+
+    fun onOpen()                       // new: from the bar button
+    fun onQueryChanged(query: String)
+    fun onSubmit()
+    fun onRecentClicked(query: String)
+    fun onRecentRemoved(query: String)
+    fun onClearRecents()
+    fun onResultClicked(hit: Hit)
+    fun onCloseClicked()
+}
+
+// TabComponent exposes the active tab's search for the bar:
+val barSearch: Value&lt;SearchComponent?&gt;  // null on Outbox and Settings
+// switching tabs closes an open search first (query dropped)
+
+// SearchStore: same as PR #7, plus Intent.Open, Intent.Close;
+// origin (Chats/People) becomes the store's fixed scope, set by the tab.
+// Executor: query debounce 150 ms, local database only.
+// Recents saved on Submit or ResultOpened, never per keystroke.</pre>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">6. Data and back</h2>
+<sc-for list="{{data}}" as="s" hint-placeholder-count="7">
+<div class="n6-tb" style="grid-template-columns: 220px minmax(0, 1fr)"><span class="title-small">{{s.k}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="headline-small" style="margin: 0">7. All motion in one table</h2>
+<div class="n6-tb" style="grid-template-columns: 320px 420px minmax(0, 1fr); border-top: 0"><span class="label-large" style="color: var(--on-surface-variant)">What</span><span class="label-large" style="color: var(--on-surface-variant)">AppMotion / token</span><span class="label-large" style="color: var(--on-surface-variant)">Reduce motion</span></div>
+<sc-for list="{{motion}}" as="m" hint-placeholder-count="12">
+<div class="n6-tb" style="grid-template-columns: 320px 420px minmax(0, 1fr)"><span class="title-small">{{m.k}}</span><span class="body-medium" style="font-family: var(--font-mono); font-size: 13px">{{m.t}}</span><span class="body-medium">{{m.r}}</span></div>
+</sc-for>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: start">
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">8. New strings</h2>
+<sc-for list="{{strings}}" as="s" hint-placeholder-count="12">
+<div class="n6-tb" style="grid-template-columns: 300px minmax(0, 1fr)"><span class="body-medium" style="font-family: var(--font-mono); font-size: 13px">{{s.k}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<h2 class="headline-small" style="margin: 0">9. Order of work, one commit each</h2>
+<ol class="body-medium" style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8"><li>{{s}}</li></sc-for>
+</ol>
+<h2 class="headline-small" style="margin: 24px 0 0">10. Decisions and what is still open</h2>
+<ol class="body-medium" style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{open}}" as="s" hint-placeholder-count="8"><li>{{s}}</li></sc-for>
+</ol>
+</section>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="headline-small" style="margin: 0">11. v3 (Dec 12): what this changes in PR #7</h2>
+<p class="body-medium" style="margin: 0; max-width: 1600px">PR #7 (feat/floating-tab-bar-search) built the v2 search page. Keep the data side, replace the page and the slot over the tabs.</p>
+<sc-for list="{{prList}}" as="s" hint-placeholder-count="12">
+<div class="n6-tb" style="grid-template-columns: 420px 120px minmax(0, 1fr)"><span class="title-small" style="font-family: var(--font-mono); font-size: 13px">{{s.k}}</span><span class="label-large" style="color: {{s.c}}">{{s.a}}</span><span class="body-medium">{{s.v}}</span></div>
+</sc-for>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":5600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const K = 'var(--primary)', E = 'var(--tertiary)', R = 'var(--error)';
+    return {
+      keep: [
+        { k: 'NavigationSuiteScaffold', a: 'Keep', c: K, v: 'Still owns the rail layouts, the rail primary action and hiding the navigation when only a chat shows. Move to the overload with navigationItems and navigationSuiteType; the navigationSuiteItems builder used today is the older API.' },
+        { k: 'navigationSuiteType', a: 'Extend', c: E, v: 'Map the suggested type (section 3): compact width gives None and our bar; compact height gives the collapsed rail; 1200 dp and up the expanded rail.' },
+        { k: 'Stock short navigation bar', a: 'Replace', c: R, v: 'NavigationSuiteScaffoldLayout shrinks the content by the bar height instead of drawing over it, so the content cannot run under a transparent bar and there is no hide on scroll; its indicator cannot slide, stretch or turn into a lens, and it always shows labels. FloatingTabBar draws over the content instead.' },
+        { k: 'NavigationSuiteItem', a: 'Keep', c: K, v: 'Used on the rail only, with icon = AnimatedTabIcon and the existing Outbox badge and content description.' },
+        { k: 'NavigationSuiteScaffoldState', a: 'Keep', c: K, v: 'Rail hide when details only, as today. The bar gets its own FloatingTabBarState (visible, nested scroll).' },
+        { k: 'primaryActionContent', a: 'Extend', c: E, v: 'New chat FAB on the rail. On the bar layout the FAB stays inside Chats, 16 dp above the bar.' },
+        { k: 'AppSearchBar on Chats, People', a: 'Replace', c: R, v: 'Off the tab screens. v3: no search page either, so it is not reused at all; the field is BarSearchField inside FloatingTabBar. TabTopRow keeps only the NetworkChip (Chats).' },
+        { k: 'Chats/People onSearchChanged', a: 'Replace', c: R, v: 'The inline filters go. v3: each tab gets its own search state (section 5) that drives its list in place.' },
+        { k: 'consumeInsetsBelow, Haze, Motion.kt', a: 'Extend', c: E, v: 'The keyboard inset fix stays. Haze moves from a frosted header to progressive bands: tab content is the hazeSource, HazeBand top and bottom and the pill are hazeEffect. frostedBarStyle stays for the no-blur fallback values. AppMotion for every spring.' }
+      ],
+      data: [
+        { k: 'Chats and people', v: 'Local queries: chat title LIKE, peer nickname and contact name LIKE, case-insensitive, Unicode folded. Ranking: starts-with before contains, then recent activity.' },
+        { k: 'Scope', v: 'v3: by tab. Chats searches chat names (and message text in phase 2); People searches people. No scope chips.' },
+        { k: 'Message text', v: 'Phase 2. Today only the in-chat search exists. Needs an FTS5 table over message bodies (SQLCipher supports FTS5) or a LIKE scan with a limit. Hide the Messages group until then.' },
+        { k: 'Recent searches', v: 'search_recent(origin TEXT, query TEXT, used_at INTEGER, PRIMARY KEY(origin, query)), max 5 rows per origin. A new migration (every schema change is a migration). Wiped with the database by Emergency wipe.' },
+        { k: 'Open a result', v: 'Label OpenChat or OpenPeer. The tab closes its search (saving the recent query) and opens the chat in the same step, so back from the chat returns to the tab in its normal state. On two panes search stays open and the chat opens in the right pane.' },
+        { k: 'Back', v: 'Essenty BackCallback enabled while model.active: onBackProgressed feeds backProgress (bar runs its open motion backwards, results alpha 1 to 0.7), onBackCancelled springs back, onBack closes. Esc does the same on desktop. Registered before the tab list callbacks so it wins.' },
+        { k: 'Process death', v: 'active and query are saved in the store state keeper. Results are queried again.' }
+      ],
+      motion: [
+        { k: 'Pill, leading edge', t: 'fastSpatial()  expressive 0.6 / 800, ~350 ms', r: 'Pill cross-fades to the new tab in 150 ms' },
+        { k: 'Pill, trailing edge', t: 'defaultSpatial()  expressive 0.8 / 380, ~500 ms', r: 'Same cross-fade' },
+        { k: 'Pill after a slide', t: 'fastSpatial() on both edges', r: 'Snap' },
+        { k: 'Lens 1.16 x 1.24, tint, rim', t: 'fastSpatial(); tint and rim fastEffects()', r: 'No scale, rim only' },
+        { k: 'Name bubble in / out', t: 'in: fastSpatial() scale 0.85 to 1 + 6 dp rise; out: fade 100 ms', r: 'Fade 100 ms both ways' },
+        { k: 'Press, icon 0.86 and back', t: 'fastSpatial()', r: 'No scale, state layer only' },
+        { k: 'Tab icon motion', t: 'fastSpatial() (Settings defaultSpatial()), board N2', r: 'None, fill swaps at once (stateChange)' },
+        { k: 'Chats reply bubble pop', t: 'small bubble scale 0.2 to 1, fastSpatial(), starts 80 ms after the big bubble; pivot (0.88, 0.92)', r: 'None, both bubbles fill at once' },
+        { k: 'Icon fill and unfill', t: 'fastEffects()  150 ms', r: 'Snap' },
+        { k: 'Bar hide and show', t: 'defaultSpatial(), translation only; bottom Haze band height on the same spring', r: 'Fade 150 ms' },
+        { k: 'Search, circle widens to field (v3)', t: 'defaultSpatial() on one progress p: field width 48 to 296, right edge fixed', r: 'Cross-fade closed and open bar 150 ms' },
+        { k: 'Tab group folds to Close circle', t: 'defaultSpatial() on pill edges; icons alpha fastEffects()', r: 'Same cross-fade' },
+        { k: 'Chip, FAB, QR buttons out', t: 'fastEffects() 150 ms', r: 'Same' },
+        { k: 'Bar rides the keyboard', t: 'follows WindowInsets.ime frame by frame, no own spring', r: 'Same' },
+        { k: 'List to search state', t: 'fadeEnter / fadeExit on the list content', r: 'Same' },
+        { k: 'Results appear', t: 'fadeEnter, no slide', r: 'Same' },
+        { k: 'Predictive back (v3)', t: 'p = 1 - progress on the bar; results alpha 1..0.7; cancel defaultSpatial()', r: 'Opacity only' }
+      ],
+      strings: [
+        { k: 'tab_search_chats', v: 'Search chats (button and placeholder)' },
+        { k: 'tab_search_people', v: 'Search people (button and placeholder)' },
+        { k: 'search_close_to_tab', v: 'Close search, back to %1$s (folded tab circle)' },
+        { k: 'search_all_chats / search_everyone', v: 'All chats / Everyone (full list under Recent)' },
+        { k: 'common_clear_search', v: 'Clear search (exists)' },
+        { k: 'search_recent', v: 'Recent searches' },
+        { k: 'search_recent_clear_all', v: 'Clear all' },
+        { k: 'search_recent_remove', v: 'Remove %1$s from recent searches' },
+        { k: 'search_group_chats / people / messages', v: 'Chats / People / Messages (group headings)' },
+        { k: 'search_no_results', v: 'No results for “%1$s”' },
+        { k: 'search_no_results_hint', v: 'Search looks in chat names and people. Message text comes in a later update.' },
+        { k: 'search_results_count (plural)', v: '%1$d result / %1$d results' }
+      ],
+      prList: [
+        { k: 'SearchStore, SearchStoreFactory, tests', a: 'Keep', c: K, v: 'Debounce, recents rules and labels stay. Add Intent.Open and Intent.Close and model.active; drop the scope intent.' },
+        { k: 'SearchStateMapper, RecentSearches', a: 'Keep', c: K, v: 'Recents become per origin (Chats, People). Mapper drops nearby and scopes.' },
+        { k: 'SearchComponent.Model, Results, ChatHit', a: 'Extend', c: E, v: 'Add active, remove nearby and scope. Origin is fixed by the tab that owns the component.' },
+        { k: 'DefaultSearchComponent', a: 'Extend', c: E, v: 'Created by ChatsComponent and PeopleComponent instead of by a slot. BackCallback enabled only while active.' },
+        { k: 'TabComponent.searchSlot, openSearch(origin)', a: 'Replace', c: R, v: 'No slot over every tab. TabComponent exposes barSearch: the active tab’s SearchComponent or null, and closes it on tab switch.' },
+        { k: 'SearchContent.kt (search page), SearchOverlay', a: 'Replace', c: R, v: 'Delete. Its empty, results and no-results pieces move into the Chats and People list content as their search state, without the Nearby strip and scope chips.' },
+        { k: 'MainTabContent: LocalOpenSearch, hideNavigation when searchOpen', a: 'Replace', c: R, v: 'Delete both. The bar stays visible during search; it passes BarSearch to FloatingTabBar.' },
+        { k: 'FloatingTabBar: hide when keyboard up', a: 'Replace', c: R, v: 'While search is open the bar rides above the IME instead of hiding. Keep the hide for other text fields.' },
+        { k: 'Round search button in the top row (8eed8a7, 7d66bcf)', a: 'Replace', c: R, v: 'Moves into FloatingTabBar as BarSearch. The top row keeps the network chip only.' },
+        { k: 'SearchBar.kt / AppSearchBar 48 dp tweak', a: 'Replace', c: R, v: 'Not used for search any more; BarSearchField is a new small composable in the bar. Revert the tweak if nothing else uses it.' },
+        { k: 'backProgress page shrink (scale 0.9, corner 28 dp)', a: 'Replace', c: R, v: 'Same progress value, now runs the bar’s open motion backwards and dims results to 70 %.' },
+        { k: 'strings_search.xml', a: 'Extend', c: E, v: 'Remove nearby, scope and “Search chats and people”; add the strings in section 8.' }
+      ],
+      steps: [
+        'AnimatedTabIcon with previews for the four tabs, selected and not, reduce motion on and off; the four Chats bubble ImageVectors.',
+        'HazeBand (progressive blur + wash) top and bottom, tab content as hazeSource.',
+        'FloatingTabBar: icon-only items, glass pill with highlight, lens, name bubble, FloatingTabBarState and LocalFloatingBarPadding, with tap, slide and hold.',
+        'MainTabContent: new NavigationSuiteScaffold overload, type mapping, bar overlay, New chat on the rail.',
+        'TabTopRow with NetworkChip on Chats; AppSearchBar off the tabs.',
+        'search_recent table and migration (per origin), chat and people search queries in the data layer.',
+        'SearchStore and SearchComponent with store tests (debounce, recents rules, labels, Open and Close).',
+        'v3: BarSearch in FloatingTabBar: button, widening field, folding pill, Close circle, keyboard riding, Hidden slot on Outbox and Settings.',
+        'v3: per-tab search state: Chats and People lists switch to Recent + full list, grouped results and no results in place; predictive back drives the bar.',
+        'Screenshot tests at font scale 1, 1.5 and 2, light and dark, Android and iOS.'
+      ],
+      open: [
+        'Decided Dec 11 (Ruslan): the designer defaults for 1 to 6 and 8 below, and an icon-only bar with no container, a glass pill with highlight, a name bubble while sliding, and Haze bands.',
+        '1. Liquid Glass on iOS: Haze glass in common code (as drawn). Native SwiftUI bar not planned.',
+        '2. On scroll: the bar hides (as drawn).',
+        '3. Recent searches: kept on the phone, max 5, wiped with the database (as drawn).',
+        '4. Phase 1 ships without message text search; FTS later as its own migration.',
+        '5. Search on Chats and People only.',
+        '6. Hold then release keeps the current tab.',
+        '7. Labels: off on the bar (changed Dec 11). The rail keeps labels, there is room for them.',
+        '8. No sliding indicator on the rail for now.',
+        'Decided Dec 11 (Ruslan): no “Show tab names” switch. Names stay reachable through content descriptions, the name bubble on slide and hold.',
+        'Decided Dec 11 (Ruslan): the Chats icon is two speech bubbles, filled when selected, with a reply pop; unselected icons are fainter, on-surface at 55 %.',
+        'Decided Dec 12 (Ruslan): search opens inside the components, not over them. The search button in the bar widens right to left into a compact field, the other buttons fold away, and the tab’s own screen switches to its search state (board N3 v3).',
+        'Designer defaults for v3: the bar is 352 dp on every tab (empty slot on Outbox and Settings) so tabs never move; scope follows the tab, no filter chips; Nearby now strip dropped; the bar stays above the keyboard.',
+        'For the code agent: check icon contrast over the Haze wash with photos in the list on a device (raise the wash before adding any container), and check the progressive blur API names in Haze 2.2.0.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

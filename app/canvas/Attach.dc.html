@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attachment sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: absolute; inset: 0; z-index: 8; font-family: var(--font-plain); color: var(--on-surface)">
+<button type="button" class="mm-scrim anim-scrim" aria-label="Close attachments" onClick="{{close}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Attach photos or files" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 0 16px {{bottomPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1); display: flex; flex-direction: column; gap: 8px">
+<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<div style="display: flex; align-items: center; gap: 8px">
+<h2 class="title-large" style="margin: 0; flex-grow: 1">Recent</h2>
+<span class="at-chip-wrap"><button type="button" class="at-chip" onClick="{{goGallery}}"><span class="m3e-icon i20" aria-hidden="true">photo_library</span><span class="label-large">Gallery</span></button></span>
+<span class="at-chip-wrap"><button type="button" class="at-chip" onClick="{{goFiles}}"><span class="m3e-icon i20" aria-hidden="true">folder</span><span class="label-large">Files</span></button></span>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 8px; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">description</span><span class="body-small" style="flex-grow: 1">Files are sent as they are, including any information saved inside them.</span></div>
+
+<sc-if value="{{partial}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px; color: var(--on-surface-variant)">
+<span class="m3e-icon i20" aria-hidden="true">info</span>
+<span class="body-medium" style="flex-grow: 1">You allowed access to 3 photos.</span>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{goManage}}">Manage</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{bt}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: flex-start; gap: 8px; color: var(--on-surface-variant)">
+<span class="m3e-icon i20" aria-hidden="true">bluetooth</span>
+<span class="body-medium" style="flex-grow: 1">Only Bluetooth reaches Sam now. Photos are compressed to under 1 MB each. Files over 1 MB need fast transfer.</span>
+</div>
+</sc-if>
+<sc-if value="{{grid}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; border-radius: var(--corner-medium); overflow: hidden">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+<button type="button" class="at-tile" data-proto-local="" role="checkbox" aria-checked="{{t.checked}}" aria-label="{{t.aria}}" onClick="{{t.toggle}}" style="background: {{t.bg}}">
+<span class="label-small" style="position: absolute; left: 8px; top: 8px; color: {{t.fg}}">[{{t.kind}}]</span>
+
+
+<span style="position: absolute; right: 6px; top: 6px; width: 28px; height: 28px; box-sizing: border-box; border-radius: var(--corner-full); border: 2px solid {{t.ring}}; background: {{t.dot}}; color: var(--on-primary); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="label-large">{{t.num}}</span></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span class="m3e-icon i32" aria-hidden="true" style="color: var(--on-surface-variant)">photo_library</span>
+<span class="title-medium">Allow access to your photos</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">Recent photos show here. You can also choose photos one by one.</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 8px">
+<x-import component-from-global-scope="M3E.Button" variant="outlined" size="s" on-click="{{goGallery}}">Choose from gallery</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="s" on-click="{{goAllow}}">Allow access</x-import>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{grid}}" hint-placeholder-val="{{ true }}">
+<label style="box-sizing: border-box; min-height: 56px; display: flex; align-items: center; gap: 16px; cursor: {{origCursor}}" data-proto-local="">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant); opacity: {{origOp}}">high_quality</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; opacity: {{origOp}}"><span class="body-large">Original quality</span><span class="body-medium" style="color: var(--on-surface-variant)">{{origSub}}</span></span>
+<x-import component-from-global-scope="M3E.Switch" checked="{{orig}}" disabled="{{origOff}}" aria-label="Original quality" on-change="{{toggleOrig}}"></x-import>
+</label>
+</sc-if>
+<sc-if value="{{grid}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 8px; padding-top: 4px">
+<span class="body-medium" style="flex-grow: 1; color: var(--on-surface-variant)">{{totalLine}}</span>
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="s" icon="send" disabled="{{sendOff}}" on-click="{{goSend}}">{{sendLabel}}</x-import>
+</div>
+</sc-if>
+</div>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["full","orig","partial","none","bt"],"default":"full"},"btOnly":{"editor":"boolean","default":false},"bottomPad":{"editor":null},"onPick":{"editor":null,"tsType":"(key: string) => void"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let mode = this.props.mode ?? 'full';
+    if (mode === 'warn') mode = 'bt';
+    const bt = mode === 'bt' || !!this.props.btOnly;
+    const S = this.state || {};
+    const orig = !bt && (S.orig !== undefined ? S.orig : mode === 'orig');
+    const pick = (k) => () => { if (this.props.onPick) this.props.onPick(k); };
+    // Photos only in v1. mb = original size, c = size after compression (always under 1 MB).
+    const all = [
+      { id: 1, mb: 3.2, c: 0.8 }, { id: 4, mb: 2.9, c: 0.7 }, { id: 6, mb: 2.4, c: 0.6 },
+      { id: 2, mb: 2.1, c: 0.6 }, { id: 7, mb: 3.6, c: 0.9 }, { id: 0, mb: 3.0, c: 0.7 },
+      { id: 5, mb: 2.6, c: 0.7 }, { id: 3, mb: 1.8, c: 0.5 }, { id: 1, mb: 2.4, c: 0.6 }
+    ];
+    const list = mode === 'partial' ? all.slice(0, 3) : all;
+    const sel0 = S.sel || (mode === 'orig' ? [0, 2, 4] : [0, 2]);
+    const sel = sel0.filter((i) => i < list.length);
+    const size = (x) => x < 1 ? Math.round(x * 1000) + ' KB' : x.toFixed(1) + ' MB';
+    const total = sel.reduce((a, i) => a + (orig ? list[i].mb : list[i].c), 0);
+    const tiles = list.map((t, i) => {
+      const n = sel.indexOf(i);
+      return {
+        bg: 'var(--id-' + t.id + '-container)', fg: 'var(--on-id-' + t.id + '-container)',
+        kind: 'photo',
+        num: n >= 0 ? String(n + 1) : '', checked: n >= 0 ? 'true' : 'false',
+        dot: n >= 0 ? 'var(--primary)' : 'transparent', ring: n >= 0 ? 'var(--primary)' : 'var(--surface)',
+        aria: 'Photo, ' + size(orig ? t.mb : t.c) + (n >= 0 ? ', selected ' + (n + 1) : ''),
+        toggle: () => { const cur = S.sel || sel0; this.setState({ sel: cur.indexOf(i) >= 0 ? cur.filter((x) => x !== i) : cur.concat([i]) }); }
+      };
+    });
+    return {
+      tiles, partial: mode === 'partial', none: mode === 'none', grid: mode !== 'none', bt: bt && mode !== 'none',
+      orig, origOff: bt, origOp: bt ? '0.38' : '1', origCursor: bt ? 'default' : 'pointer',
+      origSub: bt ? 'Needs fast transfer' : (orig ? 'Sends photos as they are. Larger and slower.' : 'Off: photos are compressed to under 1 MB each.'),
+      toggleOrig: () => { if (bt) return; this.setState({ orig: !orig }); },
+      bottomPad: this.props.bottomPad || '24px',
+      totalLine: sel.length ? sel.length + ' selected' : 'Select photos',
+      sendLabel: sel.length ? 'Send ' + sel.length + ' · ' + size(total) : 'Send', sendOff: sel.length === 0,
+      close: pick('close'),
+      goGallery: pick('gallery'), goFiles: pick('files'), goManage: pick('manage'), goAllow: pick('allow'),
+      goSend: () => { if (this.props.onPick) this.props.onPick('send:' + sel.length); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C7 Peer profile and verification</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 9320px; height: 3022px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Android · Light">
+<h2 class="headline-small" style="margin: 0; height: 32px">Android · Light</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Unknown: no fast-transfer row</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="unknown" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Favorite: Pair for fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="favorite" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verified + mutual favorite, paired</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="verified" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scrolled: title pill appears</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scrolled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Menu: Unpair fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="menu-paired" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Out of range</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="out-of-range" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Blocked</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="blocked" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Favorite, paired: fast transfer available</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="favorite-paired" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Block: confirm dialog</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="block-confirm" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">My QR code: changes every 30 s</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="my-code" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scan QR code (any peer)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scan-any" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: camera permission (system)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="camera-permission" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: scan QR</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scan" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: compare one safety number</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="compare" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scanner: shows the check code, waits</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scan-waiting" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Sam’s phone: compare the check code</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scanned-confirm" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Both phones: verified each other (haptic)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="success-scan" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scanner: Sam saw a different code</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scan-different" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Sam’s phone: codes are different</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="scanned-different" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Success after compare (haptic)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="success-compare" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Error: codes do not match</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="android" state="mismatch" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Android · Dark">
+<h2 class="headline-small" style="margin: 0; height: 32px">Android · Dark</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Unknown: no fast-transfer row</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="unknown" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Favorite: Pair for fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="favorite" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verified + mutual favorite, paired</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="verified" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scrolled: title pill appears</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scrolled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Menu: Unpair fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="menu-paired" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Out of range</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="out-of-range" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Blocked</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="blocked" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Favorite, paired: fast transfer available</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="favorite-paired" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Block: confirm dialog</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="block-confirm" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">My QR code: changes every 30 s</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="my-code" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scan QR code (any peer)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scan-any" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: camera permission (system)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="camera-permission" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: scan QR</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scan" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: compare one safety number</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="compare" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scanner: shows the check code, waits</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scan-waiting" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Sam’s phone: compare the check code</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scanned-confirm" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Both phones: verified each other (haptic)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="success-scan" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Scanner: Sam saw a different code</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scan-different" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Sam’s phone: codes are different</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="scanned-different" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Success after compare (haptic)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="success-compare" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Error: codes do not match</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="dark" platform="android" state="mismatch" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="iOS · Light (platform difference only)">
+<h2 class="headline-small" style="margin: 0; height: 32px">iOS · Light (platform difference only)</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Verify: camera permission (system)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Profile" theme="light" platform="ios" state="camera-permission" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":9320,"height":3022}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

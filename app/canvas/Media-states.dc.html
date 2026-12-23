@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C12 Media: request, transfer, viewer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 4480px; height: 3022px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Android · Light">
+<h2 class="headline-small" style="margin: 0; height: 32px">Android · Light</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Request over Bluetooth, verified peer: pair offered</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="android" state="media-large" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Request over Bluetooth, Unknown peer: no pair button</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="android" state="media-large-unknown" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Transfer progress + Cancel</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="android" state="media-transfer" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Paused: peer out of range (resumes)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="android" state="media-cancelled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Bluetooth only: file over 1 MB needs fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="android" state="size-warning" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Viewer (always dark)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Media" theme="light" platform="android" state="viewer" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Share: system sheet</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Media" theme="light" platform="android" state="share" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Android · Dark">
+<h2 class="headline-small" style="margin: 0; height: 32px">Android · Dark</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Request over Bluetooth, verified peer: pair offered</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="android" state="media-large" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Request over Bluetooth, Unknown peer: no pair button</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="android" state="media-large-unknown" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Transfer progress + Cancel</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="android" state="media-transfer" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Paused: peer out of range (resumes)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="android" state="media-cancelled" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Bluetooth only: file over 1 MB needs fast transfer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" platform="android" state="size-warning" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Viewer (always dark)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Media" theme="dark" platform="android" state="viewer" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Share: system sheet</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Media" theme="dark" platform="android" state="share" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="iOS (share sheet, fast transfer with an Android phone)">
+<h2 class="headline-small" style="margin: 0; height: 32px">iOS (share sheet, fast transfer with an Android phone)</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Share: system sheet</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Media" theme="light" platform="ios" state="share" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">iPhone ↔ Android fast transfer: app text first</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="ios" state="ft-ios-intro" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Then the iOS system alert (placeholder)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="ios" state="ft-ios-join" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant)">Transfer runs; Wi-Fi comes back after</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" platform="ios" state="ft-ios-transfer" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4480,"height":3022}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

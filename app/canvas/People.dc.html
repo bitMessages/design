@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People, new chat and new group</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.pp-row{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:8px 16px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.pp-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.pp-search{box-sizing:border-box;height:56px;margin:0 16px;padding:0 16px;display:flex;align-items:center;gap:16px;border-radius:var(--corner-full);background:var(--surface-container-high)}
+.pp-search input{all:unset;flex-grow:1;min-width:0;color:var(--on-surface)}
+.pp-search input::placeholder{color:var(--on-surface-variant)}
+.pp-search:focus-within{outline:3px solid var(--primary);outline-offset:2px}
+.pp-in{all:unset;box-sizing:border-box;width:100%;color:var(--on-surface)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div style="height: {{insetTop}}; flex: none"></div>
+
+<h1 class="sr-h">People</h1>
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}">
+<div style="height: 64px; flex: none; box-sizing: border-box; padding: 0 16px 0 {{barPadL}}; display: flex; align-items: center; gap: 4px">
+<sc-if value="{{modal}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" icon="close" aria-label="Close" on-click="{{goClose}}"></x-import></sc-if>
+<h1 class="title-large" style="margin: 0; flex-grow: 1">{{title}}</h1>
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="M3E.Button" variant="filled" size="s" disabled="{{createOff}}">Create</x-import></sc-if>
+</div>
+</sc-if>
+
+<div style="flex-grow: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column">
+
+<sc-if value="{{tabSearch}}" hint-placeholder-val="{{ true }}">
+<div class="n6-hz n6-hz-t" aria-hidden="true" style="height: {{hzTopH}}; z-index: 2"></div>
+<div style="height: 8px; flex: none"></div>
+</sc-if>
+<sc-if value="{{modalSearch}}" hint-placeholder-val="{{ false }}">
+<label class="pp-search">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">search</span>
+<span class="sr">Search people</span>
+<input class="body-large" type="search" placeholder="{{searchPh}}" value="{{query}}">
+<sc-if value="{{query}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">close</span></sc-if>
+</label>
+</sc-if>
+
+<sc-if value="{{qrOn}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 16px 8px; display: flex; justify-content: center">
+<x-import component-from-global-scope="M3E.ButtonGroup" variant="standard" size="m" aria-label="QR code">
+<x-import component-from-global-scope="M3E.Button" variant="tonal" size="m" icon="qr_code" on-click="{{goMyQr}}">My QR code</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="tonal" size="m" icon="qr_code_scanner" on-click="{{goScan}}">Scan QR code</x-import>
+</x-import>
+</div>
+</sc-if>
+
+<sc-if value="{{isNew}}" hint-placeholder-val="{{ false }}">
+<div style="padding-top: 8px">
+<button type="button" class="pp-row" style="min-height: 56px" onClick="{{goNewGroup}}"><span style="width: 40px; height: 40px; flex: none; border-radius: var(--corner-full); background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i24">group_add</span></span><span class="body-large">New group</span></button>
+<button type="button" class="pp-row" style="min-height: 56px" onClick="{{goScan}}"><span style="width: 40px; height: 40px; flex: none; border-radius: var(--corner-full); background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i24">qr_code_scanner</span></span><span style="display: flex; flex-direction: column"><span class="body-large">Scan QR code</span><span class="body-medium" style="color: var(--on-surface-variant)">Start a verified private chat</span></span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isGroup}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 16px 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label style="box-sizing: border-box; height: 56px; padding: 8px 16px 6px; display: flex; flex-direction: column; justify-content: center; border-radius: 4px 4px 0 0; background: var(--surface-container-highest); border-bottom: {{gfield.line}}">
+<span class="body-small" style="color: {{gfield.labelColor}}">Group name</span>
+<input class="pp-in body-large" type="text" value="{{gfield.value}}" aria-invalid="{{gfield.invalid}}" aria-describedby="pp-gh">
+</label>
+<span id="pp-gh" class="body-small" style="padding: 0 16px; color: {{gfield.helpColor}}">{{gfield.help}}</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; color: var(--on-surface-variant)">
+<span class="m3e-icon i24" aria-hidden="true">lock</span>
+<span class="body-medium">Only people you invite can join. Messages are end-to-end encrypted. Only group members have the key. Up to 16 members.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{empty.show}}" hint-placeholder-val="{{ false }}">
+<div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 48px 96px; text-align: center">
+<span class="m3e-icon i32" aria-hidden="true" style="color: var(--on-surface-variant)">{{empty.icon}}</span>
+<span class="title-medium">{{empty.title}}</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">{{empty.body}}</span>
+</div>
+</sc-if>
+
+<sc-for list="{{secs}}" as="sec" hint-placeholder-count="3">
+<h2 class="title-small" style="margin: 0; padding: 16px 16px 8px; color: var(--on-surface-variant)">{{sec.title}}</h2>
+<sc-if value="{{sec.note}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 16px 8px; display: flex; gap: 12px; align-items: center; color: var(--on-surface-variant)"><span class="m3e-icon i24" aria-hidden="true">radar</span><span class="body-medium">{{sec.note}}</span></div>
+</sc-if>
+<sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="2">
+<button type="button" class="pp-row" aria-label="{{r.aria}}" role="{{r.role}}" aria-checked="{{r.checked}}" onClick="{{r.open}}">
+<span style="width: 40px; height: 40px; flex: none; position: relative" aria-hidden="true">
+<span class="title-medium" style="width: 40px; height: 40px; border-radius: var(--corner-full); background: {{r.avBg}}; color: {{r.avFg}}; display: flex; align-items: center; justify-content: center">{{r.initial}}</span>
+<sc-if value="{{r.reachable}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; right: -4px; bottom: -4px; width: 24px; height: 24px; box-sizing: border-box; border: 2px solid var(--surface); border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">radar</span></span></sc-if>
+</span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column" aria-hidden="true">
+<span style="display: flex; align-items: center; gap: 4px"><span class="body-large">{{r.name}}</span>
+<sc-if value="{{r.verified}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" style="color: var(--on-surface-variant)">verified</span></sc-if>
+<sc-if value="{{r.fav}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" data-fill="" style="color: var(--on-surface-variant)">star</span></sc-if>
+</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">{{r.sub}}</span>
+</span>
+<sc-if value="{{r.pick}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i24" aria-hidden="true" data-fill="{{r.fill}}" style="color: {{r.boxColor}}">{{r.box}}</span></sc-if>
+</button>
+</sc-for>
+</sc-for>
+</div>
+
+<sc-if value="{{isPeople}}" hint-placeholder-val="{{ true }}">
+<div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
+<sc-if value="{{peopleKb}}" hint-placeholder-val="{{ false }}"><div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 4">Keyboard</div></sc-if>
+<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="people" mode="idle" badge="{{zero}}" search="{{barSearch}}" query="{{query}}" placeholder="Search people" on-search="{{onSearch}}" on-select="{{goTab}}" hint-size="352px,64px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{notPeople}}" hint-placeholder-val="{{ false }}"><div style="height: {{insetBottom}}; flex: none; background: {{bottomBg}}"></div></sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["people","people-search","people-empty","people-no-peers","new-chat","new-chat-no-peers","new-group","new-group-error"],"default":"people"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const goTab = (v) => { if (this.props.onNav) this.props.onNav('tab:' + v); };
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const state = this.props.state ?? 'people';
+    const isPeople = state.indexOf('people') === 0;
+    const isNew = state.indexOf('new-chat') === 0;
+    const isGroup = state.indexOf('new-group') === 0;
+    const noPeers = state.indexOf('no-peers') > 0;
+    const P = (name, id, sub, reachable, o) => Object.assign({ name, initial: name[0], sub, reachable, verified: false, fav: false }, o || {}, {
+      avBg: 'var(--id-' + id + '-container)', avFg: 'var(--on-id-' + id + '-container)'
+    });
+    const ana = P('Ana', 1, 'Nearby', true, { verified: true });
+    const nino = P('Nino', 3, 'Nearby', true, { verified: true });
+    const sam = P('Sam K.', 5, 'Via 2 hops', true, { verified: true, fav: true });
+    const gio = P('Giorgi', 7, 'Via 3 hops', true);
+    const mar = P('Mariam Beridze', 0, 'Seen 14:32', false, { fav: true });
+    const lev = P('Levan', 2, 'Seen 13:05', false, { fav: true });
+    const dato = P('Dato', 6, 'Seen Mon', false, { verified: true });
+    const sandro = P('Sandro', 4, 'Seen Sat', false);
+    const fin = (r, pick, on) => Object.assign({}, r, {
+      pick: !!pick, box: on ? 'check_box' : 'check_box_outline_blank', fill: on ? '' : undefined, boxColor: on ? 'var(--primary)' : 'var(--on-surface-variant)',
+      role: pick ? 'checkbox' : undefined, checked: pick ? String(!!on) : undefined,
+      aria: r.name + (r.verified ? ', verified' : '') + (r.fav ? ', favorite' : '') + '. ' + r.sub
+    });
+    let secs = [];
+    const area = noPeers ? [] : [ana, nino, sam, gio];
+    if (state === 'people') secs = [
+      { title: 'In this area now · 4', rows: area }, { title: 'Favorites', rows: [mar, lev] },
+      { title: 'Verified', rows: [dato] }, { title: 'Recently seen', rows: [sandro] }
+    ];
+    if (state === 'people-no-peers') secs = [
+      { title: 'In this area now', note: 'No one in this area now. Pull down to search again.', rows: [] },
+      { title: 'Favorites', rows: [Object.assign({}, sam, { sub: 'Seen 14:20', reachable: false }), mar, lev] },
+      { title: 'Verified', rows: [Object.assign({}, ana, { sub: 'Seen 14:40', reachable: false }), dato] }
+    ];
+    if (state === 'people-search') secs = [{ title: 'People · 2', rows: [sam, sandro] }];
+    if (state === 'new-chat') secs = [{ title: 'In this area now · 4', rows: area }];
+    if (state === 'new-chat-no-peers') secs = [{ title: 'In this area now', note: 'No one in this area now. You can still scan a QR code when a friend is close.', rows: [] }];
+    if (isGroup) secs = [{ title: 'Invite people in this area · 2 of 15 selected', rows: [fin(ana, 1, 1), fin(nino, 1, 1), fin(sam, 1, 0), fin(gio, 1, 0)] }];
+    secs = secs.map((s) => Object.assign({ note: '' }, s, { rows: s.rows.map((r) => Object.assign(r.aria ? r : fin(r), { open: () => { if (this.props.onNav) this.props.onNav(isGroup ? 'np' : (isNew ? 'person-chat' : 'person')); } })) }));
+    const err = state === 'new-group-error';
+    const goMyQr = () => { if (this.props.onNav) this.props.onNav('my-qr'); };
+    const goScan = () => { if (this.props.onNav) this.props.onNav('scan-qr'); };
+    return {
+      goMyQr, goScan, goNewGroup: () => { if (this.props.onNav) this.props.onNav('fab:new-group'); }, goClose: () => { if (this.props.onNav) this.props.onNav('back'); },
+      ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
+      theme, goTab, yes: true, secs, isPeople, isNew, isGroup,
+      modal: !isPeople,
+      title: isPeople ? 'People' : (isNew ? 'New chat' : 'New group'),
+      barPadL: isPeople ? '16px' : '4px',
+      tabSearch: isPeople && state !== 'people-empty', modalSearch: isNew,
+      searchPh: isPeople ? 'Search people' : 'Search people in this area',
+      query: state === 'people-search' ? 'sa' : '',
+      empty: state === 'people-empty' ? { show: true, icon: 'person', title: 'No people yet', body: 'People show here when they are in this area.' } : { show: false },
+      createOff: err,
+      gfield: err
+        ? { value: '', invalid: 'true', line: '2px solid var(--error)', labelColor: 'var(--error)', helpColor: 'var(--error)', help: 'Enter a group name' }
+        : { value: 'Camp B', invalid: 'false', line: '2px solid var(--primary)', labelColor: 'var(--primary)', helpColor: 'var(--on-surface-variant)', help: 'Members see this name' },
+      android: !ios, insetTop: ios ? '47px' : '24px', insetBottom: ios ? '34px' : '24px',
+      platform: ios ? 'ios' : 'android', zero: 0, notPeople: !isPeople,
+      // Search in place (page 6, Dec 12): the field opens inside the tab bar and this list shows the results.
+      barSearch: state === 'people-search' ? 'open' : 'button',
+      onSearch: (e) => { if (this.props.onNav && (e === 'open' || e === 'close')) this.props.onNav(e === 'open' ? 'search' : 'search-close'); },
+      peopleKb: state === 'people-search', qrOn: isPeople && state !== 'people-search', kbH: (ios ? 336 : 300) + 'px',
+      hzTopH: ((ios ? 47 : 24) + 24) + 'px',
+      hzBotH: (state === 'people-search' ? (ios ? 336 : 300) + 8 + 64 + 24 : (ios ? 34 : 24) + 8 + 64 + 40) + 'px',
+      barBottom: (state === 'people-search' ? (ios ? 336 : 300) + 8 : (ios ? 34 : 24) + 8) + 'px',
+      bottomBg: isPeople ? 'var(--surface-container)' : 'var(--surface)',
+      navItems: [
+        { value: 'chats', icon: 'chat', label: 'Chats' },
+        { value: 'people', icon: 'person', label: 'People' },
+        { value: 'outbox', icon: 'outbox', label: 'Outbox' },
+        { value: 'settings', icon: 'settings', label: 'Settings' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

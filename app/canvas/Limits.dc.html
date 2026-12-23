@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Limits</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}.tb{display:grid;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-variant)}
+.emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
+.ph{position:relative;flex:none;box-sizing:border-box;overflow:hidden;border:1px solid var(--outline-variant);background:var(--surface);color:var(--on-surface)}
+.cap{display:flex;flex-direction:column;gap:8px}
+.cap > .label-large{color:var(--on-surface-variant);white-space:nowrap}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule > .n{flex:none;width:28px;height:28px;border-radius:var(--corner-full);background:var(--secondary-container);color:var(--on-secondary-container);display:flex;align-items:center;justify-content:center}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--corner-small);background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.av{flex:none;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style>
+</helmet>
+<div data-theme="light" style="width: 2500px; height: 1500px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 32px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); overflow: hidden">
+<h1 class="headline-medium" style="margin: 0">Limits from the code, and the counter</h1>
+<p class="body-large" style="margin: 0; max-width: 1700px; color: var(--on-surface-variant)">Every limit is in bytes because packets are. People count characters, so the counter converts. The small tertiary line under each field is for engineers and is not part of the UI.</p>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<section style="padding: 32px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; gap: 32px"><div style="display: flex; gap: 48px; align-items: flex-start"><div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Nickname</span><span class="body-medium" style="color: var(--on-surface-variant)">32 bytes · Hard stop</span></div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Nickname</span>
+<span class="body-large" style="overflow-wrap: anywhere">Sam K.</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)"></span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">6 of 32 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Nickname</span>
+<span class="body-large" style="overflow-wrap: anywhere">Мариам Беридзе</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">2 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">27 of 32 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Nickname</span>
+<span class="body-large" style="overflow-wrap: anywhere">Мариам Беридзе 🙂</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)">Nicknames are short. This is the longest it can be.</span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">0 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">32 of 32 bytes</span>
+</div></div><div style="display: flex; gap: 48px; align-items: flex-start"><div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Status</span><span class="body-medium" style="color: var(--on-surface-variant)">60 bytes · Hard stop</span></div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Status</span>
+<span class="body-large" style="overflow-wrap: anywhere">At camp B until Sunday</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)"></span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">22 of 60 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Status</span>
+<span class="body-large" style="overflow-wrap: anywhere">At camp B until Sunday. Ask Sam for the key code.</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">11 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">49 of 60 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Status</span>
+<span class="body-large" style="overflow-wrap: anywhere">At camp B until Sunday. Ask Sam for the key. Gate 2 at 18:00</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">0 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">60 of 60 bytes</span>
+</div></div><div style="display: flex; gap: 48px; align-items: flex-start"><div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Group name</span><span class="body-medium" style="color: var(--on-surface-variant)">48 bytes · Hard stop</span></div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Group name</span>
+<span class="body-large" style="overflow-wrap: anywhere">Camp B east</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)"></span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">11 of 48 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Group name</span>
+<span class="body-large" style="overflow-wrap: anywhere">Лагерь Б, восточный край</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)">Everyone in the group sees the new name.</span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">2 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">44 of 48 bytes</span>
+</div><div style="width: 340px; display: flex; flex-direction: column">
+<div style="position: relative; min-height: 56px; box-sizing: border-box; padding: 16px; border: 2px solid var(--primary); border-radius: var(--corner-extra-small); display: flex; align-items: center">
+<span class="body-small" style="position: absolute; left: 12px; top: -9px; padding: 0 4px; background: var(--surface); color: var(--primary)">Group name</span>
+<span class="body-large" style="overflow-wrap: anywhere">Лагерь Б, восточный край 123</span><span style="flex: none; width: 2px; height: 22px; margin-left: 1px; background: var(--primary)"></span></div>
+<div style="min-height: 20px; padding: 4px 16px 0; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)">Everyone in the group sees the new name.</span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">0 left</span></div>
+<span class="label-small mono" style="padding: 4px 16px 0; color: var(--tertiary)">48 of 48 bytes</span>
+</div></div><div style="display: flex; gap: 48px; align-items: flex-start"><div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Private message</span><span class="body-medium" style="color: var(--on-surface-variant)">4096 bytes · can go over, Send off</span></div><div style="width: 340px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: flex-end"><div style="flex-grow: 1; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border-radius: 28px; background: var(--surface-container-high)"><span class="body-large" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">Water point moved to the north gate. Bring two canisters each, the blue ones are for drinking only. Sam has the key to the store and will be there from 9 to 11…</span></div>
+<span style="flex: none; width: 48px; height: 48px; border-radius: var(--corner-full); background: var(--primary); opacity: 1; color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-primary); opacity: 1">send</span></span></div>
+<div style="padding: 0 64px 0 16px; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--error)"></span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">312 left</span></div>
+<span class="label-small mono" style="padding: 0 16px; color: var(--tertiary)">3784 of 4096 bytes</span></div><div style="width: 340px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: flex-end"><div style="flex-grow: 1; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border-radius: 28px; background: var(--surface-container-high)"><span class="body-large" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">Water point moved to the north gate. Bring two canisters each, the blue ones are for drinking only. Sam has the key to the store and will be there from 9 to 11…</span></div>
+<span style="flex: none; width: 48px; height: 48px; border-radius: var(--corner-full); background: var(--on-surface); opacity: 0.12; color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface); opacity: 0.6">send</span></span></div>
+<div style="padding: 0 64px 0 16px; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--error)">Too long to send. Shorten it or send it in two parts.</span><span class="body-small" style="flex: none; color: var(--error)">−24</span></div>
+<span class="label-small mono" style="padding: 0 16px; color: var(--tertiary)">4120 of 4096 bytes</span></div></div><div style="display: flex; gap: 48px; align-items: flex-start"><div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><span class="title-medium">Live area message</span><span class="body-medium" style="color: var(--on-surface-variant)">500 bytes · one packet</span></div><div style="width: 340px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: flex-end"><div style="flex-grow: 1; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border-radius: 28px; background: var(--surface-container-high)"><span class="body-large" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">Water point moved to the north gate. Bring two canisters each, the blue ones are for drinking only. Sam has the key to the store and will be there from 9 to 11…</span></div>
+<span style="flex: none; width: 48px; height: 48px; border-radius: var(--corner-full); background: var(--primary); opacity: 1; color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-primary); opacity: 1">send</span></span></div>
+<div style="padding: 0 64px 0 16px; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--on-surface-variant)">Live messages fit one packet.</span><span class="body-small" style="flex: none; color: var(--on-surface-variant)">65 left</span></div>
+<span class="label-small mono" style="padding: 0 16px; color: var(--tertiary)">435 of 500 bytes</span></div><div style="width: 340px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 8px; align-items: flex-end"><div style="flex-grow: 1; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border-radius: 28px; background: var(--surface-container-high)"><span class="body-large" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden">Water point moved to the north gate. Bring two canisters each, the blue ones are for drinking only. Sam has the key to the store and will be there from 9 to 11…</span></div>
+<span style="flex: none; width: 48px; height: 48px; border-radius: var(--corner-full); background: var(--on-surface); opacity: 0.12; color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface); opacity: 0.6">send</span></span></div>
+<div style="padding: 0 64px 0 16px; display: flex; gap: 16px; justify-content: space-between"><span class="body-small" style="color: var(--error)">Too long for the Live area. Shorten it.</span><span class="body-small" style="flex: none; color: var(--error)">−9</span></div>
+<span class="label-small mono" style="padding: 0 16px; color: var(--tertiary)">509 of 500 bytes</span></div></div></section>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<section style="display: flex; flex-direction: column"><h2 class="title-large" style="margin: 0 0 12px">Limits</h2><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr); border-top: none"><span class="label-large" style="color: var(--on-surface-variant)">Item</span><span class="label-large" style="color: var(--on-surface-variant)">Limit</span><span class="label-large" style="color: var(--on-surface-variant)">Where</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Private message</span><span class="body-medium">4096 B</span><span class="body-medium">Chat composer</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Live area message</span><span class="body-medium">500 B</span><span class="body-medium">Live composer</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Nickname</span><span class="body-medium">32 B</span><span class="body-medium">Settings, Edit</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Status</span><span class="body-medium">60 B</span><span class="body-medium">Settings, Edit</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Group name</span><span class="body-medium">48 B</span><span class="body-medium">New group, Rename</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">Group size</span><span class="body-medium">16 members</span><span class="body-medium">New group, Members</span></div><div class="tb" style="grid-template-columns: 220px 160px minmax(0,1fr)"><span class="body-medium">File</span><span class="body-medium">1 MB on Bluetooth</span><span class="body-medium">Attach</span></div></section>
+<section style="display: flex; flex-direction: column; gap: 12px"><h2 class="title-large" style="margin: 0">Counter rules</h2><div class="rule"><span class="n label-large">1</span><span class="body-medium" style="padding-top: 4px">The counter shows from 80% of the limit. Below that, nothing.</span></div><div class="rule"><span class="n label-large">2</span><span class="body-medium" style="padding-top: 4px">It counts characters you can still type: bytes left ÷ bytes per character of the last one you typed (Latin 1, Cyrillic 2, emoji 4). The UI never says “bytes”.</span></div><div class="rule"><span class="n label-large">3</span><span class="body-medium" style="padding-top: 4px">Nickname, status and group name stop at the limit. A paste is cut at the last whole character, never inside an emoji.</span></div><div class="rule"><span class="n label-large">4</span><span class="body-medium" style="padding-top: 4px">Messages can go over. The counter turns negative in the error colour, Send is disabled, and a hint says what to do.</span></div><div class="rule"><span class="n label-large">5</span><span class="body-medium" style="padding-top: 4px">Screen readers hear the counter when it appears and at 0 (polite live region), not on every key.</span></div><div class="rule"><span class="n label-large">6</span><span class="body-medium" style="padding-top: 4px">Group size is 16 including you, so New group lets you pick up to 15 people.</span></div><div class="rule"><span class="n label-large">7</span><span class="body-medium" style="padding-top: 4px">Files over 1 MB go only by fast transfer when the peer is near (see Attach).</span></div></section>
+</div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2500,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

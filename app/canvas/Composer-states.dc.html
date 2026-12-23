@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C3 / C5 Composer – voice later, byte limits, blocked</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="light" style="width: 3160px; height: 2036px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 64px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain)">
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Light">
+<h2 class="headline-small" style="margin: 0; height: 32px">Light</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Mic visible, disabled (ADR-017)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="normal" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Long press or focus: tooltip</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="mic-hint" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Over 80% of 4096 B: counter</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="limit-near" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Over the limit: Send off, hint</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="limit-over" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Live area: 500 B, one packet</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Live" theme="light" state="limit-near" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Live area: over 500 B</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Live" theme="light" state="limit-over" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Blocked chat: Unblock in place of composer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="light" state="blocked" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 16px" aria-label="Dark">
+<h2 class="headline-small" style="margin: 0; height: 32px">Dark</h2>
+<div style="display: flex; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Mic visible, disabled (ADR-017)</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="normal" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Long press or focus: tooltip</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="mic-hint" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Over 80% of 4096 B: counter</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="limit-near" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Over the limit: Send off, hint</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="limit-over" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Live area: 500 B, one packet</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Live" theme="dark" state="limit-near" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Live area: over 500 B</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Live" theme="dark" state="limit-over" hint-size="390px,844px"></dc-import></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="height: 20px; color: var(--on-surface-variant); white-space: nowrap">Blocked chat: Unblock in place of composer</span>
+<div style="width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="Chat" theme="dark" state="blocked" hint-size="390px,844px"></dc-import></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3160,"height":2036}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

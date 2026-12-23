@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fast transfer pairing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain)">
+<dc-import name="Profile" theme="{{theme}}" platform="{{platform}}" state="favorite" hint-size="390px,844px"></dc-import>
+<div style="position: absolute; inset: 0; background: var(--scrim); opacity: 0.32"></div>
+
+<sc-if value="{{system}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; box-sizing: border-box; padding: 24px; border-radius: 28px 28px 0 0; border: 2px dashed var(--outline); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 8px">
+<span class="label-large" style="color: var(--on-surface-variant)">{{sysWho}}</span>
+<span class="title-medium">{{sysTitle}}</span>
+<span class="body-medium" style="color: var(--on-surface-variant)">{{sysBody}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{sheet.show}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-modal="true" aria-label="{{sheet.title}}" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 0 24px {{bottomPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1); display: flex; flex-direction: column; gap: 16px">
+<div style="height: 36px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
+<span style="width: 56px; height: 56px; border-radius: var(--corner-full); background: {{sheet.bg}}; color: {{sheet.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true">
+<sc-if value="{{sheet.loading}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="M3E.LoadingIndicator" size="{{loadSize}}" aria-label="Pairing"></x-import></sc-if>
+<sc-if value="{{sheet.notLoading}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i28">{{sheet.icon}}</span></sc-if>
+</span>
+<h2 class="headline-small" style="margin: 0">{{sheet.title}}</h2>
+<p class="body-large" style="margin: 0; color: var(--on-surface-variant)">{{sheet.body}}</p>
+<sc-if value="{{sheet.pinShow}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-label="PIN 4 8 2 9 1 3" style="align-self: center; padding: 16px 24px; border-radius: var(--corner-large); background: var(--surface-container-highest)"><span class="display-small mono" aria-hidden="true">482 913</span></div>
+</sc-if>
+<sc-if value="{{sheet.pinEnter}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label style="box-sizing: border-box; height: 56px; padding: 8px 16px 6px; display: flex; flex-direction: column; justify-content: center; border-radius: 4px 4px 0 0; background: var(--surface-container-highest); border-bottom: 2px solid var(--primary)">
+<span class="body-small" style="color: var(--primary)">6-digit PIN</span>
+<input class="headline-small mono" type="text" inputmode="numeric" maxlength="6" value="4829" aria-describedby="pa-help" style="all: unset; box-sizing: border-box; width: 100%; color: var(--on-surface); letter-spacing: 4px">
+</label>
+<span id="pa-help" class="body-small" style="padding: 0 16px; color: var(--on-surface-variant)">Shown on Sam’s phone · 4 of 6 digits</span>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px">
+<sc-if value="{{sheet.dismiss}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{goDismiss}}">{{sheet.dismiss}}</x-import>
+</sc-if>
+<sc-if value="{{sheet.confirm}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="s" disabled="{{sheet.confirmOff}}" on-click="{{goConfirm}}">{{sheet.confirm}}</x-import>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"ios"},"state":{"editor":"enum","options":["ask","system","pin-show","pin-enter","waiting","success","failure"],"default":"ask"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const platform = this.props.platform ?? 'ios';
+    const ios = platform === 'ios';
+    const state = this.props.state ?? 'ask';
+    const PC = ['var(--primary-container)', 'var(--on-primary-container)'];
+    const sheets = {
+      ask: { icon: 'wifi_tethering', bg: PC[0], fg: PC[1], title: 'Pair for fast transfer?', body: 'Photos and files over 1 MB to Sam need fast transfer. Sam’s phone needs a one-time pairing with a 6-digit PIN.', dismiss: 'Cancel', confirm: 'Pair' },
+      'pin-show': { pinShow: true, icon: 'wifi_tethering', bg: PC[0], fg: PC[1], title: 'Enter this PIN on Sam’s phone', body: 'Keep the two phones close.', dismiss: 'Cancel', confirm: '' },
+      'pin-enter': { pinEnter: true, confirmOff: true, icon: 'wifi_tethering', bg: PC[0], fg: PC[1], title: 'Enter the PIN from Sam’s phone', body: 'Sam’s phone shows a 6-digit PIN.', dismiss: 'Cancel', confirm: 'Pair' },
+      waiting: { loading: true, bg: 'var(--surface-container-high)', fg: 'var(--primary)', title: 'Pairing with Sam', body: 'Keep the two phones close until pairing ends.', dismiss: 'Cancel', confirm: '' },
+      success: { icon: 'wifi_tethering', bg: PC[0], fg: PC[1], title: 'Fast transfer is on', body: 'Photos and files to Sam use fast transfer when Sam is nearby. Sam’s profile now shows this.', dismiss: '', confirm: 'Done' },
+      failure: { icon: 'error', bg: 'var(--error-container)', fg: 'var(--on-error-container)', title: 'Pairing did not finish', body: 'Keep the phones close and make sure Wi-Fi is on. Then try again.', dismiss: 'Cancel', confirm: 'Try again' }
+    };
+    const sh = sheets[state];
+    return {
+      theme, platform, goDismiss: () => { if (this.props.onNav) this.props.onNav('dismiss'); }, goConfirm: () => { if (this.props.onNav) this.props.onNav('confirm'); },
+      bottomPad: ios ? '50px' : '48px',
+      loadSize: 40,
+      system: state === 'system',
+      sysWho: 'System sheet drawn by iOS: do not redesign',
+      sysTitle: 'Pairing sheet with the 6-digit PIN',
+      sysBody: 'iOS shows the PIN or asks for it. The app cannot hide or restyle this sheet. The app waits, then shows success or failure.',
+      sheet: sh ? Object.assign({ show: true, notLoading: !sh.loading }, sh) : { show: false }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reactions spec</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}.tb{display:grid;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-variant)}
+.emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
+.bub{max-width:240px;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.demo{display:flex;flex-direction:column;gap:8px;width:260px}
+.chip{box-sizing:border-box;min-height:28px;min-width:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:2px solid var(--surface);border-radius:var(--corner-full)}
+.ruler{position:absolute;border:1px dashed var(--tertiary);pointer-events:none}
+.rl{position:absolute;color:var(--tertiary)}</style>
+</helmet>
+<div data-theme="light" style="width: 1600px; height: 2036px; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 32px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); overflow: hidden">
+<h1 class="headline-medium" style="margin: 0">Reactions: spec</h1>
+<p class="body-large" style="margin: 0; max-width: 1400px; color: var(--on-surface-variant)">In the code today (b2665fb): REACTION inner payload in Noise = message id + emoji index 0 to 5 + on/off, stored per (message, reactor), so one reaction per person. <span class="tag label-large" style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--corner-small); background: var(--tertiary-container); color: var(--on-tertiary-container)">Pass 5: beyond the code</span> The design now allows any emoji and several per person. That needs a protocol change: REACTION carries the emoji as UTF-8 text (one emoji, up to 32 bytes) instead of the index, and the store key becomes (message, reactor, emoji). The 6 below stay the quick row, in this order.</p>
+<div style="display: flex; gap: 64px; align-items: flex-start">
+<section style="width: 760px; display: flex; flex-direction: column; gap: 8px"><h2 class="title-large" style="margin: 0 0 8px">Emoji set and protocol index</h2>
+<div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="label-large">Index</span><span class="label-large">Emoji</span><span class="label-large">Name</span><span class="label-large">Screen reader (add / remove)</span></div>
+<div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">0</span><span class="emo" style="font-size: 32px">👍</span><span class="body-large">thumbs up</span><span class="body-medium" style="color: var(--on-surface-variant)">React with thumbs up / Your reaction: thumbs up</span></div><div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">1</span><span class="emo" style="font-size: 32px">❤️</span><span class="body-large">red heart</span><span class="body-medium" style="color: var(--on-surface-variant)">React with red heart / Your reaction: red heart</span></div><div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">2</span><span class="emo" style="font-size: 32px">😂</span><span class="body-large">face with tears of joy</span><span class="body-medium" style="color: var(--on-surface-variant)">React with face with tears of joy / Your reaction: face with tears of joy</span></div><div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">3</span><span class="emo" style="font-size: 32px">😮</span><span class="body-large">face with open mouth</span><span class="body-medium" style="color: var(--on-surface-variant)">React with face with open mouth / Your reaction: face with open mouth</span></div><div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">4</span><span class="emo" style="font-size: 32px">😢</span><span class="body-large">crying face</span><span class="body-medium" style="color: var(--on-surface-variant)">React with crying face / Your reaction: crying face</span></div><div class="tb" style="grid-template-columns: 80px 80px 260px minmax(0,1fr)"><span class="title-medium mono">5</span><span class="emo" style="font-size: 32px">🙏</span><span class="body-large">folded hands</span><span class="body-medium" style="color: var(--on-surface-variant)">React with folded hands / Your reaction: folded hands</span></div>
+<p class="body-medium" style="margin: 8px 0 0; color: var(--on-surface-variant)">Emoji are content: system emoji font (Noto Color Emoji on Android, Apple Color Emoji on iOS). No custom emoji. Pass 5: the + after the quick row opens the full system emoji set with search and recents.</p>
+</section>
+<section style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px"><h2 class="title-large" style="margin: 0">Chip anatomy</h2><div style="position: relative; width: 520px; height: 200px; border-radius: var(--corner-large); background: var(--surface)">
+<div class="bub" style="position: absolute; left: 40px; top: 40px; width: 220px; background: var(--surface-container-high); border-radius: 16px 16px 16px 4px"><span class="body-large">Battery at 40%</span><span class="label-small" style="align-self: flex-end">14:05</span></div>
+<span class="chip" style="position: absolute; left: 48px; top: 96px; background: var(--secondary-container); color: var(--on-secondary-container)"><span class="emo" style="font-size: 16px">🙏</span></span>
+<span class="ruler" style="left: 48px; top: 86px; width: 48px; height: 48px"></span>
+<span class="rl label-small" style="left: 104px; top: 140px">48 x 48 touch target</span>
+<span class="rl label-small" style="left: 300px; top: 52px">Overlap 8 dp into the bubble</span>
+<span class="rl label-small" style="left: 300px; top: 72px">Inset 8 dp from the bubble side</span>
+<span class="rl label-small" style="left: 300px; top: 92px">Chip 28 dp, ring 2 dp in surface</span>
+<span class="rl label-small" style="left: 300px; top: 112px">Emoji 16 sp, count label-medium</span>
+<span class="rl label-small" style="left: 300px; top: 132px">4 dp between chips</span>
+</div>
+<h2 class="title-large" style="margin: 16px 0 0">Motion</h2><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><li class="body-medium">Add: chip scales 0.4 to 1, expressive fast spatial (damping 0.6, stiffness 800). The overshoot is the spring.</li><li class="body-medium">Remove: fade out, fast effects 150 ms; the other chip slides into place, fast spatial.</li><li class="body-medium">Count 1 to 2: number cross-fades, fast effects. The chip width animates, fast spatial.</li><li class="body-medium">Pending to delivered: opacity 50% to 100%, default effects 200 ms.</li><li class="body-medium">Reduce motion: every step is a 150 ms fade.</li></ul></section>
+</div>
+<section style="display: flex; flex-direction: column; gap: 16px"><h2 class="title-large" style="margin: 0">Chip states</h2><div style="display: flex; gap: 24px; flex-wrap: wrap"><div class="demo"><span class="label-large" style="color: var(--on-surface-variant)">Sam’s reaction on your message</span>
+<div style="box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<div class="bub" style="background: var(--primary-container); color: var(--on-primary-container); border-radius: 16px 16px 4px 16px"><span class="body-large">Bring the power bank</span><span class="label-small" style="align-self: flex-end">14:08</span></div>
+<div style="margin-top: -12px; padding: 0 8px; display: flex; gap: 4px"><span class="chip" style="background: var(--surface-container-highest); color: var(--on-surface); opacity: 1"><span class="emo" style="font-size: 16px">👍</span></span></div>
+</div><span class="body-small" style="color: var(--on-surface-variant)">Surface container highest. Tap: react with the same emoji.</span></div><div class="demo"><span class="label-large" style="color: var(--on-surface-variant)">Your reaction on Sam’s message</span>
+<div style="box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<div class="bub" style="background: var(--surface-container-high); color: var(--on-surface); border-radius: 16px 16px 16px 4px"><span class="body-large">Battery at 40%</span><span class="label-small" style="align-self: flex-end">14:08</span></div>
+<div style="margin-top: -12px; padding: 0 8px; display: flex; gap: 4px"><span class="chip" style="background: var(--secondary-container); color: var(--on-secondary-container); opacity: 1"><span class="emo" style="font-size: 16px">🙏</span></span></div>
+</div><span class="body-small" style="color: var(--on-surface-variant)">Secondary container (selected). Tap: remove.</span></div><div class="demo"><span class="label-large" style="color: var(--on-surface-variant)">Both chose the same emoji</span>
+<div style="box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<div class="bub" style="background: var(--surface-container-high); color: var(--on-surface); border-radius: 16px 16px 16px 4px"><span class="body-large">Battery at 40%</span><span class="label-small" style="align-self: flex-end">14:08</span></div>
+<div style="margin-top: -12px; padding: 0 8px; display: flex; gap: 4px"><span class="chip" style="background: var(--secondary-container); color: var(--on-secondary-container); opacity: 1"><span class="emo" style="font-size: 16px">❤️</span><span class="label-medium">2</span></span></div>
+</div><span class="body-small" style="color: var(--on-surface-variant)">One chip with the count. Selected, because yours is in it.</span></div><div class="demo"><span class="label-large" style="color: var(--on-surface-variant)">Different emoji</span>
+<div style="box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<div class="bub" style="background: var(--primary-container); color: var(--on-primary-container); border-radius: 16px 16px 4px 16px"><span class="body-large">Bring the power bank</span><span class="label-small" style="align-self: flex-end">14:08</span></div>
+<div style="margin-top: -12px; padding: 0 8px; display: flex; gap: 4px"><span class="chip" style="background: var(--surface-container-highest); color: var(--on-surface); opacity: 1"><span class="emo" style="font-size: 16px">❤️</span></span><span class="chip" style="background: var(--secondary-container); color: var(--on-secondary-container); opacity: 1"><span class="emo" style="font-size: 16px">😂</span></span></div>
+</div><span class="body-small" style="color: var(--on-surface-variant)">Sam’s first, then yours. Up to 5 chips, then 4 and a +N chip.</span></div><div class="demo"><span class="label-large" style="color: var(--on-surface-variant)">Yours, not delivered yet</span>
+<div style="box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<div class="bub" style="background: var(--surface-container-high); color: var(--on-surface); border-radius: 16px 16px 16px 4px"><span class="body-large">Battery at 40%</span><span class="label-small" style="align-self: flex-end">14:08</span></div>
+<div style="margin-top: -12px; padding: 0 8px; display: flex; gap: 4px"><span class="chip" style="background: var(--secondary-container); color: var(--on-secondary-container); opacity: 0.5"><span class="emo" style="font-size: 16px">🙏</span></span></div>
+</div><span class="body-small" style="color: var(--on-surface-variant)">50% opacity until the delivery ack. No Outbox card.</span></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="title-large" style="margin: 0">Rules</h2><ol style="margin: 0; padding-left: 24px; max-width: 1400px; display: flex; flex-direction: column; gap: 8px"><li class="body-large">Private chats only. Groups and the Live area show no emoji row and no chips: the protocol has no group or Live reaction type.</li><li class="body-large">Pass 5, beyond the code: several reactions per person per message, from any emoji. Each emoji toggles on its own: tap to add, tap again to remove. A new pick never replaces an old one.</li><li class="body-large">The same emoji from both of you makes one chip with “2”. A bubble shows up to 5 chips; with more, 4 chips and +N. +N opens the Reactions sheet: who reacted what, and your chips there have a remove button.</li><li class="body-large">Tap Sam’s chip: you add the same emoji. The picker shows your emoji highlighted; tapping one there removes it.</li><li class="body-large">Sam out of range: your reaction waits like a text message, pale until delivered. No Outbox card. If the Outbox period ends, the chip disappears without an error.</li><li class="body-large">Notifications only for reactions to your own messages. Home shows “Sam reacted 👍 to “…”” until the next message, with no unread count.</li><li class="body-large">The long-press menu has no React item: the emoji row above it, with + for all emoji, is the way in. Screen readers get custom actions “React” and “More reactions” on each message.</li><li class="body-large">Delete on this phone removes the message with its reactions.</li><li class="body-large">No cap on how many you add. Each change is one small REACTION packet over the mesh. Proposal: changes made within 1 s go out together, to save airtime.</li></ol></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":2036}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
