@@ -1,0 +1,4 @@
+preview/** linguist-generated
+tools/vendor/** linguist-vendored
+* text=auto eol=lf
+*.png binary
