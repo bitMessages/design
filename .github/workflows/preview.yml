@@ -9,8 +9,11 @@ on:
 permissions:
   contents: read
 
+# Both jobs wait until the repository is public. Actions minutes are free there,
+# and a Pages site is public even when its repository is private.
 jobs:
   check:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -24,10 +27,8 @@ jobs:
         with:
           path: preview
 
-  # A Pages site is public even when its repository is private, so this waits
-  # until the repository itself is public.
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check
     runs-on: ubuntu-latest
     permissions:

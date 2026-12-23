@@ -56,7 +56,7 @@ Node 20 or newer:
 node tools/build.mjs
 ```
 
-The build reads `app/canvas/` and writes `preview/`. A check on every push makes sure the two match.
+The build reads `app/canvas/` and writes `preview/`. Once the repository is public, a check on every push makes sure the two match.
 
 ## Licences
 
