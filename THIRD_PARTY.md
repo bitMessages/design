@@ -1,0 +1,16 @@
+# Other people's work
+
+In this repository:
+
+| What | Where | Licence |
+| --- | --- | --- |
+| React 18.3.1, React DOM 18.3.1 | `tools/vendor/`, `preview/vendor/` | MIT, text in `react.LICENSE` |
+| Outlines from Material Symbols in the Doodles wallpaper | `app/assets/` | Apache 2.0 |
+| Marks of AI model makers (Gemma, Gemini, Qwen, Mistral, DeepSeek, Claude) | `app/canvas/ProviderMark.dc.html`, `app/assets/` | Trademarks of their owners, shown only to name the models |
+
+Loaded from Google Fonts when a page opens, not stored here:
+
+| What | Licence |
+| --- | --- |
+| Roboto Flex, Roboto Mono | SIL Open Font License 1.1 |
+| Material Symbols Rounded | Apache 2.0 |
