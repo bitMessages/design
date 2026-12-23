@@ -1,0 +1,181 @@
+/* Pass 6: floating tab bar with a sliding selection, animated tab icons, search that grows out of its button.
+   Values here are the handoff values (dp = px on these boards). Motion uses the M3 Expressive tokens from tokens.css. */
+
+/* Material Symbols glyph whose fill can animate (outline to filled). */
+.n6i { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; width: 24px; height: 24px; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; overflow: hidden; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; transition: font-variation-settings var(--duration-expressive-default-effects) var(--easing-expressive-default-effects); user-select: none; }
+.n6i.f { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.n6i.s20 { font-size: 20px; width: 20px; height: 20px; }
+.n6i.s32 { font-size: 32px; width: 32px; height: 32px; }
+.n6i.s48 { font-size: 48px; width: 48px; height: 48px; }
+
+/* ---------- Floating tab bar (v2, Dec 11: Ruslan's review) ----------
+   No container and no labels. The bar is four icons on a transparent strip; the content behind it is softened by a
+   progressive Haze layer (.n6-hz-b, owned by the screen) so the icons stay readable. Only the selected tab has a
+   surface: a glass pill with a soft Haze shadow and an iOS 26 style highlight. Pressing and sliding turns the pill
+   into a lens (bigger, clearer, brighter rim) and the tab name appears above it. */
+.n6-bar { position: relative; box-sizing: border-box; padding: 4px; display: inline-flex; border-radius: var(--corner-full); background: transparent; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* Selected pill, 64 x 44 inside its 72 x 56 slot. Left and right edges move on separate springs, so a jump stretches the pill. */
+.n6-ind { position: absolute; top: 10px; bottom: 10px; border-radius: var(--corner-full); pointer-events: none;
+  background: color-mix(in srgb, var(--secondary-container) 62%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 6px 18px -4px rgba(0,0,0,0.20), 0 1px 2px rgba(0,0,0,0.08), inset 0 1px 0.5px rgba(255,255,255,0.50), inset 0 0 0 0.5px rgba(255,255,255,0.30);
+  transition: transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial), background 150ms, box-shadow 150ms; }
+/* Highlight: a soft gloss from the top left, like light on glass. */
+.n6-ind::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(120% 90% at 28% 0%, rgba(255,255,255,0.42), rgba(255,255,255,0) 58%); opacity: 0.7; transition: opacity 150ms; }
+[data-theme="dark"] .n6-ind { box-shadow: 0 6px 18px -4px rgba(0,0,0,0.55), inset 0 1px 0.5px rgba(255,255,255,0.20), inset 0 0 0 0.5px rgba(255,255,255,0.14); }
+[data-theme="dark"] .n6-ind::after { opacity: 0.28; }
+/* iOS: neutral glass instead of the tonal tint. */
+.n6-bar.ios .n6-ind { background: color-mix(in srgb, var(--on-surface) 9%, transparent); }
+/* Lens: while pressed and sliding, or held. Grows, turns clearer, brighter rim and a second gloss at the bottom right. */
+.n6-ind.lens { transform: scale(1.16, 1.24); background: color-mix(in srgb, var(--secondary-container) 30%, transparent);
+  box-shadow: 0 12px 28px -6px rgba(0,0,0,0.28), 0 2px 4px rgba(0,0,0,0.10), inset 0 0 0 1px rgba(255,255,255,0.62), inset 0 -8px 12px -8px rgba(255,255,255,0.45), inset 0 1px 1px rgba(255,255,255,0.75); }
+.n6-ind.lens::after { opacity: 1; background: radial-gradient(110% 80% at 26% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 55%), radial-gradient(80% 60% at 80% 110%, rgba(255,255,255,0.35), rgba(255,255,255,0) 60%); }
+.n6-bar.ios .n6-ind.lens { background: color-mix(in srgb, var(--on-surface) 4%, transparent); }
+[data-theme="dark"] .n6-ind.lens { box-shadow: 0 12px 28px -6px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.30), inset 0 -8px 12px -8px rgba(255,255,255,0.22), inset 0 1px 1px rgba(255,255,255,0.35); }
+[data-theme="dark"] .n6-ind.lens::after { opacity: 0.55; }
+/* No blur (Android 11 and lower) or iOS Reduce Transparency: the pill keeps its shape and shadow with a full tint. */
+.n6-bar.solid .n6-ind { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--secondary-container); }
+.n6-bar.solid.ios .n6-ind { background: var(--surface-container-highest); }
+
+/* One tab: 72 x 56 target, 24 dp icon only. Unselected icons are on-surface at 55 % (Dec 11): 3.8:1 light, 5.0:1 dark on surface, still 3.3:1 over a dark photo under the Haze wash. Name is the content description; it shows on screen only in the name bubble. */
+.n6-it { all: unset; position: relative; z-index: 1; box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--corner-full); color: color-mix(in srgb, var(--on-surface) 55%, transparent); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects); }
+.n6-it.sel { color: var(--on-secondary-container); }
+.n6-bar.ios .n6-it.sel { color: var(--on-surface); }
+.n6-it:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.n6-it.foc { outline: 3px solid var(--primary); outline-offset: -3px; }
+.n6-it.pr::before { content: ""; position: absolute; left: 4px; right: 4px; top: 6px; bottom: 6px; border-radius: inherit; background: var(--on-surface); opacity: 0.10; }
+.n6-it .n6-ic { position: relative; display: inline-flex; transition: transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial); }
+.n6-it.pr .n6-ic { transform: scale(0.86); }
+.n6-it.under .n6-ic { transform: scale(1.14); }
+.n6-badge { position: absolute; top: -4px; left: 14px; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px; border-radius: var(--corner-full); background: var(--error); color: var(--on-error); font: 500 11px/16px var(--font-plain); text-align: center; }
+/* Name bubble above the lens: shown while sliding and on a 400 ms hold. Follows the lens. */
+.n6-tip { position: absolute; z-index: 3; bottom: calc(100% + 10px); left: 0; transform: translateX(-50%); white-space: nowrap; box-sizing: border-box; min-height: 32px; padding: 6px 14px; border-radius: var(--corner-full); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: 0 6px 16px -4px rgba(0,0,0,0.28); pointer-events: none; animation: n6-tip-in var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) both; }
+@keyframes n6-tip-in { from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.85); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); } }
+
+/* Progressive Haze behind the bars: blur that fades out over its height plus a light surface wash, no hard edge. */
+.n6-hz { position: absolute; left: 0; right: 0; pointer-events: none; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+.n6-hz-b { bottom: 0; -webkit-mask-image: linear-gradient(to top, #000 40%, transparent); mask-image: linear-gradient(to top, #000 40%, transparent); background: linear-gradient(to top, color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface) 0%, transparent)); }
+.n6-hz-t { top: 0; -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 80%, transparent), color-mix(in srgb, var(--surface) 0%, transparent)); }
+.n6-hz.solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.n6-hz-b.solid { background: linear-gradient(to top, color-mix(in srgb, var(--surface) 96%, transparent) 30%, color-mix(in srgb, var(--surface) 0%, transparent)); }
+.n6-hz-t.solid { background: linear-gradient(to bottom, color-mix(in srgb, var(--surface) 96%, transparent) 40%, color-mix(in srgb, var(--surface) 0%, transparent)); }
+
+/* Glass for the top row (network chip, search button and field): same material as the idle pill, neutral tint. */
+.n6-glass { background: color-mix(in srgb, var(--on-surface) 7%, transparent) !important; -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8); box-shadow: 0 6px 18px -6px rgba(0,0,0,0.20), inset 0 1px 0.5px rgba(255,255,255,0.45), inset 0 0 0 0.5px rgba(255,255,255,0.28); }
+[data-theme="dark"] .n6-glass { box-shadow: 0 6px 18px -6px rgba(0,0,0,0.55), inset 0 1px 0.5px rgba(255,255,255,0.18), inset 0 0 0 0.5px rgba(255,255,255,0.12); }
+
+/* ---------- Tab icon motion (plays when a tab becomes selected) ---------- */
+/* Chats: the bubble pops from its tail. Expressive fast spatial (spring 0.6 / 800). */
+@keyframes n6-chats { 0% { transform: scale(0.86) rotate(-12deg); } 45% { transform: scale(1.14) rotate(5deg); } 75% { transform: scale(0.97) rotate(-1deg); } 100% { transform: none; } }
+/* People: a short hop. Expressive fast spatial. */
+@keyframes n6-people { 0% { transform: translateY(0) scale(0.88); } 40% { transform: translateY(-5px) scale(1.06); } 72% { transform: translateY(1px) scale(0.99); } 100% { transform: none; } }
+/* Outbox: the tray dips, then sends upward. Expressive fast spatial. */
+@keyframes n6-outbox { 0% { transform: translateY(3px) scale(0.9); } 45% { transform: translateY(-6px) scale(1.04); } 75% { transform: translateY(1px); } 100% { transform: none; } }
+/* Settings: the gear turns half a turn. Expressive default spatial (spring 0.8 / 380). */
+@keyframes n6-settings { 0% { transform: rotate(0deg) scale(0.9); } 70% { transform: rotate(196deg) scale(1.04); } 100% { transform: rotate(180deg) scale(1); } }
+.n6-a-chats { animation: n6-chats 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both; transform-origin: 22% 88%; }
+.n6-a-people { animation: n6-people 400ms cubic-bezier(0.2, 0.7, 0.3, 1) both; transform-origin: 50% 100%; }
+.n6-a-outbox { animation: n6-outbox 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both; transform-origin: 50% 100%; }
+.n6-a-settings { animation: n6-settings 520ms cubic-bezier(0.38, 1.21, 0.22, 1) both; transform-origin: 50% 50%; }
+
+/* ---------- Search that grows out of its button ---------- */
+/* Closed: 40 dp circle, surface-container-high. Open: 48 dp pill across the row. Container transform on expressive default spatial. */
+.n6-sf { position: absolute; z-index: 4; right: 16px; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface); transition: width var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), height var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), top var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial); }
+.n6-sf:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.n6-sf-btn { all: unset; box-sizing: border-box; position: absolute; inset: -4px; display: flex; align-items: center; justify-content: center; color: var(--on-surface); cursor: pointer; border-radius: var(--corner-full); }
+.n6-sf-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: -1px; }
+.n6-ib { all: unset; box-sizing: border-box; flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--corner-full); color: var(--on-surface-variant); cursor: pointer; }
+.n6-ib:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.n6-in { all: unset; flex-grow: 1; min-width: 0; height: 48px; color: var(--on-surface); }
+.n6-in::placeholder { color: var(--on-surface-variant); }
+.n6-fadein { animation: n6-fade var(--duration-expressive-default-effects) var(--easing-expressive-default-effects) both; }
+@keyframes n6-fade { from { opacity: 0; } to { opacity: 1; } }
+.n6-hl { background: var(--tertiary-container); color: var(--on-tertiary-container); border-radius: 4px; padding: 0 1px; }
+
+/* Top row buttons (tab screens): 40 dp circles with 48 dp targets, as the approved floating bars. */
+.n6-chip { all: unset; position: relative; box-sizing: border-box; flex: none; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); cursor: pointer; }
+.n6-chip::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+.n6-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.n6-row { all: unset; box-sizing: border-box; width: 100%; min-height: 72px; padding: 8px 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; }
+.n6-row:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.n6-av { flex: none; width: 40px; height: 40px; border-radius: var(--corner-full); display: flex; align-items: center; justify-content: center; }
+.n6-fchip { all: unset; box-sizing: border-box; flex: none; height: 32px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--corner-small); border: 1px solid var(--outline-variant); color: var(--on-surface-variant); cursor: pointer; position: relative; }
+.n6-fchip::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
+.n6-fchip.on { border-color: transparent; background: var(--secondary-container); color: var(--on-secondary-container); }
+.n6-fchip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.n6-scroll { scrollbar-width: none; }
+.n6-scroll::-webkit-scrollbar { display: none; }
+
+/* Tab screen: chrome that fades or slides away while search is open or the list scrolls. */
+.n6p-fade { transition: opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects); }
+.n6p-hide { transition: transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects); }
+.rm .n6p-fade, .rm .n6p-hide { transition: none; }
+
+/* Annotation marks on the boards (not part of the UI). */
+.n6-mark { position: absolute; z-index: 20; min-width: 24px; height: 24px; box-sizing: border-box; padding: 0 6px; border-radius: var(--corner-full); background: var(--tertiary); color: var(--on-tertiary); font: 600 13px/24px var(--font-plain); text-align: center; box-shadow: 0 0 0 2px var(--surface); }
+.n6-dim { position: absolute; z-index: 20; border: 1px dashed var(--tertiary); pointer-events: none; }
+.n6-dim > span { position: absolute; white-space: nowrap; font: 500 12px/16px var(--font-mono); color: var(--tertiary); background: var(--surface-container-lowest); padding: 0 4px; border-radius: 4px; }
+.n6-code { margin: 0; padding: 16px; border-radius: var(--corner-medium); background: var(--surface-container-highest); color: var(--on-surface); font: 400 13px/20px var(--font-mono); white-space: pre; overflow: hidden; }
+.n6-tb { display: grid; gap: 12px; align-items: start; padding: 8px 0; border-top: 1px solid var(--outline-variant); }
+
+/* Reduce motion (system setting, or the prototype's switch): spatial motion snaps, fills swap without animation, fades only. */
+@media (prefers-reduced-motion: reduce) {
+  .n6-a-chats, .n6-a-people, .n6-a-outbox, .n6-a-settings { animation: none !important; }
+  .n6i, .n6-it .n6-ic, .n6-sf { transition: none !important; }
+  .n6-ind { transition: none !important; }
+  .n6-tip { animation: n6-fade 100ms linear both !important; }
+}
+.rm .n6-a-chats, .rm .n6-a-people, .rm .n6-a-outbox, .rm .n6-a-settings { animation: none !important; }
+.rm .n6i, .rm .n6-it .n6-ic, .rm .n6-sf { transition: none !important; }
+.rm .n6-ind { transition: none !important; }
+.rm .n6-ind.lens { transform: none; }
+.rm .n6-it.under .n6-ic { transform: none; }
+.rm .n6-tip { animation: n6-fade 100ms linear both !important; }
+
+/* ---------- Chats icon v2 (Dec 11, Ruslan's reference): two speech bubbles ----------
+   Big bubble top left (tail bottom left), small bubble bottom right (tail bottom right), 1.5 dp gap cut out of the big one
+   where they overlap. Outline (stroke 2 dp) when not selected, filled when selected. Drawn as masks so it takes currentColor.
+   Compose: two ImageVectors, chats_bubbles and chats_bubbles_filled, from the same two paths:
+   big   M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z
+   small M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z */
+.n6-cb { position: relative; display: inline-block; flex: none; width: 24px; height: 24px; }
+.n6-cb > i { position: absolute; inset: 0; display: block; }
+.n6-cb > i::before, .n6-cb > i::after { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 24px 24px; mask-size: 24px 24px; -webkit-mask-position: center; mask-position: center; transition: opacity var(--duration-expressive-default-effects) var(--easing-expressive-default-effects); }
+.n6-cb > i.b::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='k'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath d='M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' mask='url%28%23k%29'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='k'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath d='M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round' mask='url%28%23k%29'/%3E%3C/svg%3E"); }
+.n6-cb > i.b::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='k'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath d='M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z' fill='%23000' mask='url%28%23k%29'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='k'%3E%3Crect width='24' height='24' fill='%23fff'/%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/mask%3E%3Cpath d='M9.5 2a7.5 7.5 0 1 1-4.6 13.4L2.5 17l.9-3.3A7.5 7.5 0 0 1 9.5 2Z' fill='%23000' mask='url%28%23k%29'/%3E%3C/svg%3E"); opacity: 0; }
+.n6-cb > i.s::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.n6-cb > i.s::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 11.7a4.8 4.8 0 1 0 3.1 8.5L22 21.5l-.8-2.7A4.8 4.8 0 0 0 17 11.7Z' fill='%23000'/%3E%3C/svg%3E"); opacity: 0; }
+.n6-cb.f > i::before { opacity: 0; }
+.n6-cb.f > i::after { opacity: 1; }
+.n6-cb.nt > i::before, .n6-cb.nt > i::after { transition: none; }
+.n6-cb > i.s { transform-origin: 88% 92%; }
+.n6-cb.s32 { width: 32px; height: 32px; }
+.n6-cb.s32 > i::before, .n6-cb.s32 > i::after { -webkit-mask-size: 32px 32px; mask-size: 32px 32px; }
+/* Selection motion: the whole icon tips back from the big bubble's tail (n6-chats), then the small bubble pops in from its own tail, 80 ms later. */
+@keyframes n6-chat-reply { 0% { transform: scale(0.2); } 55% { transform: scale(1.2); } 80% { transform: scale(0.95); } 100% { transform: none; } }
+.n6-a-chats .n6-cb > i.s { animation: n6-chat-reply 380ms cubic-bezier(0.2, 0.7, 0.3, 1) 80ms both; }
+.rm .n6-a-chats .n6-cb > i.s { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .n6-a-chats .n6-cb > i.s { animation: none !important; } .n6-cb > i::before, .n6-cb > i::after { transition: none; } }
+
+/* ---------- Search inside the tab bar (v3, Dec 12: Ruslan's review) ----------
+   No search page over the tabs. The bar row is 352 x 64: the 296 dp tab group, an 8 dp gap and a 48 dp glass search
+   circle (56 dp target) on its right. Opening: the circle keeps its right edge and widens left into a 296 x 48 field,
+   while the tab group folds into a 48 dp glass circle at the left end holding the current tab's icon; the other icons
+   fade out. That circle closes search. The screen under the bar switches to its own search state in place. */
+.n6-bs { position: absolute; z-index: 2; right: 0; top: 8px; height: 48px; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; border-radius: var(--corner-full); color: var(--on-surface);
+  transition: width var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects), transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial); }
+.n6-bs.hid { opacity: 0; transform: scale(0.6); pointer-events: none; }
+.n6-bs:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.n6-bs-btn { all: unset; position: absolute; inset: -4px; display: flex; align-items: center; justify-content: center; color: var(--on-surface); cursor: pointer; border-radius: var(--corner-full); }
+.n6-bs-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: -1px; }
+.n6-bs .n6-in { height: 48px; }
+.n6-bs-close { all: unset; position: absolute; z-index: 3; left: 0; top: 8px; width: 48px; height: 48px; border-radius: var(--corner-full); cursor: pointer; }
+.n6-bs-close::before { content: ""; position: absolute; inset: -4px; }
+.n6-bs-close:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.n6-it { transition: transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects); }
+/* Recent searches on the screen while the field is empty: one compact row each. */
+.n6-rq { all: unset; box-sizing: border-box; flex-grow: 1; min-height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; }
+.n6-rq:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .n6-bs, .n6-it { transition: opacity 150ms linear !important; } }
+.rm .n6-bs, .rm .n6-it { transition: opacity 150ms linear !important; }

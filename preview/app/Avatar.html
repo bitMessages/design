@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2100">
+<title>Avatar – photo, initials, crop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<style>html,body,#board,#board>.dc-board{height:100%}</style>
+<style data-board="Avatar">
+body{margin:0}.tb{display:grid;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-variant)}
+.emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
+.ph{position:relative;flex:none;box-sizing:border-box;overflow:hidden;border:1px solid var(--outline-variant);background:var(--surface);color:var(--on-surface)}
+.cap{display:flex;flex-direction:column;gap:8px}
+.cap > .label-large{color:var(--on-surface-variant);white-space:nowrap}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule > .n{flex:none;width:28px;height:28px;border-radius:var(--corner-full);background:var(--secondary-container);color:var(--on-secondary-container);display:flex;align-items:center;justify-content:center}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--corner-small);background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.av{flex:none;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="board"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../vendor/runtime.js"></script>
+<script src="ds/m3e/components/bundle.js"></script>
+<script src="boards/Avatar.js"></script>
+<script>DC.mount("Avatar");</script>
+</body>
+</html>

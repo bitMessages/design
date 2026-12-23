@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=2400">
+<title>Notifications – local, private by default</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<style>html,body,#board,#board>.dc-board{height:100%}</style>
+<style data-board="Notifications">
+body{margin:0}.tb{display:grid;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-variant)}
+.emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
+.ph{position:relative;flex:none;box-sizing:border-box;overflow:hidden;border:1px solid var(--outline-variant);background:var(--surface);color:var(--on-surface)}
+.cap{display:flex;flex-direction:column;gap:8px}
+.cap > .label-large{color:var(--on-surface-variant);white-space:nowrap}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule > .n{flex:none;width:28px;height:28px;border-radius:var(--corner-full);background:var(--secondary-container);color:var(--on-secondary-container);display:flex;align-items:center;justify-content:center}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--corner-small);background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.av{flex:none;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style>
+<style data-board="Settings">
+body{margin:0}
+/* Grouped settings (Android 16 style). Page = surface-container, rows = surface-bright.
+   Rows in a group: 2 dp gap. Outer corners large-increased (20), inner corners extra-small (4). */
+.st-page{flex-grow:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 16px}
+.st-group{display:flex;flex-direction:column;gap:2px;margin:0 0 16px}
+.st-row{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:12px 16px;display:flex;align-items:center;gap:16px;cursor:pointer;background:var(--surface-bright);border-radius:var(--corner-extra-small)}
+.st-group > .st-row:first-child,.st-group > .st-item:first-child > .st-row{border-top-left-radius:var(--corner-large-increased);border-top-right-radius:var(--corner-large-increased)}
+.st-group > .st-row:last-child,.st-group > .st-item:last-child > .st-row{border-bottom-left-radius:var(--corner-large-increased);border-bottom-right-radius:var(--corner-large-increased)}
+.st-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.st-static{cursor:default}
+.st-label{margin:0;padding:8px 16px 8px;color:var(--on-surface-variant)}
+.st-t{flex-grow:1;min-width:0;display:flex;flex-direction:column}
+.st-card{box-sizing:border-box;padding:16px;margin:16px 0 0;border-radius:var(--corner-large-increased);background:var(--surface-bright);display:flex;flex-direction:column;gap:16px}
+.st-fp{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:4px;color:var(--on-surface-variant);cursor:pointer;flex-wrap:wrap}
+.st-fp:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.st-av{width:40px;height:40px;flex:none;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center}
+/* Subpage top bar: tonal back circle, title on the same line (headline-small). No pill, no shadow.
+   The title scrolls with the content; the collapsed bar shows title-large next to the back button. */
+.sp-back{position:absolute;left:8px;z-index:4;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.sp-title{margin:0;min-height:64px;box-sizing:border-box;padding:16px 0 16px 56px;display:flex;align-items:center;overflow-wrap:anywhere}
+.sp-bar{position:absolute;left:0;right:0;z-index:3;box-sizing:border-box;min-height:64px;padding:8px 16px 8px 64px;display:flex;align-items:center;background:var(--surface-container)}
+.sp-bar h2{margin:0;overflow-wrap:anywhere}
+.st-radio{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:16px;padding:0 8px;border-radius:var(--corner-full);cursor:pointer}
+.st-radio:focus-visible{outline:3px solid var(--primary);outline-offset:0}
+</style>
+<style data-board="Av">
+body{margin:0}
+</style>
+<style data-board="Nav6Bar">
+body{margin:0}
+</style>
+<style data-board="ProviderMark">
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="board"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../vendor/runtime.js"></script>
+<script src="ds/m3e/components/bundle.js"></script>
+<script>DC.assets({"209986ee2c4cb3efba0f07afc9cdb378":"209986ee2c4cb3efba0f07afc9cdb378.png","4bfda1fb0cd54168076216331e5bf3b7":"4bfda1fb0cd54168076216331e5bf3b7.png","5129edea093c41bb3606ef9054ecd33e":"5129edea093c41bb3606ef9054ecd33e.png","c6e272991d388934143c586b3675d77a":"c6e272991d388934143c586b3675d77a.png","d404059cff76ae03b02f509b91131899":"d404059cff76ae03b02f509b91131899.png","ff5b2e3ba430e0b41f3320ad71a34e92":"ff5b2e3ba430e0b41f3320ad71a34e92.png"});</script>
+<script src="boards/Notifications.js"></script>
+<script src="boards/Settings.js"></script>
+<script src="boards/Av.js"></script>
+<script src="boards/Nav6Bar.js"></script>
+<script src="boards/ProviderMark.js"></script>
+<script>DC.mount("Notifications");</script>
+</body>
+</html>

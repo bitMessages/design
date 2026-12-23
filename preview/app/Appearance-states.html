@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=3160">
+<title>C20 Appearance – theme, Material 3 colours, pure black, text size (pass 12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/appearance.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<style>html,body,#board,#board>.dc-board{height:100%}</style>
+<style data-board="Appearance-states">
+body{margin:0}
+.lk-sp{position:relative;isolation:isolate;width:160px;height:346px;box-sizing:border-box;padding:12px 10px;border-radius:var(--corner-large);overflow:hidden;border:1px solid var(--outline-variant);background:var(--surface);display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.lk-b{box-sizing:border-box;max-width:150px;padding:6px 10px;font-size:13px;line-height:18px}
+.lk-in{align-self:flex-start;background:var(--surface-container-high);color:var(--on-surface);border-radius:12px 12px 12px 3px}
+.lk-out{align-self:flex-end;background:var(--primary-container);color:var(--on-primary-container);border-radius:12px 12px 3px 12px}
+</style>
+<style data-board="Appearance">
+body{margin:0}
+/* Same grouped-settings look as Settings subpages: page surface-container, rows surface-bright,
+   2 dp between rows, outer corners large-increased, inner extra-small. */
+.st-page{flex-grow:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 16px}
+.st-group{display:flex;flex-direction:column;gap:2px;margin:0 0 16px}
+.st-row{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:12px 16px;display:flex;align-items:center;gap:16px;cursor:pointer;background:var(--surface-bright);border-radius:var(--corner-extra-small)}
+.st-group > .st-row:first-child{border-top-left-radius:var(--corner-large-increased);border-top-right-radius:var(--corner-large-increased)}
+.st-group > .st-row:last-child{border-bottom-left-radius:var(--corner-large-increased);border-bottom-right-radius:var(--corner-large-increased)}
+.st-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.st-static{cursor:default}
+.st-col{flex-direction:column;align-items:stretch;gap:12px}
+.st-label{margin:0;padding:8px 16px 8px;color:var(--on-surface-variant)}
+.st-t{flex-grow:1;min-width:0;display:flex;flex-direction:column}
+.st-note{display:flex;gap:8px;align-items:flex-start;padding:0 16px 16px;margin-top:-8px;color:var(--on-surface-variant)}
+.sp-back{position:absolute;left:8px;z-index:4;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.sp-title{margin:0;min-height:64px;box-sizing:border-box;padding:16px 0 16px 56px;display:flex;align-items:center;overflow-wrap:anywhere}
+/* Pixel-style top: two live previews (Light, Dark) on a swipe track, the one in use in the middle.
+   Each preview is the real Chat screen at 45%, so background, palette, pure black and text size all show. */
+.ap-car{position:relative;height:420px;margin:0 -16px 16px;overflow:hidden;touch-action:pan-y}
+.ap-track{position:absolute;top:0;left:0;display:flex;gap:16px;transition:transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)}
+.ap-card{box-sizing:border-box;outline:none;width:176px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.ap-card:focus-visible .ap-scr{outline:3px solid var(--primary);outline-offset:3px}
+.ap-cap{color:var(--on-surface-variant);transition:color var(--duration-short4) linear}
+.ap-card[aria-current="true"] .ap-cap{color:var(--on-surface)}
+.ap-scr{position:relative;isolation:isolate;width:176px;height:381px;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--outline-variant);transition:opacity var(--duration-short4) linear}
+.ap-card[aria-current="false"] .ap-scr{opacity:0.72}
+.ap-scale{position:absolute;top:0;left:0;width:390px;height:844px;transform:scale(0.4513);transform-origin:0 0;pointer-events:none}
+/* Pixel-style background row: big rounded tiles you pick like photos. The one in use is wide and named. */
+.ap-wlbox{margin:0 0 16px;padding:16px 0 4px;border-radius:var(--corner-extra-large);background:var(--surface-bright)}
+.ap-row{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.ap-row::-webkit-scrollbar{display:none}
+.ap-pick{all:unset;box-sizing:border-box;flex:none;width:76px;height:156px;scroll-snap-align:start;cursor:pointer;position:relative;isolation:isolate;border-radius:var(--corner-full);overflow:hidden;background:var(--surface);box-shadow:inset 0 0 0 1px var(--outline-variant);transition:width var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial),border-radius var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)}
+.ap-pick[aria-checked="true"]{width:164px;border-radius:var(--corner-extra-large)}
+.ap-pick:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ap-pick .ap-none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--on-surface-variant)}
+.ap-name{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;color:#fff;background:linear-gradient(to bottom,transparent,rgb(0 0 0 / 0.48))}
+.ap-more{all:unset;box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;color:var(--on-surface);border-radius:var(--corner-full)}
+.ap-more:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.wl-tile{--wl-tile:150px}
+/* Full-screen background preview bubbles */
+.ap-msgs{box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.ap-bub{box-sizing:border-box;max-width:288px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.ap-in{align-self:flex-start;background:var(--surface-container-high);color:var(--on-surface);border-radius:16px 16px 16px 4px}
+.ap-out{align-self:flex-end;background:var(--primary-container);color:var(--on-primary-container);border-radius:16px 16px 4px 16px}
+.ap-meta{align-self:flex-end;display:flex;align-items:center;gap:4px}
+/* Palette swatches: top half primary, bottom halves secondary and tertiary container (as in Android's Wallpaper and style). */
+.ap-sw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+.ap-sw{all:unset;box-sizing:border-box;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;border-radius:var(--corner-medium);padding:4px 0}
+.ap-sw:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ap-sw[aria-disabled="true"]{cursor:default;opacity:0.38}
+.ap-dot{position:relative;width:52px;height:52px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.ap-sw[aria-checked="true"] .ap-dot{border-radius:var(--corner-large);outline:3px solid var(--primary);outline-offset:3px}
+.ap-chk{width:28px;height:28px;border-radius:var(--corner-full);background:var(--surface-bright);color:var(--on-surface);display:flex;align-items:center;justify-content:center}
+.ap-size{display:flex;flex-direction:column;gap:2px}
+.ap-ends{display:flex;justify-content:space-between;padding:0 6px;color:var(--on-surface-variant)}
+/* Background picker tiles: each tile paints its own background with a .wl-name class. */
+.ap-wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.ap-wl{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;cursor:pointer;border-radius:var(--corner-large)}
+.ap-wl:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.ap-tile{position:relative;isolation:isolate;height:224px;box-sizing:border-box;padding:12px 8px;border-radius:var(--corner-large);overflow:hidden;background:var(--surface);border:1px solid var(--outline-variant);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.ap-wl[aria-checked="true"] .ap-tile{outline:3px solid var(--primary);outline-offset:2px;border-radius:var(--corner-extra-large)}
+.ap-tb{height:14px;border-radius:7px 7px 7px 2px;background:var(--surface-container-high)}
+.ap-tb.o{align-self:flex-end;border-radius:7px 7px 2px 7px;background:var(--primary-container)}
+.ap-tchk{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:var(--corner-full);background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center}
+/* Full-screen background preview */
+.ap-pv-top{box-sizing:border-box;min-height:64px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:8px;background:var(--surface-container)}
+.ap-pv-bot{box-sizing:border-box;padding:16px;display:flex;gap:12px;background:var(--surface-container)}
+.ap-pv-bot > *{flex:1 1 0}
+</style>
+<style data-board="Chat">
+body{margin:0}
+.ch-head{all:unset;box-sizing:border-box;flex-grow:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:12px;cursor:pointer;border-radius:var(--corner-medium)}
+.ch-head:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ch-bub{all:unset;box-sizing:border-box;max-width:288px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.ch-bub:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ch-quote{all:unset;box-sizing:border-box;max-width:288px;min-height:48px;padding:6px 12px;display:flex;align-items:center;gap:8px;border-radius:var(--corner-medium);background:var(--surface-container-highest);color:var(--on-surface);cursor:pointer}
+.ch-quote:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ch-rp{display:flex;align-items:center;gap:8px;padding:4px 4px 6px 8px;margin:0 0 4px;border-radius:var(--corner-medium);background:var(--surface-container-highest)}
+.ch-field{box-sizing:border-box;flex-grow:1;min-width:0;min-height:48px;padding:0 16px;border:none;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface);font:inherit}
+.ch-field::placeholder{color:var(--on-surface-variant)}
+.ch-field:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.fw-row{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:8px 24px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.fw-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.fw-row[aria-disabled="true"]{cursor:default}
+.rp-cats{display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+.rp-cat{all:unset;flex:none;box-sizing:border-box;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--on-surface-variant);position:relative}
+.rp-cat::before{content:"";position:absolute;left:4px;right:4px;top:4px;bottom:4px;border-radius:var(--corner-full);background:transparent;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.rp-cat[aria-selected="true"]{color:var(--on-secondary-container)}
+.rp-cat[aria-selected="true"]::before{background:var(--secondary-container)}
+.rp-cat>span{position:relative}
+.rp-cat:focus-visible{outline:3px solid var(--primary);outline-offset:-3px;border-radius:var(--corner-full)}
+.rp-body{max-height:392px;overflow-y:auto;padding:0 0 4px}
+.rp-h{margin:0;padding:12px 24px 4px;color:var(--on-surface-variant)}
+.rp-grid{display:grid;grid-template-columns:repeat(7,48px);justify-content:center}
+.rp-e{all:unset;box-sizing:border-box;width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:var(--corner-full);cursor:pointer;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;font-size:28px;line-height:1;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial),transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
+.rp-e[aria-pressed="true"]{background:var(--secondary-container);border-radius:var(--corner-large)}
+.rp-e:active{transform:scale(0.88);border-radius:var(--corner-medium)}
+.rp-e:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.rs-row{box-sizing:border-box;width:100%;min-height:72px;padding:12px 24px;display:flex;align-items:flex-start;gap:16px}
+.rs-chip{all:unset;box-sizing:border-box;min-height:32px;padding:0 6px 0 10px;display:inline-flex;align-items:center;gap:4px;border-radius:var(--corner-small);background:var(--secondary-container);color:var(--on-secondary-container);cursor:pointer;position:relative}
+.rs-chip::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.rs-chip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.rs-ro{padding:0 10px;background:transparent;border:1px solid var(--outline-variant);color:var(--on-surface);cursor:default}
+.rs-ro::after{display:none}
+.ch-big{all:unset;box-sizing:border-box;cursor:pointer;line-height:1.15;padding:0 4px;border-radius:var(--corner-medium);font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.ch-big:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ch-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--corner-full);background:var(--surface-container-high);color:var(--on-surface-variant)}
+.ch-wave{flex-grow:1;height:32px;display:flex;align-items:center;gap:2px}
+.ch-wave>span{flex:none;width:3px;border-radius:2px;background:currentColor;opacity:0.72}
+.ch-dot{width:8px;height:8px;border-radius:var(--corner-full);background:var(--on-surface-variant);opacity:0.4;animation:chdot 1.2s ease-in-out infinite}
+.ch-dot:nth-child(2){animation-delay:0.2s}.ch-dot:nth-child(3){animation-delay:0.4s}
+@keyframes chdot{0%,60%,100%{opacity:0.4;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion: reduce){.ch-dot{animation:none;opacity:0.7}}
+.fw-search{margin:8px 24px;min-height:48px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;gap:12px;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface-variant)}
+</style>
+<style data-board="Home">
+body{margin:0}
+.hm-row{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:8px 16px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.hm-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.hm-sec{all:unset;box-sizing:border-box;width:100%;min-height:48px;padding:0 16px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.hm-sec:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.hm-net{all:unset;box-sizing:border-box;min-height:40px;padding:0 12px;display:flex;align-items:center;gap:6px;border-radius:var(--corner-full);cursor:pointer}
+.hm-net:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+</style>
+<style data-board="AiChat">
+body{margin:0}
+.ac-bub{all:unset;box-sizing:border-box;max-width:300px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.ac-bub:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-chip{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:2px 8px;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface-variant)}
+.ac-thought{all:unset;box-sizing:border-box;min-height:40px;padding:6px 8px 6px 10px;display:flex;align-items:center;gap:6px;border-radius:var(--corner-medium);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;align-self:stretch}
+.ac-thought:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-fchip{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--corner-small);border:1px solid var(--outline-variant);background:var(--surface-container-high);color:var(--on-surface-variant);cursor:pointer;position:relative;box-shadow:var(--elevation-level1)}
+.ac-fchip::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.ac-fchip[aria-checked="true"]{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.ac-fchip[aria-disabled="true"]{cursor:default}
+.ac-fchip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-row{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:8px 24px;display:flex;align-items:center;gap:16px;cursor:pointer}
+.ac-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.ac-row[aria-disabled="true"]{cursor:default}
+.ac-opt{box-sizing:border-box;width:100%;padding:8px 24px;display:flex;flex-direction:column;gap:8px}
+.ac-lab{display:flex;align-items:center;gap:8px}
+.ac-tone{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;position:relative}
+.ac-tone::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.ac-tone:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.ac-sign{width:220px;height:150px;box-sizing:border-box;border-radius:var(--corner-large);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center}
+.ac-plank{width:170px;box-sizing:border-box;padding:10px 12px;border-radius:6px;background:#a8743f;color:#fff8ee;font-family:"Roboto Mono",monospace;font-size:13px;line-height:18px;font-weight:500;box-shadow:0 2px 0 #6b4521;display:flex;flex-direction:column;gap:4px}
+.ac-thumb{width:64px;height:64px;flex:none;border-radius:var(--corner-medium);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center;position:relative}
+.ac-thumb>span.pl{width:44px;height:22px;border-radius:3px;background:#a8743f}
+.ac-x{position:absolute;right:-6px;top:-6px}
+.ac-sug{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);background:var(--surface-container-high);border:1px solid var(--outline-variant);color:var(--on-surface);cursor:pointer;box-shadow:var(--elevation-level1)}
+</style>
+<style data-board="Album">
+body{margin:0}
+</style>
+<style data-board="ProviderMark">
+body{margin:0}
+</style>
+<style data-board="MsgMenu">
+body{margin:0}
+/* Reactions are content, not interface icons: system emoji font (Noto Color Emoji on Android, Apple Color Emoji on iOS). */
+.mm-emo{all:unset;box-sizing:border-box;width:48px;height:48px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;font-size:28px;line-height:1;cursor:pointer}
+.mm-emo:hover{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
+.mm-emo:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+/* The reaction you already gave: filled container, like a selected chip. Tapping it again removes it. */
+.mm-emo[aria-pressed="true"]{background:var(--secondary-container)}
+/* Pass 5: the last button opens the full emoji picker. Several reactions per person: each pressed emoji is one of yours. */
+.mm-more{color:var(--on-surface-variant)}
+</style>
+<style data-board="Attach">
+body{margin:0}
+</style>
+<style data-board="Nav6Bar">
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="board"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../vendor/runtime.js"></script>
+<script src="ds/m3e/components/bundle.js"></script>
+<script>DC.assets({"209986ee2c4cb3efba0f07afc9cdb378":"209986ee2c4cb3efba0f07afc9cdb378.png","4bfda1fb0cd54168076216331e5bf3b7":"4bfda1fb0cd54168076216331e5bf3b7.png","5129edea093c41bb3606ef9054ecd33e":"5129edea093c41bb3606ef9054ecd33e.png","c6e272991d388934143c586b3675d77a":"c6e272991d388934143c586b3675d77a.png","d404059cff76ae03b02f509b91131899":"d404059cff76ae03b02f509b91131899.png","ff5b2e3ba430e0b41f3320ad71a34e92":"ff5b2e3ba430e0b41f3320ad71a34e92.png"});</script>
+<script src="boards/Appearance-states.js"></script>
+<script src="boards/Appearance.js"></script>
+<script src="boards/Chat.js"></script>
+<script src="boards/Home.js"></script>
+<script src="boards/AiChat.js"></script>
+<script src="boards/Album.js"></script>
+<script src="boards/ProviderMark.js"></script>
+<script src="boards/MsgMenu.js"></script>
+<script src="boards/Attach.js"></script>
+<script src="boards/Nav6Bar.js"></script>
+<script>DC.mount("Appearance-states");</script>
+</body>
+</html>

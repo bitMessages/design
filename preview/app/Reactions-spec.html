@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>C3 Reactions spec – emoji index, chip anatomy, motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<style>html,body,#board,#board>.dc-board{height:100%}</style>
+<style data-board="Reactions-spec">
+body{margin:0}.tb{display:grid;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--outline-variant)}
+.emo{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}
+.bub{max-width:240px;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.demo{display:flex;flex-direction:column;gap:8px;width:260px}
+.chip{box-sizing:border-box;min-height:28px;min-width:36px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:2px solid var(--surface);border-radius:var(--corner-full)}
+.ruler{position:absolute;border:1px dashed var(--tertiary);pointer-events:none}
+.rl{position:absolute;color:var(--tertiary)}
+</style>
+</head>
+<body>
+<div id="board"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../vendor/runtime.js"></script>
+<script src="ds/m3e/components/bundle.js"></script>
+<script src="boards/Reactions-spec.js"></script>
+<script>DC.mount("Reactions-spec");</script>
+</body>
+</html>
