@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search field and create button, over the tabs</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" class="{{root}}" style="width: 358px; height: 120px">
+<div class="r7-bar">
+<sc-if value="{{hasField}}" hint-placeholder-val="{{ true }}">
+<div class="{{fieldCls}}" role="search">
+<sc-if value="{{closed}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="r7-fbtn body-large" aria-label="{{placeholder}}" aria-expanded="false" onClick="{{open}}"><span class="m3e-icon i20" aria-hidden="true">search</span><span>{{placeholder}}</span></button>
+</sc-if>
+<sc-if value="{{opened}}" hint-placeholder-val="{{ false }}">
+<span class="m3e-icon i20" aria-hidden="true" style="flex: none; margin-left: 13px; color: var(--on-surface-variant)">search</span>
+<input class="r7-in body-large" ref="{{inRef}}" type="search" enterkeyhint="search" aria-label="{{placeholder}}" placeholder="{{placeholder}}" value="{{query}}" onChange="{{typeQ}}" onKeyDown="{{keyQ}}">
+<sc-if value="{{query}}" hint-placeholder-val="{{ false }}"><button type="button" class="n6-ib" aria-label="Clear search" onClick="{{clearQ}}" style="height: 46px"><span class="m3e-icon i20" aria-hidden="true">cancel</span></button></sc-if>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{hasCreate}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="{{crCls}}" aria-label="New message or new group" aria-haspopup="dialog" tabindex="{{crTab}}" aria-hidden="{{crHid}}" onClick="{{create}}"><span aria-hidden="true"><i class="r7-plus"><span class="m3e-icon i24">add</span></i></span></button>
+</sc-if>
+<nav aria-label="Main" class="{{navCls}} r7-tabs" style="position: absolute">
+<div class="n6-ind" style="left: {{indL}}; right: {{indR}}; top: {{indT}}; bottom: {{indT}}; transition: {{indTr}}"></div>
+<div role="tablist" aria-label="Main" aria-hidden="{{tabsHid}}" style="display: flex; position: relative; z-index: 1; pointer-events: {{tabsPE}}">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<button type="button" role="tab" class="{{it.cls}}" aria-selected="{{it.on}}" aria-label="{{it.label}}" tabindex="{{it.tab}}" onClick="{{it.pick}}" style="width: 72px; height: 56px; transform: {{it.tx}}; opacity: {{it.op}}"><span class="n6-ic" aria-hidden="true"><sc-if value="{{it.bub}}" hint-placeholder-val="{{ false }}"><span class="{{it.cb}}"><i class="b"></i><i class="s"></i></span></sc-if><sc-if value="{{it.gly}}" hint-placeholder-val="{{ true }}"><span class="{{it.ic}}">{{it.icon}}</span></sc-if></span></button>
+</sc-for>
+</div>
+</nav>
+<sc-if value="{{opened}}" hint-placeholder-val="{{ false }}"><button type="button" class="r7-close" aria-label="Close search" onClick="{{close}}"></button></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"sel":{"editor":"enum","options":["chats","people","outbox","settings"],"default":"chats"},"search":{"editor":"enum","options":["closed","open"],"default":"closed"},"create":{"editor":"enum","options":["rest","pressed","open","none"],"default":"rest"},"query":{"editor":"text","default":""},"rm":{"editor":"boolean","default":false},"interactive":{"editor":"boolean","default":false},"placeholder":{"editor":null},"onSearch":{"editor":null},"onSelect":{"editor":null},"onCreate":{"editor":null},"$preview":{"width":358,"height":120}}'>
+class Component extends DCLogic {
+  componentDidUpdate(p) { if (this.props.interactive && this.props.search === 'open' && p.search !== 'open' && this.input) { const el = this.input; setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (x) {} }, 80); } }
+  renderVals() {
+    const T = [['chats', 'Chats', 'chat'], ['people', 'People', 'person'], ['outbox', 'Outbox', 'outbox'], ['settings', 'Settings', 'settings']];
+    const sel = Math.max(0, T.findIndex((t) => t[0] === (this.props.sel ?? 'chats')));
+    const mode = this.props.search ?? 'closed';
+    const o = mode === 'open';
+    const rm = !!this.props.rm;
+    const q = this.props.query ?? '';
+    const fire = (e) => { if (this.props.onSearch) this.props.onSearch(e); };
+    const hasField = mode !== 'none' && sel < 2;
+    const cr = this.props.create ?? 'rest';
+    const hasNew = sel === 0 && cr !== 'none';
+    const L = o ? -31 : 4 + sel * 72 + 4, R = o ? 296 - 17 : 296 - (4 + (sel + 1) * 72) + 4;
+    const d = 'var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)';
+    return {
+      theme: this.props.theme ?? 'light', root: rm ? 'rm' : '',
+      hasField, closed: !o, opened: o && hasField, fieldCls: 'r7-field' + (hasNew ? ' cr' : '') + (o ? ' open' : ''),
+      placeholder: this.props.placeholder ?? (sel === 1 ? 'Search people' : 'Search chats'), query: q,
+      hasCreate: sel < 2 && mode !== 'none' && cr !== 'none', crCls: 'r7-create' + (o || !hasNew ? ' off' : '') + (cr === 'pressed' ? ' pr' : '') + (cr === 'open' ? ' go' : ''), crTab: o || !hasNew ? '-1' : '0', crHid: String(o || !hasNew),
+      create: () => { if (this.props.onCreate) this.props.onCreate(); },
+      open: () => fire('open'), close: () => fire('close'), typeQ: (e) => fire('q:' + e.target.value), clearQ: () => { fire('q:'); if (this.input) this.input.focus(); },
+      keyQ: (e) => { if (e.key === 'Escape') { e.preventDefault(); fire('close'); } },
+      inRef: (el) => { this.input = el; },
+      navCls: 'n6-bar' + ((this.props.platform ?? 'android') === 'ios' ? ' ios' : ''),
+      indL: L + 'px', indR: R + 'px', indT: o ? '8px' : '10px', indTr: rm ? 'none' : ['left', 'right', 'top', 'bottom'].map((x) => x + ' ' + d).join(', '),
+      tabsHid: String(o), tabsPE: o ? 'none' : 'auto',
+      items: T.map((t, i) => ({ label: t[1], icon: t[2], on: String(i === sel), cls: 'n6-it' + (i === sel ? ' sel' : ''), bub: i === 0, gly: i !== 0, cb: 'n6-cb' + (i === sel ? ' f' : ''), ic: 'n6i' + (i === sel ? ' f' : ''), tab: o ? '-1' : '0', op: o && i !== sel ? '0' : '1', tx: o && i === sel ? 'translateX(' + (-31 + 24 - (4 + i * 72 + 36)) + 'px)' : 'none', pick: () => { if (this.props.onSelect) this.props.onSelect(t[0]); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

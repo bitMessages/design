@@ -2,6 +2,10 @@
  "v": 3,
  "pages": [
   {
+   "id": "r7",
+   "name": "Round 29 Dec: groups and new chat"
+  },
+  {
    "id": "ai",
    "name": "Assistant (local AI)"
   },
@@ -182,6 +186,108 @@
    "w": 40,
    "x": 5206,
    "y": 0
+  },
+  "Home7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Play: create a group from the button beside the search",
+   "is_interactive": true
+  },
+  "Create-motion.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 1760,
+   "page": "r7",
+   "title": "Create button beside the search: motion",
+   "is_interactive": true
+  },
+  "Handoff-groups.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 2000,
+   "h": 1500,
+   "page": "r7",
+   "title": "For the lead: groups and new chat"
+  },
+  "Main.dc.html": {
+   "x": 4630,
+   "y": 0,
+   "w": 1200,
+   "h": 844,
+   "page": "r7",
+   "title": "Start here"
+  },
+  "Create-states.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 2720,
+   "h": 1964,
+   "page": "r7",
+   "title": "Chats: header and create button, states"
+  },
+  "NewChat-states.dc.html": {
+   "x": 0,
+   "y": 3964,
+   "w": 2720,
+   "h": 3688,
+   "page": "r7",
+   "title": "New message and new group: states"
+  },
+  "GroupInfo-states.dc.html": {
+   "x": 0,
+   "y": 7772,
+   "w": 2720,
+   "h": 3848,
+   "page": "r7",
+   "title": "Group details: states"
+  },
+  "NewChat7.dc.html": {
+   "x": 2848,
+   "y": 1880,
+   "w": 390,
+   "h": 804,
+   "page": "r7",
+   "title": "Component: New message sheet",
+   "is_interactive": true
+  },
+  "GroupInfo7.dc.html": {
+   "x": 3318,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Group details",
+   "is_interactive": true
+  },
+  "Invite7.dc.html": {
+   "x": 3788,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Invitation",
+   "is_interactive": true
+  },
+  "AvatarPicker.dc.html": {
+   "x": 4258,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Avatar picker (copy, fits a sheet)",
+   "is_interactive": true
+  },
+  "Bar7.dc.html": {
+   "x": 4728,
+   "y": 1880,
+   "w": 358,
+   "h": 120,
+   "page": "r7",
+   "title": "Component: Search, create button and tab bar"
   }
  },
  "order": [
@@ -205,6 +311,18 @@
   "Attach.dc.html",
   "Nav6Bar.dc.html",
   "Av.dc.html",
-  "ProviderMark.dc.html"
+  "ProviderMark.dc.html",
+  "Home7.dc.html",
+  "Create-motion.dc.html",
+  "Handoff-groups.dc.html",
+  "Main.dc.html",
+  "Create-states.dc.html",
+  "NewChat-states.dc.html",
+  "GroupInfo-states.dc.html",
+  "NewChat7.dc.html",
+  "GroupInfo7.dc.html",
+  "Invite7.dc.html",
+  "AvatarPicker.dc.html",
+  "Bar7.dc.html"
  ]
 }

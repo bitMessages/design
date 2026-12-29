@@ -6,6 +6,10 @@
    "name": "Prototype"
   },
   {
+   "id": "next1",
+   "name": "Next: groups and new chat (not in the app yet)"
+  },
+  {
    "id": "core",
    "name": "Core screens"
   },
@@ -770,6 +774,100 @@
    "h": 1960,
    "page": "p14",
    "title": "Where avatars show, groups included, light and dark"
+  },
+  "Home7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Play: create a group from the button beside the search",
+   "is_interactive": true
+  },
+  "Bar7.dc.html": {
+   "x": 4728,
+   "y": 1880,
+   "w": 358,
+   "h": 120,
+   "page": "next1",
+   "title": "Component: Search, create button and tab bar"
+  },
+  "NewChat7.dc.html": {
+   "x": 2848,
+   "y": 1880,
+   "w": 390,
+   "h": 804,
+   "page": "next1",
+   "title": "Component: New message sheet",
+   "is_interactive": true
+  },
+  "GroupInfo7.dc.html": {
+   "x": 3318,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Group details",
+   "is_interactive": true
+  },
+  "Invite7.dc.html": {
+   "x": 3788,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Invitation",
+   "is_interactive": true
+  },
+  "AvatarPicker7.dc.html": {
+   "x": 4258,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Avatar picker (copy, fits a sheet)",
+   "is_interactive": true
+  },
+  "Create-motion.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 1760,
+   "page": "next1",
+   "title": "Create button beside the search: motion",
+   "is_interactive": true
+  },
+  "Handoff-groups.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 2000,
+   "h": 1500,
+   "page": "next1",
+   "title": "For the lead: groups and new chat"
+  },
+  "Create-states.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 2720,
+   "h": 1964,
+   "page": "next1",
+   "title": "Chats: header and create button, states"
+  },
+  "NewChat-states.dc.html": {
+   "x": 0,
+   "y": 3964,
+   "w": 2720,
+   "h": 3688,
+   "page": "next1",
+   "title": "New message and new group: states"
+  },
+  "GroupInfo-states.dc.html": {
+   "x": 0,
+   "y": 7772,
+   "w": 2720,
+   "h": 3848,
+   "page": "next1",
+   "title": "Group details: states"
   }
  },
  "order": [
@@ -861,6 +959,17 @@
   "Av.dc.html",
   "Avatars-system.dc.html",
   "Avatars-spec.dc.html",
-  "Avatars-places.dc.html"
+  "Avatars-places.dc.html",
+  "Home7.dc.html",
+  "Bar7.dc.html",
+  "NewChat7.dc.html",
+  "GroupInfo7.dc.html",
+  "Invite7.dc.html",
+  "AvatarPicker7.dc.html",
+  "Create-motion.dc.html",
+  "Handoff-groups.dc.html",
+  "Create-states.dc.html",
+  "NewChat-states.dc.html",
+  "GroupInfo-states.dc.html"
  ]
 }

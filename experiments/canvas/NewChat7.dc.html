@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New message sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" class="{{root}}" style="width: 390px; height: {{h}}; background: var(--surface-container-low); display: flex; flex-direction: column">
+<div class="r7-handle" aria-hidden="true"><span></span></div>
+
+<sc-if value="{{isMsg}}" hint-placeholder-val="{{ true }}">
+<div class="{{stepCls}}">
+<div class="r7-head"><button type="button" class="r7-ib" aria-label="Close" onClick="{{close}}"><span class="m3e-icon i24" aria-hidden="true">close</span></button><h1 class="title-large" style="margin: 0; flex-grow: 1">New message</h1></div>
+<label class="r7-sf"><span class="m3e-icon i20" aria-hidden="true">search</span><input class="r7-in body-large" type="search" aria-label="Search people" placeholder="Search people" value="{{q}}" onChange="{{typeQ}}"><sc-if value="{{q}}" hint-placeholder-val="{{ false }}"><button type="button" class="n6-ib" aria-label="Clear search" onClick="{{clearQ}}"><span class="m3e-icon i20" aria-hidden="true">cancel</span></button></sc-if></label>
+<div class="r7-scroll" style="flex-grow: 1; min-height: 0; padding-bottom: {{padB}}">
+<sc-if value="{{noQ}}" hint-placeholder-val="{{ true }}">
+<button type="button" class="r7-row" onClick="{{toGroup}}"><span class="r7-ic" aria-hidden="true"><span class="m3e-icon i24">group_add</span></span><span class="r7-tx"><span class="body-large">New group</span><span class="r7-ln body-medium">Up to 50 people</span></span></button>
+<button type="button" class="r7-row" onClick="{{scan}}"><span class="r7-ic" aria-hidden="true"><span class="m3e-icon i24">qr_code_scanner</span></span><span class="r7-tx"><span class="body-large">Scan QR code</span><span class="r7-ln body-medium">Verify a friend and start a chat</span></span></button>
+</sc-if>
+<sc-for list="{{secs}}" as="s" hint-placeholder-count="2">
+<h2 class="r7-sec title-small" style="margin: 0">{{s.title}}</h2>
+<sc-for list="{{s.people}}" as="p" hint-placeholder-count="3">
+<button type="button" class="r7-row" aria-label="{{p.aria}}" onClick="{{p.open}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import><sc-if value="{{p.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span>
+<span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="r7-nm body-large">{{p.name}}</span><span class="r7-code label-medium">{{p.code}}</span><sc-if value="{{p.ver}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i16" data-fill="" style="color: var(--primary)">verified</span></sc-if></span><span class="r7-ln body-medium">{{p.line}}</span></span></button>
+</sc-for>
+</sc-for>
+<sc-if value="{{btOff}}" hint-placeholder-val="{{ false }}">
+<h2 class="r7-sec title-small" style="margin: 0">In this area now</h2>
+<div style="padding: 8px 16px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">Bluetooth is off, so nobody nearby is shown. Messages to people you know wait in the Outbox.</p><button type="button" class="r7-btn ton label-large" style="min-height: 40px; padding: 8px 16px"><span class="m3e-icon i20" aria-hidden="true">bluetooth</span>Turn on Bluetooth</button></div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><span class="m3e-icon" aria-hidden="true" style="font-size: 40px; width: 40px; height: 40px; --_icon: 40px; color: var(--on-surface-variant)">{{emIcon}}</span><p class="title-medium" style="margin: 0">{{emTitle}}</p><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{emText}}</p></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPpl}}" hint-placeholder-val="{{ false }}">
+<div class="{{stepCls}}">
+<div class="r7-head"><button type="button" class="r7-ib" aria-label="{{backLabel}}" onClick="{{backTo}}"><span class="m3e-icon i24" aria-hidden="true">{{backIcon}}</span></button><h1 class="title-large" style="margin: 0; flex-grow: 1">{{pplTitle}}</h1><span class="label-large" aria-live="polite" style="padding-right: 8px; color: var(--on-surface-variant)">{{count}}</span></div>
+<label class="r7-sf"><span class="m3e-icon i20" aria-hidden="true">search</span><input class="r7-in body-large" type="search" aria-label="Search people" placeholder="Search people" value="{{q}}" onChange="{{typeQ}}"><sc-if value="{{q}}" hint-placeholder-val="{{ false }}"><button type="button" class="n6-ib" aria-label="Clear search" onClick="{{clearQ}}"><span class="m3e-icon i20" aria-hidden="true">cancel</span></button></sc-if></label>
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{ true }}">
+<div class="r7-chips" role="group" aria-label="Chosen people">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button type="button" class="r7-chip label-large" aria-label="{{c.aria}}" onClick="{{c.drop}}"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none"><dc-import name="Av" seed="{{c.seed}}" pkey="{{c.pkey}}" letter="{{c.name}}" size="24" theme="{{theme}}" label="" hint-size="24px,24px"></dc-import></span>{{c.name}}<span class="m3e-icon" aria-hidden="true" style="font-size: 18px; width: 18px; height: 18px; --_icon: 18px">close</span></button></sc-for>
+</div>
+</sc-if>
+<div class="r7-scroll" style="flex-grow: 1; min-height: 0">
+<sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><p class="body-medium" role="status" style="margin: 0; padding: 4px 16px 8px; color: var(--on-surface-variant)">This is everybody. A group has 50 people at most, and you are one of them.</p></sc-if>
+<sc-for list="{{secs}}" as="s" hint-placeholder-count="2">
+<h2 class="r7-sec title-small" style="margin: 0">{{s.title}}</h2>
+<sc-for list="{{s.people}}" as="p" hint-placeholder-count="3">
+<button type="button" role="checkbox" aria-checked="{{p.on}}" aria-disabled="{{p.dis}}" class="{{p.cls}}" aria-label="{{p.aria}}" onClick="{{p.toggle}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import><sc-if value="{{p.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span>
+<span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="r7-nm body-large">{{p.name}}</span><span class="r7-code label-medium">{{p.code}}</span><sc-if value="{{p.ver}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i16" data-fill="" style="color: var(--primary)">verified</span></sc-if></span><span class="r7-ln body-medium">{{p.line}}</span></span><span class="{{p.box}}" aria-hidden="true"><span class="m3e-icon i16" style="font-weight: 700">check</span></span></button>
+</sc-for>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 40px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><span class="m3e-icon" aria-hidden="true" style="font-size: 40px; width: 40px; height: 40px; --_icon: 40px; color: var(--on-surface-variant)">{{emIcon}}</span><p class="title-medium" style="margin: 0">{{emTitle}}</p><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{emText}}</p></div>
+</sc-if>
+</div>
+<div class="r7-foot" style="padding-bottom: {{padF}}"><span class="body-medium" style="flex-grow: 1; color: var(--on-surface-variant)">{{footText}}</span><button type="button" class="r7-btn label-large" aria-disabled="{{nextOff}}" onClick="{{next}}">{{nextLabel}}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
+<div class="{{stepCls}}">
+<div class="r7-head"><button type="button" class="r7-ib" aria-label="Back to people" onClick="{{toPpl}}"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button><h1 class="title-large" style="margin: 0; flex-grow: 1">Name and avatar</h1></div>
+<div class="r7-scroll" style="flex-grow: 1; min-height: 0; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<button type="button" aria-label="Change the group avatar" onClick="{{toAv}}" style="all: unset; position: relative; width: 96px; height: 96px; border-radius: var(--corner-full); cursor: pointer"><dc-import name="Av" seed="{{gseed}}" pkey="{{gkey}}" group="{{yes}}" letter="{{gletter}}" size="96" theme="{{theme}}" label="" hint-size="96px,96px"></dc-import><span aria-hidden="true" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; box-sizing: border-box; border: 3px solid var(--surface-container-low); border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">edit</span></span></button>
+<button type="button" class="r7-btn txt label-large" onClick="{{toAv}}">Change avatar</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label class="{{tfCls}}"><span class="body-small" style="color: {{tfLabel}}">Group name</span><input class="body-large" type="text" value="{{gname}}" onChange="{{typeN}}" enterkeyhint="done" aria-describedby="nh"></label>
+<span id="nh" class="body-small" role="status" style="padding: 0 16px; color: {{helpColor}}">{{help}}</span>
+</div>
+<div class="r7-grp">
+<button type="button" class="r7-row" aria-label="{{invAria}}" onClick="{{toPpl}}"><span aria-hidden="true" style="display: flex; flex: none"><sc-for list="{{pile}}" as="c" hint-placeholder-count="3"><span style="width: 32px; height: 32px; margin-left: {{c.ml}}; border-radius: var(--corner-full); box-shadow: 0 0 0 2px var(--surface-bright)"><dc-import name="Av" seed="{{c.seed}}" pkey="{{c.pkey}}" letter="{{c.name}}" size="32" theme="{{theme}}" label="" hint-size="32px,32px"></dc-import></span></sc-for></span><span class="r7-tx"><span class="body-large">{{invTitle}}</span><span class="r7-ln body-medium">{{invNames}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+</div>
+<div class="r7-note"><span class="m3e-icon i20" aria-hidden="true">lock</span><span class="body-medium">End-to-end encrypted. A person joins after they accept, and sees only messages sent from then on.</span></div>
+</div>
+<div class="r7-foot" style="padding-bottom: {{padF}}"><span style="flex-grow: 1"></span><button type="button" class="r7-btn label-large" aria-disabled="{{createOff}}" onClick="{{createG}}">Create group</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAv}}" hint-placeholder-val="{{ false }}">
+<div class="{{stepCls}}"><dc-import name="AvatarPicker" theme="{{theme}}" who="group" seed="{{gseed}}" pkey="{{gkey}}" nick="{{gletter}}" h="{{pickH}}" pad="{{pickP}}" on-nav="{{avNav}}" hint-size="390px,740px"></dc-import></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"step":{"editor":"enum","options":["message","people","name","avatar"],"default":"message"},"state":{"editor":"enum","options":["normal","empty","bt-off","search","no-result","chosen","full","no-name","long"],"default":"normal"},"ts":{"editor":"enum","options":["","a200","ax5"],"default":""},"h":{"editor":"int","default":804},"rm":{"editor":"boolean","default":false},"gname":{"editor":null},"gseed":{"editor":null},"addTo":{"editor":"boolean","default":false},"members":{"editor":"int","default":1},"skip":{"editor":null},"onNav":{"editor":null},"$preview":{"width":390,"height":804}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  static get P() { return [
+    { id: 'm', name: 'Mariam', code: '#4821', seed: '100500', pkey: 'PEER-0', ver: true, near: true, line: 'Nearby' },
+    { id: 's', name: 'Sam', code: '#0377', seed: '002f0d', pkey: 'PEER-5', ver: true, near: true, line: 'Via 2 hops' },
+    { id: 'a', name: 'Ana', code: '#7750', seed: '', pkey: '0A5E', ver: true, near: true, line: 'Nearby' },
+    { id: 'l', name: 'Levan', code: '#1290', seed: '004a0a', pkey: 'PEER-2', ver: true, near: false, line: 'Seen 13:05' },
+    { id: 'g', name: 'Giorgi', code: '#6634', seed: '', pkey: '7E1C', ver: true, near: false, line: 'Seen yesterday', old: true },
+    { id: 'n', name: 'Nino', code: '#5512', seed: '200003', pkey: 'PEER-3', ver: false, near: true, line: 'Nearby' },
+    { id: 't', name: 'Tamar', code: '#9043', seed: '101a02', pkey: '33B0', ver: false, near: true, line: 'Via 3 hops' },
+    { id: 'd', name: 'Dato', code: '#2208', seed: '', pkey: '5D11', ver: false, near: true, line: 'Nearby' }
+  ]; }
+  static get X() { return [
+    { id: 'e', name: 'Eka', code: '#3171', seed: '', pkey: '91CE', ver: true, near: true, line: 'Nearby' },
+    { id: 'o', name: 'Salome', code: '#8806', seed: '104411', pkey: '2F90', ver: true, near: false, line: 'Seen 12:40' },
+    { id: 'z', name: 'Zura', code: '#0915', seed: '', pkey: 'A47B', ver: false, near: true, line: 'Via 2 hops' }
+  ]; }
+  static bytes(s) { let n = 0; for (const c of s) { const k = c.codePointAt(0); n += k < 128 ? 1 : k < 2048 ? 2 : k < 65536 ? 3 : 4; } return n; }
+  static cut(s, max) { let n = 0, out = ''; for (const c of s) { const b = Component.bytes(c); if (n + b > max) return { s: out, hit: true }; n += b; out += c; } return { s: out, hit: false }; }
+  renderVals() {
+    const all = Component.P;
+    const S = this.state;
+    const theme = this.props.theme ?? 'light';
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const st = this.props.state ?? 'normal';
+    const addMode = !!this.props.addTo;
+    const step = S.step ?? (this.props.step ?? 'message');
+    const q = S.q ?? (st === 'search' ? 'a' : st === 'no-result' ? 'Zaza' : '');
+    const nav = (k, x) => { if (this.props.onNav) this.props.onNav(k, x); };
+    const go = (s, dir) => () => this.setState({ step: s, dir, q: '' });
+    const none = st === 'empty';
+    const bt = st === 'bt-off';
+    const picked = S.picked ?? (st === 'chosen' || step === 'name' || step === 'avatar' ? ['m', 's', 'l'] : []);
+    const isPpl = step === 'people';
+    const fit = (p) => !q || (p.name + ' ' + p.code).toLowerCase().indexOf(q.toLowerCase()) >= 0;
+    const skip = this.props.skip || [];
+    const src = none ? [] : (addMode ? all.concat(Component.X).filter((p) => skip.indexOf(p.id) < 0) : all).filter(fit).filter((p) => !(bt && !p.ver)).map((p) => bt ? Object.assign({}, p, { near: false, line: p.near ? 'Seen 14:10' : p.line }) : p);
+    const full = st === 'full';
+    const row = (p) => {
+      const on = full ? !p.old : picked.indexOf(p.id) >= 0, dis = isPpl && (!!p.old || (full && !on));
+      return Object.assign({}, p, {
+        line: isPpl && p.old ? 'Needs a newer version of the app' : p.line,
+        on: String(on), dis: String(dis), cls: 'r7-row' + (dis ? ' dis' : ''), box: 'r7-cb' + (on ? ' on' : '') + (dis ? ' dis' : ''),
+        aria: p.name + ', number ' + p.code.slice(1).split('').join(' ') + (p.ver ? ', verified' : '') + '. ' + (isPpl && p.old ? 'Needs a newer version of the app' : p.line),
+        open: () => nav('chat', p),
+        toggle: () => { if (dis || full) return; this.setState({ picked: on ? picked.filter((x) => x !== p.id) : picked.concat(p.id) }); }
+      });
+    };
+    const ver = src.filter((p) => p.ver), area = src.filter((p) => !p.ver);
+    const secs = [];
+    if (ver.length) secs.push({ title: 'Verified', people: ver.map(row) });
+    if (area.length) secs.push({ title: 'In this area now', people: area.map(row) });
+    const chosen = full ? all.filter((p) => !p.old) : picked.map((id) => all.concat(Component.X).find((p) => p.id === id)).filter(Boolean);
+    const n = full ? 49 : chosen.length;
+    const have = Number(this.props.members ?? 1);
+    const max = 50 - have;
+    const rawName = S.name ?? (this.props.gname ?? (st === 'long' ? 'Winter camp at the north lake, second week, 2026' : ''));
+    const long = Component.bytes(rawName) >= 48;
+    const bad = st === 'no-name' && S.name === undefined;
+    const gseed = S.gseed ?? (this.props.gseed ?? '');
+    const names = chosen.map((p) => p.name);
+    const pad = ios ? 34 : 24;
+    const h = Number(this.props.h ?? 804);
+    const empty = !src.length;
+    return {
+      theme, ts: this.props.ts || undefined, root: 'r7' + (this.props.rm ? ' rm' : ''), h: h + 'px', yes: true,
+      isMsg: step === 'message', isPpl, isName: step === 'name', isAv: step === 'avatar',
+      stepCls: 'r7-step' + (S.dir ? (S.dir > 0 ? ' r7-fwd' : ' r7-bwd') : ''),
+      q, noQ: !q, typeQ: (e) => this.setState({ q: e.target.value }), clearQ: (e) => { if (e) e.preventDefault(); this.setState({ q: '' }); },
+      close: () => nav('close'), scan: () => nav('scan'), toGroup: go('people', 1), toPpl: go('people', -1), toAv: go('avatar', 1),
+      secs, btOff: bt && !q, empty,
+      emIcon: q ? 'person_search' : 'group', emTitle: q ? 'No one found' : 'No one here yet',
+      emText: q ? 'Search looks at people you verified and people in this area now.' : 'Scan a friend’s QR code when you are close. After that they stay in this list.',
+      padB: (pad + 16) + 'px', padF: (pad + 12) + 'px',
+      backLabel: addMode ? 'Close' : 'Back to new message', backIcon: addMode ? 'close' : 'arrow_back', backTo: addMode ? () => nav('close') : go('message', -1),
+      pplTitle: addMode ? 'Add people' : 'New group', count: n + ' of ' + max,
+      hasChips: chosen.length > 0, chips: chosen.map((p) => ({ name: p.name, seed: p.seed, pkey: p.pkey, aria: 'Remove ' + p.name, drop: () => { if (!full) this.setState({ picked: picked.filter((x) => x !== p.id) }); } })),
+      full, footText: addMode ? 'They get an invitation' : (n ? '' : 'Choose one person or more'),
+      nextLabel: addMode ? 'Send invitation' + (n > 1 ? 's' : '') : 'Next', nextOff: String(!n), next: () => { if (!n) return; if (addMode) nav('invited', chosen); else this.setState({ step: 'name', dir: 1, q: '' }); },
+      gseed, gkey: 'NEW-GROUP-7C', gletter: rawName || 'G', gname: rawName,
+      tfCls: 'r7-tf' + (bad ? ' bad' : '') + (st === 'long' ? ' foc' : ''), tfLabel: bad ? 'var(--error)' : 'var(--on-surface-variant)',
+      typeN: (e) => { const c = Component.cut(e.target.value, 48); this.setState({ name: c.s, hit: c.hit }); },
+      help: bad ? 'Write a name first' : (long || S.hit ? 'This is the longest name that fits' : 'Everyone in the group sees this name and avatar'), helpColor: bad ? 'var(--error)' : 'var(--on-surface-variant)',
+      pile: chosen.slice(0, 3).map((p, i) => ({ seed: p.seed, pkey: p.pkey, name: p.name, ml: i ? '-10px' : '0px' })),
+      invTitle: n === 1 ? '1 person gets an invitation' : n + ' people get an invitation', invNames: names.length > 3 ? names.slice(0, 2).join(', ') + ' and ' + (n - 2) + ' more' : names.join(', '), invAria: n + ' people get an invitation: ' + names.join(', ') + '. Change',
+      createOff: String(!rawName.trim()), createG: () => { if (rawName.trim()) nav('created', { name: rawName.trim(), seed: gseed, n, names, people: chosen }); },
+      pickH: h - 24, pickP: pad,
+      avNav: (k) => { if (k.indexOf('gav-save:') === 0) this.setState({ gseed: k.slice(9), step: 'name', dir: -1 }); else this.setState({ step: 'name', dir: -1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

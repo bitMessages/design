@@ -81,7 +81,7 @@ body{margin:0}
 </div>
 <div style="display: flex; gap: 12px; align-items: center; color: var(--on-surface-variant)">
 <span class="m3e-icon i24" aria-hidden="true">lock</span>
-<span class="body-medium">Only people you invite can join. Messages are end-to-end encrypted. Only group members have the key. Up to 16 members.</span>
+<span class="body-medium">Only people you invite can join. Messages are end-to-end encrypted. Only group members have the key. Up to 50 members.</span>
 </div>
 </div>
 </sc-if>
@@ -173,7 +173,7 @@ class Component extends DCLogic {
     if (state === 'people-search') secs = [{ title: 'People · 2', rows: [sam, sandro] }];
     if (state === 'new-chat') secs = [{ title: 'In this area now · 4', rows: area }];
     if (state === 'new-chat-no-peers') secs = [{ title: 'In this area now', note: 'No one in this area now. You can still scan a QR code when a friend is close.', rows: [] }];
-    if (isGroup) secs = [{ title: 'Invite people in this area · 2 of 15 selected', rows: [fin(ana, 1, 1), fin(nino, 1, 1), fin(sam, 1, 0), fin(gio, 1, 0)] }];
+    if (isGroup) secs = [{ title: 'Invite people in this area · 2 of 49 selected', rows: [fin(ana, 1, 1), fin(nino, 1, 1), fin(sam, 1, 0), fin(gio, 1, 0)] }];
     secs = secs.map((s) => Object.assign({ note: '' }, s, { rows: s.rows.map((r) => Object.assign(r.aria ? r : fin(r), { open: () => { if (this.props.onNav) this.props.onNav(isGroup ? 'np' : (isNew ? 'person-chat' : 'person')); } })) }));
     const err = state === 'new-group-error';
     const goMyQr = () => { if (this.props.onNav) this.props.onNav('my-qr'); };
