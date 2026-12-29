@@ -19,7 +19,7 @@
 <style>body{margin:0}</style>
 </helmet>
 <div data-theme="{{theme}}" class="{{rootClass}}" style="position: relative; width: {{rootW}}; height: 64px; font-family: var(--font-plain); color: var(--on-surface)">
-<nav aria-label="Main" ref="{{barRef}}" class="{{barClass}}" style="width: 296px; height: 64px" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{cancel}}">
+<nav aria-label="Main" ref="{{barRef}}" class="{{barClass}}" style="position: absolute; left: {{navL}}; top: 0; width: 296px; height: 64px" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{cancel}}">
 <div class="{{indClass}}" style="left: {{indL}}; right: {{indR}}; top: {{indTop}}; bottom: {{indTop}}; transition: {{indT}}"></div>
 <div role="tablist" aria-label="Main" aria-hidden="{{tabsHidden}}" style="display: flex; position: relative; z-index: 1; pointer-events: {{tabsPE}}">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
@@ -31,28 +31,28 @@
 </button>
 </sc-for>
 </div>
-<sc-if value="{{closeOn}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="n6-bs-close" aria-label="{{closeAria}}" onClick="{{closeSearch}}"></button>
-</sc-if>
 </nav>
 <sc-if value="{{hasSearch}}" hint-placeholder-val="{{ false }}">
-<div class="{{bsClass}}" role="search" style="width: {{bsW}}" aria-hidden="{{bsHidden}}">
+<div class="{{bsClass}}" role="search" style="{{bsPos}}">
 <sc-if value="{{bsClosed}}" hint-placeholder-val="{{ true }}">
-<button type="button" class="n6-bs-btn" aria-label="{{searchAria}}" aria-expanded="false" tabindex="{{bsTab}}" onClick="{{openSearch}}"><span class="m3e-icon i24" aria-hidden="true">search</span></button>
+<button type="button" class="n6-bs-btn body-large" aria-label="{{searchAria}}" aria-expanded="false" onClick="{{openSearch}}"><span class="m3e-icon i20" aria-hidden="true">search</span><span>{{placeholder}}</span></button>
 </sc-if>
 <sc-if value="{{bsOpen}}" hint-placeholder-val="{{ false }}">
-<span class="m3e-icon i20" aria-hidden="true" style="flex: none; margin-left: 14px; color: var(--on-surface-variant)">search</span>
+<span class="m3e-icon i20" aria-hidden="true" style="flex: none; margin-left: 13px; color: var(--on-surface-variant)">search</span>
 <input class="n6-in body-large" ref="{{inRef}}" type="search" enterkeyhint="search" aria-label="{{searchAria}}" placeholder="{{placeholder}}" value="{{query}}" onChange="{{typeQ}}" onKeyDown="{{keyQ}}" style="padding: 0 4px 0 10px; opacity: {{fieldO}}">
-<sc-if value="{{query}}" hint-placeholder-val="{{ false }}"><button type="button" class="n6-ib" aria-label="Clear search" onClick="{{clearQ}}" style="width: 44px; height: 48px"><span class="m3e-icon i20" aria-hidden="true">cancel</span></button></sc-if>
+<sc-if value="{{query}}" hint-placeholder-val="{{ false }}"><button type="button" class="n6-ib" aria-label="Clear search" onClick="{{clearQ}}" style="width: 44px; height: 46px"><span class="m3e-icon i20" aria-hidden="true">cancel</span></button></sc-if>
 </sc-if>
 </div>
+</sc-if>
+<sc-if value="{{closeOn}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="n6-bs-close" aria-label="{{closeAria}}" onClick="{{closeSearch}}"></button>
 </sc-if>
 <sc-if value="{{tip}}" hint-placeholder-val="{{ false }}">
 <div class="n6-tip title-small" aria-hidden="true" style="left: {{tipX}}">{{tip}}</div>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":352,"height":64},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"sel":{"editor":"enum","options":["chats","people","outbox","settings"],"default":"chats"},"mode":{"editor":"enum","options":["idle","pressed","drag","longpress","stretch","focus"],"default":"idle"},"at":{"editor":"float","default":1,"min":0,"max":3,"step":0.1},"from":{"editor":"enum","options":["chats","people","outbox","settings"],"default":"chats"},"badge":{"editor":"int","default":1,"min":0,"max":99},"solid":{"editor":"boolean","default":false},"rm":{"editor":"boolean","default":false},"interactive":{"editor":"boolean","default":false},"search":{"editor":"enum","options":["none","hidden","button","opening","open","back"],"default":"none"},"query":{"editor":"text","default":""},"placeholder":{"editor":"text","default":"Search chats"},"onSelect":{"editor":null},"onSearch":{"editor":null}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":358,"height":64},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"sel":{"editor":"enum","options":["chats","people","outbox","settings"],"default":"chats"},"mode":{"editor":"enum","options":["idle","pressed","drag","longpress","stretch","focus"],"default":"idle"},"at":{"editor":"float","default":1,"min":0,"max":3,"step":0.1},"from":{"editor":"enum","options":["chats","people","outbox","settings"],"default":"chats"},"badge":{"editor":"int","default":1,"min":0,"max":99},"solid":{"editor":"boolean","default":false},"rm":{"editor":"boolean","default":false},"interactive":{"editor":"boolean","default":false},"search":{"editor":"enum","options":["none","hidden","button","opening","open","back"],"default":"none"},"query":{"editor":"text","default":""},"placeholder":{"editor":"text","default":"Search chats"},"onSelect":{"editor":null},"onSearch":{"editor":null}}'>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { cur: null, drag: null, press: null, longTip: false, play: null, moveFrom: null }; this.el = null; this.skipClick = false; this.timer = null; }
   componentWillUnmount() { clearTimeout(this.timer); }
@@ -75,10 +75,12 @@ class Component extends DCLogic {
     const badge = Number(this.props.badge ?? 1);
     const rm = !!this.props.rm;
     const W = 296, S = 72, P = 4;
-    // Search inside the bar (Dec 12, Ruslan): the round button right of the tabs widens leftward into a compact field,
-    // while the tab group folds into one 48 dp circle that holds the current tab's icon (tap it to close search).
+    // Search as the app has it: a 48 dp glass pill 8 dp over the tabs, 16 dp from the screen edges (358 dp).
+    // Opening slides it 64 dp down into the tabs' row and gives 56 dp at the start to the Close circle, which is the folded tab group.
     const sMode = this.props.search ?? 'none';
-    const hasSearch = sMode !== 'none';
+    const wide = sMode !== 'none';
+    const hasSearch = wide && sMode !== 'hidden';
+    const NL = wide ? 31 : 0; // the 296 dp tab group is centred in 358 dp
     const sp = { none: 0, hidden: 0, button: 0, opening: 0.5, open: 1, back: 0.6 }[sMode] ?? 0;
     const lerp = (a, b) => a + (b - a) * sp;
     const searching = sp > 0;
@@ -102,7 +104,7 @@ class Component extends DCLogic {
     let indTop = 10;
     if (searching) {
       // The pill becomes the 48 dp close circle at the bar's left end.
-      L = lerp(L, 0); R = lerp(R, W - 48); indTop = lerp(10, 8);
+      L = lerp(L, -NL); R = lerp(R, W - 48 + NL); indTop = lerp(10, 8);
     }
     if (sToggled && !rm) { const d = 'var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)'; trans = 'left ' + d + ', right ' + d + ', top ' + d + ', bottom ' + d + ', transform 350ms'; }
 
@@ -139,7 +141,7 @@ class Component extends DCLogic {
         cbCls: 'n6-cb' + (isSel ? ' f' : ''),
         anim: playing && !rm ? ('n6-a-' + t.id) : '',
         badge: failed ? String(badge) : '',
-        tx: (searching && i === sel) ? ('translateX(' + Math.round(lerp(0, 24 - (P + sel * S + S / 2))) + 'px)') : 'none',
+        tx: (searching && i === sel) ? ('translateX(' + Math.round(lerp(0, 24 - NL - (P + sel * S + S / 2))) + 'px)') : 'none',
         op: searching ? (i === sel ? '1' : String(Math.max(0, 1 - sp * 2))) : '1',
         tabindex: searching ? '-1' : '0',
         click: () => { if (this.skipClick) { this.skipClick = false; return; } if (live) select(i); else if (this.props.onSelect) this.props.onSelect(t.id); }
@@ -151,17 +153,16 @@ class Component extends DCLogic {
     const tipCenter = mode === 'drag' ? (P + at * S + S / 2) : (P + near * S + S / 2);
     return {
       theme: this.props.theme ?? 'light',
-      rootW: hasSearch ? '352px' : '296px',
+      rootW: wide ? '358px' : '296px', navL: NL + 'px',
       indTop: indTop + 'px',
       tabsHidden: String(searching), tabsPE: searching ? 'none' : 'auto',
       closeOn: sMode === 'open' || sMode === 'back',
       closeAria: 'Close search, back to ' + T[sel].label,
       closeSearch: () => { if (this.props.onSearch) this.props.onSearch('close'); },
       hasSearch,
-      bsClass: 'n6-bs n6-glass' + (sMode === 'hidden' ? ' hid' : '') + (searching ? ' on' : ''),
-      bsW: Math.round(lerp(48, 296)) + 'px',
-      bsHidden: String(sMode === 'hidden'), bsTab: sMode === 'hidden' ? '-1' : '0',
-      bsClosed: sMode === 'hidden' || sMode === 'button' || sMode === 'opening',
+      bsClass: 'n6-bs n6-glass',
+      bsPos: 'left: ' + Math.round(lerp(0, 56)) + 'px; transform: translateY(' + Math.round(lerp(0, 64)) + 'px)',
+      bsClosed: sMode === 'button' || sMode === 'opening',
       bsOpen: sMode === 'open' || sMode === 'back',
       searchAria: this.props.placeholder ?? 'Search chats',
       placeholder: this.props.placeholder ?? 'Search chats',
@@ -178,7 +179,7 @@ class Component extends DCLogic {
       indL: L + 'px', indR: R + 'px', indT: trans,
       items,
       tip: tipIx >= 0 ? T[tipIx].label : '',
-      tipX: tipCenter + 'px',
+      tipX: (tipCenter + NL) + 'px',
       barRef: (el) => { this.el = el; },
       down: (e) => {
         if (!live || e.button > 0) return;

@@ -40,7 +40,7 @@
 <span aria-hidden="true" style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="display: flex; gap: 8px; align-items: baseline"><span class="{{r.nameCls}}" style="flex-grow: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span class="label-medium" style="color: var(--on-surface-variant)">{{r.meta}}</span></span>
 <span style="display: flex; gap: 8px; align-items: center"><span class="body-medium" style="flex-grow: 1; min-width: 0; color: {{r.subColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.sub}}</span>
-<sc-if value="{{r.unread}}" hint-placeholder-val="{{ false }}"><span class="emphasized-label-small" style="min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--corner-full); background: var(--tertiary); color: var(--on-tertiary); display: flex; align-items: center; justify-content: center">{{r.unread}}</span></sc-if>
+<sc-if value="{{r.unread}}" hint-placeholder-val="{{ false }}"><span class="emphasized-label-small" style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--corner-full); background: var(--tertiary); color: var(--on-tertiary); display: flex; align-items: center; justify-content: center">{{r.unread}}</span></sc-if>
 </span>
 </span>
 </button>
@@ -110,8 +110,9 @@
 <sc-if value="{{topRow}}" hint-placeholder-val="{{ true }}">
 <div aria-hidden="{{tabHidden}}" style="position: absolute; left: 0; right: 0; top: {{insetTop}}; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; z-index: 3">
 <sc-if value="{{netChip}}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" class="emphasized-title-large" style="flex-grow: 1; min-width: 0; white-space: nowrap; color: var(--on-surface); opacity: {{chromeO}}">bitMessages</span>
 <button type="button" class="n6-chip n6-glass n6p-fade" tabindex="{{tabTab}}" aria-label="Network: Bluetooth on, 3 people nearby. Open network details" style="opacity: {{chromeO}}; pointer-events: {{chromePE}}">
-<span class="m3e-icon i20" aria-hidden="true" style="color: var(--primary)">radar</span><span class="label-large" aria-hidden="true" style="color: var(--on-surface)">3 nearby</span>
+<span class="m3e-icon i20" aria-hidden="true" style="color: var(--primary)">radar</span><span class="label-large" aria-hidden="true" style="color: var(--on-surface)">3</span>
 </button>
 </sc-if>
 </div>
@@ -123,8 +124,8 @@
 </div>
 </sc-if>
 
-<div class="n6p-hide" style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 7; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
-<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="{{tab}}" mode="{{barMode}}" at="{{barAt}}" from="{{barFrom}}" badge="{{badge}}" solid="{{solidBar}}" rm="{{rm}}" interactive="{{live}}" on-select="{{onTab}}" search="{{barSearch}}" query="{{query}}" placeholder="{{placeholder}}" on-search="{{onSearch}}" hint-size="352px,64px"></dc-import>
+<div class="n6p-hide" style="position: absolute; left: 16px; bottom: {{barBottom}}; z-index: 7; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="{{tab}}" mode="{{barMode}}" at="{{barAt}}" from="{{barFrom}}" badge="{{badge}}" solid="{{solidBar}}" rm="{{rm}}" interactive="{{live}}" on-select="{{onTab}}" search="{{barSearch}}" query="{{query}}" placeholder="{{placeholder}}" on-search="{{onSearch}}" hint-size="358px,64px"></dc-import>
 </div>
 <sc-if value="{{kb}}" hint-placeholder-val="{{ false }}">
 <div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 6">Keyboard</div>
@@ -251,11 +252,11 @@ class Component extends DCLogic {
       chromeO: (searchOpen || expanding) ? (expanding ? '0.25' : '0') : '1',
       tabHidden: String(searchOpen), tabTab: searchOpen ? '-1' : '0', chromePE: (searchOpen || expanding) ? 'none' : 'auto',
       fab: tab === 'chats',
-      fabBottom: (scrolled ? insetBottom + 16 : insetBottom + 8 + 64 + 16) + 'px',
+      fabBottom: (scrolled ? insetBottom + 16 : insetBottom + 8 + 64 + 56 + 16) + 'px',
       fabItems: [{ icon: 'chat', label: 'New chat' }, { icon: 'group', label: 'New group' }, { icon: 'qr_code_scanner', label: 'Scan QR code' }],
       hzTop: 'n6-hz n6-hz-t' + (this.props.solid ? ' solid' : ''), hzBot: 'n6-hz n6-hz-b' + (this.props.solid ? ' solid' : ''),
       hzTopH: (insetTop + (hasSearch && !inSearch ? 64 : 0) + 24) + 'px',
-      hzBotH: (barHidden ? insetBottom + 16 : (kbOn ? kbH + 8 + 64 + 24 : insetBottom + 8 + 64 + 40)) + 'px',
+      hzBotH: (barHidden ? insetBottom + 16 : (kbOn ? kbH + 8 + 64 + 24 : insetBottom + 8 + 64 + (tab === 'chats' || tab === 'people' ? 56 + 32 : 40))) + 'px',
       barBottom: barBottomV + 'px', barY: barHidden ? 'calc(100% + 48px)' : '0px', barHidden: String(barHidden),
       barMode: barStates.includes(S0) ? S0 : 'idle', barAt: Number(this.props.at ?? 1), barFrom: this.props.from ?? 'chats',
       onTab: (id) => { if (live) this.setState({ tab: id, search: false, q: '' }); },

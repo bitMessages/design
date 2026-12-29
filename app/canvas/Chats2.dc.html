@@ -135,8 +135,8 @@ body{margin:0}
 </sc-if>
 
 <div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
-<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
-<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="352px,64px"></dc-import>
+<div style="position: absolute; left: 16px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="358px,64px"></dc-import>
 </div>
 
 <sc-if value="{{kbOn}}" hint-placeholder-val="{{ false }}"><div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 4">Keyboard</div></sc-if>
@@ -261,10 +261,10 @@ class Component extends DCLogic {
     const net = btOff
       ? { icon: 'bluetooth_disabled', iconColor: 'var(--error)', text: 'Bluetooth off', textColor: 'var(--error)', aria: 'Bluetooth is off. Open network details' }
       : (nobody
-        ? { icon: 'radar', iconColor: V, text: 'No one nearby', textColor: 'var(--on-surface)', aria: 'Bluetooth on, nobody nearby. Open network details' }
-        : { icon: 'radar', iconColor: 'var(--primary)', text: '3 nearby', textColor: 'var(--on-surface)', aria: 'Bluetooth on, 3 people nearby. Open network details' });
+        ? { icon: 'radar', iconColor: V, text: '0', textColor: 'var(--on-surface)', aria: 'Bluetooth on, nobody nearby. Open network details' }
+        : { icon: 'radar', iconColor: 'var(--primary)', text: '3', textColor: 'var(--on-surface)', aria: 'Bluetooth on, 3 people nearby. Open network details' });
     const kbH = ios ? 336 : 300;
-    const navH = scrolled ? insetB : insetB + 8 + 64;
+    const navH = scrolled ? insetB : insetB + 8 + 64 + 56;
     const snack = st === 'wipe-cancelled' ? 'Nothing erased' : st === 'wipe-screen-off' ? 'Screen turned off. Nothing erased' : (wipeOn ? '' : this.state.snack);
     const k = (e) => e.key === ' ' || e.key === 'Enter';
     return {
@@ -285,7 +285,7 @@ class Component extends DCLogic {
       snack, snackBottom: (navH + 16) + 'px',
       showFab: !sel && !wipeOn && !srch, fabBottom: (navH + 16 + (snack ? 64 : 0)) + 'px',
       fabItems: [{ icon: 'chat', label: 'New chat', onSelect: go('fab:new-chat') }, { icon: 'group', label: 'New group', onSelect: go('fab:new-group') }, { icon: 'qr_code_scanner', label: 'Scan QR code', onSelect: go('fab:scan') }],
-      hzBotH: (scrolled ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 40)) + 'px',
+      hzBotH: (scrolled ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 56 + 32)) + 'px',
       barBottom: (srch ? kbH + 8 : insetB + 8) + 'px', barY: scrolled ? 'calc(100% + 48px)' : '0px', barHidden: String(scrolled),
       failedN: 1, barSearch: srch ? 'open' : 'button', barQ: srch ? 'sa' : '', kbOn: srch, kbH: kbH + 'px',
       onSearch: (e) => { if (e === 'open') go('search')(); if (e === 'close') go('search-close')(); },

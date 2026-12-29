@@ -121,8 +121,8 @@ body{margin:0}
 <sc-if value="{{isPeople}}" hint-placeholder-val="{{ true }}">
 <div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
 <sc-if value="{{peopleKb}}" hint-placeholder-val="{{ false }}"><div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 4">Keyboard</div></sc-if>
-<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5">
-<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="people" mode="idle" badge="{{zero}}" search="{{barSearch}}" query="{{query}}" placeholder="Search people" on-search="{{onSearch}}" on-select="{{goTab}}" hint-size="352px,64px"></dc-import>
+<div style="position: absolute; left: 16px; bottom: {{barBottom}}; z-index: 5">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="people" mode="idle" badge="{{zero}}" search="{{barSearch}}" query="{{query}}" placeholder="Search people" on-search="{{onSearch}}" on-select="{{goTab}}" hint-size="358px,64px"></dc-import>
 </div>
 </sc-if>
 <sc-if value="{{notPeople}}" hint-placeholder-val="{{ false }}"><div style="height: {{insetBottom}}; flex: none; background: {{bottomBg}}"></div></sc-if>
@@ -200,7 +200,7 @@ class Component extends DCLogic {
       onSearch: (e) => { if (this.props.onNav && (e === 'open' || e === 'close')) this.props.onNav(e === 'open' ? 'search' : 'search-close'); },
       peopleKb: state === 'people-search', qrOn: isPeople && state !== 'people-search', kbH: (ios ? 336 : 300) + 'px',
       hzTopH: ((ios ? 47 : 24) + 24) + 'px',
-      hzBotH: (state === 'people-search' ? (ios ? 336 : 300) + 8 + 64 + 24 : (ios ? 34 : 24) + 8 + 64 + 40) + 'px',
+      hzBotH: (state === 'people-search' ? (ios ? 336 : 300) + 8 + 64 + 24 : (ios ? 34 : 24) + 8 + 64 + 56 + 32) + 'px',
       barBottom: (state === 'people-search' ? (ios ? 336 : 300) + 8 : (ios ? 34 : 24) + 8) + 'px',
       bottomBg: isPeople ? 'var(--surface-container)' : 'var(--surface)',
       navItems: [

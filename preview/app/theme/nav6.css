@@ -94,7 +94,7 @@
 .n6-hl { background: var(--tertiary-container); color: var(--on-tertiary-container); border-radius: 4px; padding: 0 1px; }
 
 /* Top row buttons (tab screens): 40 dp circles with 48 dp targets, as the approved floating bars. */
-.n6-chip { all: unset; position: relative; box-sizing: border-box; flex: none; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); cursor: pointer; }
+.n6-chip { all: unset; position: relative; box-sizing: border-box; flex: none; height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); cursor: pointer; white-space: nowrap; }
 .n6-chip::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
 .n6-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .n6-row { all: unset; box-sizing: border-box; width: 100%; min-height: 72px; padding: 8px 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; }
@@ -163,11 +163,10 @@
    circle (56 dp target) on its right. Opening: the circle keeps its right edge and widens left into a 296 x 48 field,
    while the tab group folds into a 48 dp glass circle at the left end holding the current tab's icon; the other icons
    fade out. That circle closes search. The screen under the bar switches to its own search state in place. */
-.n6-bs { position: absolute; z-index: 2; right: 0; top: 8px; height: 48px; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; border-radius: var(--corner-full); color: var(--on-surface);
-  transition: width var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects), transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial); }
-.n6-bs.hid { opacity: 0; transform: scale(0.6); pointer-events: none; }
+.n6-bs { position: absolute; z-index: 2; right: 0; top: -56px; height: 48px; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; border-radius: var(--corner-full); color: var(--on-surface);
+  transition: transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), left var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial); }
 .n6-bs:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
-.n6-bs-btn { all: unset; position: absolute; inset: -4px; display: flex; align-items: center; justify-content: center; color: var(--on-surface); cursor: pointer; border-radius: var(--corner-full); }
+.n6-bs-btn { all: unset; box-sizing: border-box; flex-grow: 1; min-width: 0; height: 46px; padding-left: 13px; display: flex; align-items: center; gap: 10px; color: var(--on-surface-variant); cursor: pointer; border-radius: var(--corner-full); }
 .n6-bs-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: -1px; }
 .n6-bs .n6-in { height: 48px; }
 .n6-bs-close { all: unset; position: absolute; z-index: 3; left: 0; top: 8px; width: 48px; height: 48px; border-radius: var(--corner-full); cursor: pointer; }

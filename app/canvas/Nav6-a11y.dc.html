@@ -51,7 +51,7 @@ class Component extends DCLogic {
     const tabs = [0, 1, 2, 3].map((i) => m(12 + i, 19 + 4 + i * 72 + 4, 736));
     return {
       frames: [
-        { state: 'idle', t: 'Chats at rest', d: '1 network chip, 2 to 10 chat rows, 11 New chat, 12 to 15 the tabs, 16 search (right end of the bar). The bar comes last so the list is reached first.',
+        { state: 'idle', t: 'Chats at rest', d: '1 network chip, 2 to 10 chat rows, 11 New chat, 12 to 15 the tabs, 16 search (over the tabs). The bar comes last so the list is reached first.',
           marks: [m(1, 6, 26), m(2, 4, 94), m('3 to 10', 4, 166), m(11, 290, 662)].concat(tabs, [m(16, 327, 736)]) },
         { state: 'search-results', t: 'Search open (v3)', d: 'Focus starts in 2, the field in the bar. 1 Close search, back to Chats (the folded tab circle), 3 clear, then the results in the list: 4 Chats heading, 5 and on the rows. The tabs are hidden from the screen reader while open.',
           marks: [m(1, 23, 480), m(2, 90, 480), m(3, 326, 480), m(4, 4, 40), m('5 and on', 4, 100)] }
@@ -62,7 +62,7 @@ class Component extends DCLogic {
         { c: 'Tab change', s: 'Hidden heading “People” read after switching', n: 'Approved rule kept: no visible title, the tab’s hidden heading is announced.' },
         { c: 'Slide on the bar', s: 'Not used by screen readers', n: 'With TalkBack or VoiceOver on, a swipe moves focus, so the lens never starts. Taps still work.' },
         { c: 'Network chip', s: 'Network: Bluetooth on, 3 people nearby. Open network details', n: 'Unchanged from today’s NetworkChip.' },
-        { c: 'Search button', s: 'Search chats, button, collapsed', n: 'At the right end of the tab bar. People: “Search people”. 48 dp drawn, 56 dp target. Not on Outbox and Settings (the slot is empty and not focusable).' },
+        { c: 'Closed search field', s: 'Search chats, button, collapsed', n: 'The whole 48 dp field over the tabs. People: “Search people”. Not on Outbox and Settings.' },
         { c: 'Search field', s: 'Search chats, edit box', n: 'Inside the bar. Focus moves here when search opens; the keyboard opens with it.' },
         { c: 'Close circle, Clear', s: 'Close search, back to Chats / Clear search', n: 'The folded tab circle is the close button. Clear keeps focus in the field.' },
         { c: 'Results', s: '“5 results”, polite, after typing stops', n: 'Not on every key. Each row reads the name, then its second line.' },
