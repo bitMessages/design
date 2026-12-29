@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" class="{{root}}" style="width: 390px; height: 844px; background: var(--surface-container)">
+<div class="r7-scroll" onScroll="{{scrolled}}" style="position: absolute; inset: 0; overflow-y: {{oy}}; padding-bottom: {{padTab}}; box-sizing: border-box">
+<div style="transform: translateY({{shift}})">
+<section class="r7-hero" aria-label="You" style="padding-top: {{heroT}}">
+<button type="button" class="r7-avb" aria-label="Change your avatar" onClick="{{toAv}}" style="width: 112px; height: 112px; margin-bottom: 8px"><dc-import name="Av" seed="{{mseed}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" letter="{{mname}}" size="112" theme="{{theme}}" label="" hint-size="112px,112px"></dc-import><span class="r7-bdg" aria-hidden="true" style="box-shadow: 0 0 0 3px var(--primary-container)"><span class="m3e-icon i20">edit</span></span></button>
+<h2 class="headline-medium" style="margin: 0; overflow-wrap: anywhere">{{mname}}</h2>
+<div class="body-large lt-wrap" style="display: flex; align-items: center; justify-content: center; gap: 8px"><span style="font-family: var(--font-mono); flex: none" class="body-medium">#5930</span><sc-if value="{{dot}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">·</span></sc-if><span style="{{nearS}}">{{near}}</span></div>
+<sc-if value="{{status}}" hint-placeholder-val="{{ true }}"><p class="body-medium" style="margin: 4px 0 0">{{status}}</p></sc-if>
+</section>
+<div style="padding: 12px 16px 0; display: flex; flex-direction: column; gap: 16px">
+<div class="lt-stack" style="display: flex; gap: 8px"><sc-for list="{{tiles}}" as="t" hint-placeholder-count="3"><button type="button" class="r7-tile label-medium" onClick="{{t.tap}}"><span class="m3e-icon i24" aria-hidden="true">{{t.icon}}</span><span>{{t.label}}</span></button></sc-for></div>
+<sc-for list="{{main}}" as="s" hint-placeholder-count="3"><section style="display: flex; flex-direction: column; gap: 8px"><sc-if value="{{s.title}}" hint-placeholder-val="{{ true }}"><h2 class="r7-h title-small">{{s.title}}</h2></sc-if><div class="r7-grp"><sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><sc-if value="{{r.tapable}}" hint-placeholder-val="{{ true }}"><button type="button" class="r7-row" role="{{r.role}}" aria-checked="{{r.chk}}" aria-label="{{r.aria}}" onClick="{{r.tap}}" style="min-height: 56px; color: {{r.c}}"><sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span class="r7-ic" aria-hidden="true" style="background: {{r.ibg}}; color: {{r.ifg}}"><span class="m3e-icon i24">{{r.icon}}</span></span></sc-if><sc-if value="{{r.who}}" hint-placeholder-val="{{ false }}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{r.seed}}" pkey="{{r.pkey}}" letter="{{r.label}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span></sc-if><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="body-large" style="overflow-wrap: anywhere">{{r.label}}</span><sc-if value="{{r.code}}" hint-placeholder-val="{{ false }}"><span class="r7-code label-medium">{{r.code}}</span></sc-if><sc-if value="{{r.fresh}}" hint-placeholder-val="{{ false }}"><span class="r7-new">NEW</span></sc-if></span><sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="r7-ln body-medium" style="color: {{r.subC}}">{{r.sub}}</span></sc-if></span><sc-if value="{{r.val}}" hint-placeholder-val="{{ false }}"><span class="r7-val body-medium" aria-hidden="true" style="color: {{r.valC}}">{{r.val}}</span></sc-if><sc-if value="{{r.isSw}}" hint-placeholder-val="{{ false }}"><span class="{{r.swCls}}" aria-hidden="true"><i></i></span></sc-if><sc-if value="{{r.chev}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant); margin: 0 -4px 0 -8px">chevron_right</span></sc-if><sc-if value="{{r.act}}" hint-placeholder-val="{{ false }}"><span class="label-large" aria-hidden="true" style="color: var(--primary); flex: none">{{r.act}}</span></sc-if></button></sc-if><sc-if value="{{r.info}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{r.aria}}" style="box-sizing: border-box; min-height: 56px; padding: 8px 16px; display: flex; align-items: center; gap: 16px"><sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span class="r7-ic" aria-hidden="true" style="background: {{r.ibg}}; color: {{r.ifg}}"><span class="m3e-icon i24">{{r.icon}}</span></span></sc-if><sc-if value="{{r.who}}" hint-placeholder-val="{{ false }}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{r.seed}}" pkey="{{r.pkey}}" letter="{{r.label}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span></sc-if><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="body-large" style="overflow-wrap: anywhere">{{r.label}}</span><sc-if value="{{r.code}}" hint-placeholder-val="{{ false }}"><span class="r7-code label-medium">{{r.code}}</span></sc-if><sc-if value="{{r.fresh}}" hint-placeholder-val="{{ false }}"><span class="r7-new">NEW</span></sc-if></span><sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="r7-ln body-medium" style="color: {{r.subC}}">{{r.sub}}</span></sc-if></span><sc-if value="{{r.val}}" hint-placeholder-val="{{ false }}"><span class="r7-val body-medium" aria-hidden="true" style="color: {{r.valC}}">{{r.val}}</span></sc-if></div></sc-if></sc-for></div><sc-if value="{{s.note}}" hint-placeholder-val="{{ false }}"><p class="r7-hint body-small">{{s.note}}</p></sc-if></section></sc-for>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 3; box-sizing: border-box; min-height: {{ttH}}; padding: {{insetT}} 16px 16px; display: flex; align-items: center; justify-content: center; background: linear-gradient(to bottom, var(--surface-container) calc(100% - 16px), color-mix(in srgb, var(--surface-container) 0%, transparent)); opacity: {{pillO}}; pointer-events: none; transition: opacity 150ms linear"><h1 class="title-large" style="margin: 0; padding: 4px 0; text-align: center; color: var(--on-surface)">Settings</h1></div>
+<div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzB}}; background: linear-gradient(to top, color-mix(in srgb, var(--surface-container) 78%, transparent), color-mix(in srgb, var(--surface-container) 0%, transparent))"></div>
+<div style="position: absolute; left: 16px; bottom: {{barB}}; z-index: 5; pointer-events: none"><dc-import name="Bar7" theme="{{theme}}" platform="{{platform}}" sel="settings" rm="{{rm}}" on-select="{{goTab}}" hint-size="358px,120px"></dc-import></div>
+
+<sc-for list="{{layers}}" as="L" hint-placeholder-count="0">
+<div class="{{L.cls}}" style="z-index: {{L.z}}; background: var(--surface-container)">
+<sc-if value="{{L.isEdit}}" hint-placeholder-val="{{ false }}"><dc-import name="Profile7" theme="{{theme}}" platform="{{platform}}" state="{{L.st}}" ts="{{ts}}" rm="{{rm}}" marks="{{marks}}" nick="{{mname}}" about="{{status}}" seed="{{mseed}}" on-nav="{{edNav}}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{L.isQr}}" hint-placeholder-val="{{ false }}"><dc-import name="Qr7" theme="{{theme}}" platform="{{platform}}" state="{{L.st}}" ts="{{ts}}" rm="{{rm}}" nick="{{mname}}" seed="{{mseed}}" on-nav="{{qrNav}}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{L.isStore}}" hint-placeholder-val="{{ false }}"><dc-import name="Storage7" theme="{{theme}}" platform="{{platform}}" state="{{L.st}}" ts="{{ts}}" rm="{{rm}}" on-nav="{{stNav}}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{L.isList}}" hint-placeholder-val="{{ true }}">
+<div class="r7-scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: {{padP}} 16px {{padB}}"><div style="display: flex; flex-direction: column; gap: 16px; transform: translateY({{L.shift}})">
+<h1 class="{{L.hCls}}" style="margin: 0; padding: 0 16px">{{L.big}}</h1>
+<sc-if value="{{L.warn}}" hint-placeholder-val="{{ false }}"><div role="note" style="padding: 16px; border-radius: 20px; background: var(--error-container); color: var(--on-error-container); display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 12px"><span class="m3e-icon i24" aria-hidden="true">{{L.wIcon}}</span><span class="r7-tx"><span class="title-small">{{L.wTitle}}</span><span class="body-medium">{{L.warn}}</span></span></div><button type="button" class="r7-btn label-large" onClick="{{L.wTap}}" style="align-self: flex-end">{{L.wBtn}}</button></div></sc-if>
+<sc-if value="{{L.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 96px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--on-surface-variant)"><span class="m3e-icon" aria-hidden="true" style="--_icon: 48px; font-size: 48px; width: 48px; height: 48px">{{L.eIcon}}</span><p class="body-large" style="margin: 0">{{L.empty}}</p></div></sc-if>
+<sc-if value="{{L.isData}}" hint-placeholder-val="{{ false }}"><button type="button" class="r7-tile" aria-label="Storage used, 48.2 megabytes. Open" onClick="{{toStore}}" style="flex: none; align-items: stretch; padding: 16px; gap: 12px; text-align: start; color: var(--on-surface)"><span class="lt-wrap" style="display: flex; align-items: baseline; gap: 8px"><span class="headline-medium">{{L.used}}</span><span class="body-medium" style="color: var(--on-surface-variant); flex-grow: 1">used by bitMessages</span><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant); align-self: center">chevron_right</span></span><span class="r7-seg" aria-hidden="true"><sc-for list="{{L.seg}}" as="g" hint-placeholder-count="4"><span style="flex: {{g.n}} 1 0; background: {{g.c}}"></span></sc-for></span><span class="body-medium" style="color: var(--on-surface-variant)">{{L.free}}</span></button></sc-if>
+<sc-for list="{{L.secs}}" as="s" hint-placeholder-count="3"><section style="display: flex; flex-direction: column; gap: 8px"><sc-if value="{{s.title}}" hint-placeholder-val="{{ true }}"><h2 class="r7-h title-small">{{s.title}}</h2></sc-if><div class="r7-grp"><sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3"><sc-if value="{{r.tapable}}" hint-placeholder-val="{{ true }}"><button type="button" class="r7-row" role="{{r.role}}" aria-checked="{{r.chk}}" aria-label="{{r.aria}}" onClick="{{r.tap}}" style="min-height: 56px; color: {{r.c}}"><sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span class="r7-ic" aria-hidden="true" style="background: {{r.ibg}}; color: {{r.ifg}}"><span class="m3e-icon i24">{{r.icon}}</span></span></sc-if><sc-if value="{{r.who}}" hint-placeholder-val="{{ false }}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{r.seed}}" pkey="{{r.pkey}}" letter="{{r.label}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span></sc-if><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="body-large" style="overflow-wrap: anywhere">{{r.label}}</span><sc-if value="{{r.code}}" hint-placeholder-val="{{ false }}"><span class="r7-code label-medium">{{r.code}}</span></sc-if><sc-if value="{{r.fresh}}" hint-placeholder-val="{{ false }}"><span class="r7-new">NEW</span></sc-if></span><sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="r7-ln body-medium" style="color: {{r.subC}}">{{r.sub}}</span></sc-if></span><sc-if value="{{r.val}}" hint-placeholder-val="{{ false }}"><span class="r7-val body-medium" aria-hidden="true" style="color: {{r.valC}}">{{r.val}}</span></sc-if><sc-if value="{{r.isSw}}" hint-placeholder-val="{{ false }}"><span class="{{r.swCls}}" aria-hidden="true"><i></i></span></sc-if><sc-if value="{{r.chev}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant); margin: 0 -4px 0 -8px">chevron_right</span></sc-if><sc-if value="{{r.act}}" hint-placeholder-val="{{ false }}"><span class="label-large" aria-hidden="true" style="color: var(--primary); flex: none">{{r.act}}</span></sc-if></button></sc-if><sc-if value="{{r.info}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{r.aria}}" style="box-sizing: border-box; min-height: 56px; padding: 8px 16px; display: flex; align-items: center; gap: 16px"><sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span class="r7-ic" aria-hidden="true" style="background: {{r.ibg}}; color: {{r.ifg}}"><span class="m3e-icon i24">{{r.icon}}</span></span></sc-if><sc-if value="{{r.who}}" hint-placeholder-val="{{ false }}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{r.seed}}" pkey="{{r.pkey}}" letter="{{r.label}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span></sc-if><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="body-large" style="overflow-wrap: anywhere">{{r.label}}</span><sc-if value="{{r.code}}" hint-placeholder-val="{{ false }}"><span class="r7-code label-medium">{{r.code}}</span></sc-if><sc-if value="{{r.fresh}}" hint-placeholder-val="{{ false }}"><span class="r7-new">NEW</span></sc-if></span><sc-if value="{{r.sub}}" hint-placeholder-val="{{ true }}"><span class="r7-ln body-medium" style="color: {{r.subC}}">{{r.sub}}</span></sc-if></span><sc-if value="{{r.val}}" hint-placeholder-val="{{ false }}"><span class="r7-val body-medium" aria-hidden="true" style="color: {{r.valC}}">{{r.val}}</span></sc-if></div></sc-if></sc-for></div><sc-if value="{{s.note}}" hint-placeholder-val="{{ false }}"><p class="r7-hint body-small">{{s.note}}</p></sc-if></section></sc-for>
+<sc-if value="{{L.isNotif}}" hint-placeholder-val="{{ false }}"><section aria-label="How it looks on the lock screen" style="padding: 12px 16px; border-radius: 20px; background: var(--surface-container-highest); display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; flex: none"><dc-import name="Av" seed="002f0d" pkey="PEER-5" letter="Sam" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span><span class="r7-tx"><span class="title-small">Sam</span><span class="body-medium">{{L.lockText}}</span></span><span class="body-small" style="color: var(--on-surface-variant); align-self: flex-start">now</span></section></sc-if>
+</div></div>
+<div class="n6-hz n6-hz-t" aria-hidden="true" style="height: {{padP}}; opacity: {{L.hz}}"></div>
+<div class="fb-bar" style="top: {{insetT}}"><button type="button" class="r7-fl" aria-label="Back" onClick="{{back}}"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button><span aria-hidden="true" class="headline-small lt-trunc" style="padding-left: 8px">{{L.title}}</span></div>
+</sc-if>
+</div>
+</sc-for>
+
+<sc-if value="{{dlg}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center"><button type="button" aria-label="Cancel" class="mm-scrim anim-scrim" onClick="{{shut}}"></button><div role="dialog" aria-modal="true" aria-label="{{dlg.title}}" class="r7-dlg r7-pop" style="position: relative; max-height: 760px; overflow-y: auto"><h2 class="headline-small" style="margin: 0">{{dlg.title}}</h2><sc-if value="{{dlg.text}}" hint-placeholder-val="{{ true }}"><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{dlg.text}}</p></sc-if>
+<sc-if value="{{dlg.opts}}" hint-placeholder-val="{{ true }}"><div role="radiogroup" aria-label="{{dlg.title}}" style="margin: 0 -24px"><sc-for list="{{dlg.opts}}" as="o" hint-placeholder-count="4"><button type="button" role="radio" aria-checked="{{o.chk}}" class="r7-row" style="min-height: 56px; padding: 8px 24px" onClick="{{o.tap}}"><span class="{{o.rd}}" aria-hidden="true"></span><span class="r7-tx"><span class="body-large">{{o.label}}</span><sc-if value="{{o.sub}}" hint-placeholder-val="{{ false }}"><span class="r7-ln body-medium">{{o.sub}}</span></sc-if></span></button></sc-for></div></sc-if>
+<div class="lt-stack" style="display: flex; justify-content: flex-end; gap: 8px; margin: 0 -8px -8px 0"><button type="button" class="r7-btn txt label-large" onClick="{{shut}}">Cancel</button><sc-if value="{{dlg.ok}}" hint-placeholder-val="{{ false }}"><button type="button" class="r7-btn err label-large" onClick="{{dlg.go}}">{{dlg.ok}}</button></sc-if></div></div></div></sc-if>
+
+<button type="button" aria-label="Close" tabindex="-1" class="{{scrimCls}}" style="z-index: 10" onClick="{{shutAv}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Your avatar" class="{{avCls}}" style="z-index: 11"><sc-if value="{{avOn}}" hint-placeholder-val="{{ false }}"><div class="r7-handle" aria-hidden="true"><span></span></div><dc-import name="AvatarPicker" theme="{{theme}}" who="me" seed="{{mseed}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" nick="{{mname}}" h="{{pickH}}" pad="{{padN}}" on-nav="{{avNav}}" hint-size="390px,740px"></dc-import></sc-if></div>
+<sc-if value="{{snack}}" hint-placeholder-val="{{ false }}"><div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{snB}}; z-index: 11; min-height: 48px; box-sizing: border-box; padding: 14px 16px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium">{{snack}}</span></div></sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><div class="sys-status" aria-hidden="true" style="z-index: 13"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div><div class="sys-nav" aria-hidden="true" style="z-index: 13"><span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["main","scrolled","bt-off","notif-warn","low","avatar","edit","qr","scan","notifications","notifications-off","muted","muted-empty","privacy","verified","blocked","blocked-empty","data","data-end","data-low","keep","files","storage","network","network-off","battery"],"default":"main"},"ts":{"editor":"enum","options":["","a200","ax5"],"default":""},"rm":{"editor":"boolean","default":false},"marks":{"editor":"boolean","default":false},"nick":{"editor":null},"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; this.sT = null; this.pT = null; }
+  componentWillUnmount() { clearTimeout(this.sT); clearTimeout(this.pT); }
+  say(t) { clearTimeout(this.sT); this.setState({ snack: t, dlg: null }); this.sT = setTimeout(() => this.setState({ snack: '' }), 4000); }
+  set(k, v) { this.setState((s) => ({ v: Object.assign({}, s.v, { [k]: v }), dlg: null })); }
+  push(pg, st) { const cur = this.stack(); clearTimeout(this.pT); this.setState({ st: cur.concat([{ pg, st: st || '', on: false }]), snack: '' }); this.pT = setTimeout(() => this.setState((s) => ({ st: s.st.map((x) => Object.assign({}, x, { on: true })) })), 30); }
+  pop() { const cur = this.stack(); if (!cur.length) return; clearTimeout(this.pT); this.setState({ st: cur.map((x, i) => i === cur.length - 1 ? Object.assign({}, x, { on: false }) : x) }); this.pT = setTimeout(() => this.setState((s) => ({ st: s.st.filter((x) => x.on) })), 500); }
+  stack() {
+    if (this.state.st) return this.state.st;
+    const s = this.props.state ?? 'main', o = (pg, st) => ({ pg, st: st || '', on: true });
+    return { 'edit': [o('edit')], 'qr': [o('qr')], 'scan': [o('qr', 'scan')], 'notifications': [o('notif')], 'notifications-off': [o('notif')], 'muted': [o('notif'), o('muted')], 'muted-empty': [o('notif'), o('muted')], 'privacy': [o('priv')], 'verified': [o('priv'), o('ver')], 'blocked': [o('priv'), o('blk')], 'blocked-empty': [o('priv'), o('blk')], 'data': [o('data')], 'data-end': [o('data')], 'data-low': [o('data')], 'keep': [o('data')], 'files': [o('data')], 'storage': [o('data'), o('store')], 'network': [o('net')], 'network-off': [o('net')], 'battery': [o('net')] }[s] || [];
+  }
+  renderVals() {
+    const S = this.state, st = this.props.state ?? 'main', big = !!this.props.ts;
+    const theme = this.props.theme ?? 'light', ios = (this.props.platform ?? 'android') === 'ios';
+    const nav = (k, x) => { if (this.props.onNav) this.props.onNav(k, x); };
+    const it = ios ? 47 : 24, ib = ios ? 34 : 24;
+    const marks = !!this.props.marks;
+    const V = Object.assign({ bt: ['bt-off', 'network-off'].indexOf(st) < 0, bg: true, battery: 'Balanced', chats: true, groups: true, reacts: true, lock: false, receipts: true, typing: true, wipeSaved: true, keep: 'Forever', files: 'After a tap', group: '30 days', live: 'When I leave', wait: '72 h', muted: st === 'muted-empty' ? [] : ['m', 'c'], blocked: st === 'blocked-empty' ? [] : ['z'] }, S.v);
+    const sysOff = !S.sys && (st === 'notifications-off');
+    const me = Object.assign({ name: 'Ruslan', seed: '', about: 'At camp B until Sunday' }, S.me);
+    const T = { p: ['var(--primary-container)', 'var(--on-primary-container)'], s: ['var(--secondary-container)', 'var(--on-secondary-container)'], t: ['var(--tertiary-container)', 'var(--on-tertiary-container)'], n: ['var(--surface-container-highest)', 'var(--on-surface-variant)'], e: ['var(--error-container)', 'var(--on-error-container)'] };
+    const E = 'var(--error)', G = 'var(--on-surface-variant)', O = 'var(--on-surface)';
+    // One row. Tap, switch or plain fact. With large text the value goes under the name.
+    const R = (icon, tone, label, o = {}) => {
+      const sw = o.sw !== undefined, x = { icon, label, sub: o.sub || '', val: o.val || '', fresh: marks && !!o.fresh, c: o.err ? E : O, subC: o.subErr ? E : G, valC: o.valErr ? E : G, who: !!o.who, seed: o.who ? o.who[0] : '', pkey: o.who ? o.who[1] : '', code: o.code || '', act: o.act || '' };
+      x.ibg = T[tone][0]; x.ifg = T[tone][1];
+      if (big && x.val) { x.sub = x.sub ? x.val + '. ' + x.sub : x.val; if (o.valErr) x.subC = E; x.val = ''; }
+      x.isSw = sw; x.swCls = 'r7-sw' + (o.sw ? ' on' : ''); x.role = sw ? 'switch' : undefined; x.chk = sw ? String(!!o.sw) : undefined;
+      x.info = !o.tap && !sw; x.tapable = !x.info; x.tap = o.tap || (() => {}); x.chev = !!o.tap && !sw && !o.act && !o.noChev;
+      x.aria = label + (o.code ? ', number ' + o.code.slice(1).split('').join(' ') : '') + (o.val ? ', ' + o.val : '') + (o.sub ? '. ' + o.sub : '') + (o.act ? '. ' + o.act : '');
+      return x;
+    };
+    const sw = (icon, tone, label, k, sub, o) => R(icon, tone, label, Object.assign({ sub, sw: V[k], tap: () => this.set(k, !V[k]) }, o));
+    const go = (pg, s) => () => this.push(pg, s);
+    const ask = (d) => () => this.setState({ dlg: d });
+    const startDlg = { keep: 'keep', files: 'files', battery: 'battery' }[st];
+    const D = {
+      keep: { title: 'Keep photos, voice and files', text: 'Older ones are removed from this phone. The text stays, and so does everything in Saved messages.', k: 'keep', o: [['Forever'], ['1 month'], ['1 week'], ['3 days']] },
+      files: { title: 'Download files', text: 'A file goes over Bluetooth only once somebody asks for it. It can be up to 1 MB.', k: 'files', o: [['After a tap', 'You choose every file'], ['From verified people', 'Their files come by themselves'], ['From everybody I write to', 'Uses more battery and storage']] },
+      battery: { title: 'Battery mode', text: '', k: 'battery', o: [['Balanced', 'Finds people in a few seconds. Normal battery use'], ['Battery saver', 'Finds people more slowly. Uses less battery'], ['Always on', 'Finds people fastest. Uses the most battery']] },
+      group: { title: 'Keep group messages', text: 'Older group messages are removed from this phone. Other members keep theirs.', k: 'group', o: [['7 days'], ['30 days'], ['1 year'], ['Forever']] },
+      live: { title: 'Keep the Live area', text: '', k: 'live', o: [['When I leave', 'Cleared when you leave the area'], ['1 day', 'Kept for one day']] },
+      wait: { title: 'Keep trying to deliver', text: 'After this time a message that waits in the Outbox shows as Failed. You can send it again.', k: 'wait', o: [['24 h'], ['48 h'], ['72 h']] }
+    };
+    const cur = S.dlg === undefined ? (startDlg || (st === 'mesh-off' ? 'mesh' : null)) : S.dlg;
+    let dlg = null;
+    if (cur === 'mesh') dlg = { title: 'Turn off Bluetooth mesh?', text: 'The app cannot find people or send messages without it. Messages wait in the Outbox.', opts: null, ok: 'Turn off', go: () => this.set('bt', false) };
+    else if (cur) { const d = D[cur]; dlg = { title: d.title, text: d.text, ok: '', opts: d.o.map((x) => ({ label: x[0], sub: x[1] || '', chk: String(V[d.k] === x[0]), rd: 'r7-rd' + (V[d.k] === x[0] ? ' on' : ''), tap: () => this.set(d.k, x[0]) })) }; }
+
+    const main = [
+      { rows: [R('bookmark', 'p', 'Saved messages', { tap: () => nav('saved') }), R('archive', 'p', 'Archived chats', { val: '1', tap: () => nav('archive') })] },
+      { rows: [
+        R('notifications', 's', 'Notifications', { val: st === 'notif-warn' ? 'Off in the system' : 'On', valErr: st === 'notif-warn', tap: go('notif') }),
+        R('lock', 's', 'Privacy and security', { val: V.blocked.length ? V.blocked.length + ' blocked' : '', tap: go('priv') }),
+        R('database', 's', 'Data and storage', { val: st === 'low' ? 'Almost full' : (S.used || '48.2 MB'), valErr: st === 'low', fresh: 1, tap: go('data') }),
+        R('palette', 's', 'Appearance', { val: 'Same as system', tap: () => { nav('look'); this.say('Appearance stays as it is in the app'); } })] },
+      { rows: [
+        R(V.bt ? 'bluetooth' : 'bluetooth_disabled', V.bt ? 't' : 'e', 'Network', { val: V.bt ? V.battery : 'Bluetooth is off', valErr: !V.bt, tap: go('net') }),
+        R('language', 't', 'Language', { val: 'English', fresh: 1, tap: () => this.say('Opens the language of this app in the system settings') })] },
+      { rows: [R('info', 'n', 'About bitMessages', { val: '0.1.0', tap: () => { nav('about'); this.say('About stays as it is in the app'); } })] },
+      { rows: [R('delete_forever', 'e', 'Emergency wipe', { err: 1, sub: 'Erase all chats and your identity', tap: () => { nav('wipe'); this.say('Opens Emergency wipe, as today'); } })], note: 'Your identity is only on this phone. There is no recovery. If you delete the app, the identity is lost.' }
+    ];
+    const P = { m: ['Market square', '', '91A0', ''], c: ['Dato', '', '5D11', '#2208'], z: ['Zura', '', 'A47B', '#0915'], s: ['Sam', '002f0d', 'PEER-5', '#0377'], a: ['Mariam', '100500', 'PEER-0', '#4821'] };
+    const person = (k, o) => { const p = P[k]; return R('', 'n', p[0], Object.assign({ who: [p[1], p[2]], code: p[3] }, o)); };
+    const drop = (k, id, t) => () => { this.set(k, V[k].filter((x) => x !== id)); this.say(t); };
+    const C = { p: 'var(--primary)', s: 'color-mix(in srgb, var(--primary) 55%, var(--surface-bright))', t: 'var(--tertiary)', b: 'color-mix(in srgb, var(--tertiary) 50%, var(--surface-bright))', o: 'var(--outline)' };
+    const cleared = !!S.used;
+    const page = {
+      notif: () => ({ title: 'Notifications', isNotif: true, lockText: V.lock ? 'Meet at the north gate at 18:00' : 'New message',
+        warn: sysOff ? 'New messages arrive without a notification.' : '', wIcon: 'notifications_off', wTitle: 'Notifications are off in the system', wBtn: 'Allow', wTap: () => this.setState({ sys: true }),
+        secs: [
+          { title: 'Notify me about', rows: [sw('chat', 's', 'Private chats', 'chats', '', {}), sw('group', 's', 'Groups', 'groups', 'Messages and invitations', {}), sw('add_reaction', 's', 'Reactions', 'reacts', 'Only to your messages', {})] },
+          { title: 'Without notifications', rows: [R('notifications_off', 'n', 'Muted chats', { val: V.muted.length ? String(V.muted.length) : 'None', fresh: 1, tap: go('muted') }), R('radar', 'n', 'Live area', { sub: 'It never sends a notification' })] },
+          { title: 'System', rows: [R('settings', 'n', ios ? 'iPhone notification settings' : 'Android notification settings', { sub: ios ? 'Sounds, banners and Focus' : 'Sound, vibration and categories', tap: () => this.say('Opens the system settings') })], note: ios ? 'Notifications come while the app is running. iPhone stops it some time after you leave it.' : 'While Bluetooth mesh is on, Android shows a quiet notification. It keeps delivery running.' },
+          { title: 'Lock screen', rows: ios ? [R('lock', 's', 'Previews on lock screen', { sub: 'Set by iPhone' })] : [sw('lock', 's', 'Text on lock screen', 'lock', V.lock ? 'Anyone who sees your phone can read it' : 'Only the name is shown', {})] }
+        ] }),
+      muted: () => ({ title: 'Muted chats', empty: V.muted.length ? '' : 'No muted chats. Open the menu of a chat to mute it.', eIcon: 'notifications', secs: V.muted.length ? [{ title: '', rows: V.muted.map((k) => person(k, { act: 'Unmute', tap: drop('muted', k, P[k][0] + ' can notify you again') })), note: 'Muted chats still get messages, without a sound or a notification.' }] : [] }),
+      priv: () => ({ title: 'Privacy and security', secs: [
+          { title: 'People', rows: [R('verified_user', 'p', 'Verified people', { val: '2', tap: go('ver') }), R('block', 'p', 'Blocked people', { val: V.blocked.length ? String(V.blocked.length) : 'None', tap: go('blk') })] },
+          { title: 'What others see', rows: [sw('done_all', 's', 'Read receipts', 'receipts', 'Off, you don’t see when they read yours', {}), sw('keyboard', 's', 'Typing indicator', 'typing', 'Off, you don’t see when they type', {}), R('badge', 's', 'Name, avatar and status', { sub: 'Everybody near you sees them', tap: go('edit') })] },
+          { title: 'Encryption', rows: [R('lock', 't', 'Private chats and groups', { sub: 'End-to-end encrypted. Only the people in the chat can read them' }), R('radar', 't', 'Live area', { sub: 'Not encrypted. Anyone near can read it' })] },
+          { title: 'Emergency wipe', rows: [sw('bookmark', 'e', 'Also erase Saved messages', 'wipeSaved', V.wipeSaved ? 'Erased with all chats' : 'Kept after a wipe', {})] }
+        ] }),
+      ver: () => ({ title: 'Verified people', secs: [{ title: '', rows: [person('a', { sub: 'Verified 12 Dec', tap: () => this.say('Opens the profile') }), person('s', { sub: 'Verified 3 Dec', tap: () => this.say('Opens the profile') })], note: 'You checked these keys in person. Open a profile to remove a verification.' }, { title: '', rows: [R('qr_code_scanner', 'p', 'Verify somebody', { sub: 'Scan the code on their phone', fresh: 1, tap: go('qr', 'scan') })] }] }),
+      blk: () => ({ title: 'Blocked people', empty: V.blocked.length ? '' : 'Nobody is blocked.', eIcon: 'block', secs: V.blocked.length ? [{ title: '', rows: V.blocked.map((k) => person(k, { sub: 'Blocked 20 Dec', act: 'Unblock', tap: drop('blocked', k, P[k][0] + ' unblocked') })), note: 'Blocked people cannot send you messages. They still see your name when you are near.' }] : [] }),
+      data: () => ({ title: 'Data and storage', isData: true, used: S.used || '48.2 MB', free: st === 'data-low' ? '180 MB free on this phone' : '21 GB free on this phone',
+        warn: st === 'data-low' && !cleared ? 'Only 180 MB are free. New photos, voice messages and files wait until 200 MB are free. Text still arrives.' : '', wIcon: 'sd_card_alert', wTitle: 'Not enough space', wBtn: 'Free up space', wTap: go('store', 'low'),
+        seg: cleared ? S.segs : [{ n: 201, c: C.p }, { n: 174, c: C.s }, { n: 39, c: C.t }, { n: 47, c: C.b }, { n: 21, c: C.o }],
+        secs: [
+          { title: 'Download', rows: [R('image', 's', 'Photos and voice messages', { sub: 'Come by themselves, up to 128 KB each' }), R('draft', 's', 'Files', { sub: 'Up to 1 MB each', val: V.files === 'After a tap' ? V.files : V.files === 'From verified people' ? 'Verified' : 'My chats', fresh: 1, tap: ask('files') })], note: 'A photo from somebody you never wrote to stays blurred until you tap it.' },
+          { title: 'Keep on this phone', rows: [R('photo_library', 'p', 'Photos, voice and files', { val: V.keep, fresh: 1, tap: ask('keep') }), R('group', 'p', 'Group messages', { val: V.group, tap: ask('group') }), R('radar', 'p', 'Live area', { val: V.live, tap: ask('live') })] },
+          { title: 'Delivery', rows: [R('schedule_send', 't', 'Keep trying to deliver', { val: V.wait, tap: ask('wait') })] },
+          { title: 'Mesh', rows: [R('hub', 't', 'Passed on for others', { val: '312', sub: 'Packets since the app started', fresh: 1 })], note: 'They are encrypted. This phone cannot read them and does not store them.' }
+        ] }),
+      net: () => ({ title: 'Network', warn: V.bt ? '' : 'The app cannot find people or send messages. Messages wait in the Outbox.', wIcon: 'bluetooth_disabled', wTitle: 'Bluetooth is off', wBtn: 'Turn on', wTap: () => this.set('bt', true),
+        secs: [
+          { title: 'Now', rows: [R('radar', V.bt ? 'p' : 'n', V.bt ? '4 people near you' : 'Nobody can be found', { sub: V.bt ? '2 directly, 2 through other phones' : '', fresh: 1 })] },
+          { title: 'Bluetooth', rows: [R('bluetooth', 't', 'Bluetooth mesh', { sw: V.bt, sub: V.bt ? 'The app cannot work without it' : 'Off', tap: V.bt ? ask('mesh') : () => this.set('bt', true) })].concat(ios ? [] : [sw('sync', 't', 'Work in the background', 'bg', V.bg ? 'Also passes on messages of others' : 'Messages come only while the app is open', {})]) },
+          { title: 'Battery', rows: [R('battery_5_bar', 't', 'Battery mode', { val: V.battery, sub: D.battery.o.find((x) => x[0] === V.battery)[1], tap: ask('battery') })] }
+        ] })
+    };
+    const stk = this.stack();
+    const layers = stk.map((x, i) => {
+      const L = { cls: 'r7-page' + (x.on ? ' on' : ''), z: 6 + i, st: x.st || undefined, isEdit: x.pg === 'edit', isQr: x.pg === 'qr', isStore: x.pg === 'store', isList: false, secs: [], seg: [], shift: '0px', hz: '0', hCls: 'sr-h', warn: '', empty: '' };
+      if (page[x.pg]) { Object.assign(L, page[x.pg](), { isList: true }); L.secs = L.secs.map((s) => Object.assign({ title: '', note: '' }, s)); }
+      if (st === 'data-end' && !S.st) { L.shift = '-232px'; L.hz = '1'; }
+      if (big) { L.hCls = 'headline-small'; L.big = L.title; L.title = ''; } else L.big = L.title;
+      return L;
+    });
+    const sc = S.sc ?? st === 'scrolled';
+    const av = S.av ?? st === 'avatar';
+    return {
+      theme, platform: ios ? 'ios' : 'android', ts: this.props.ts || undefined, rm: !!this.props.rm, root: 'r7' + (this.props.rm ? ' rm' : ''), android: !ios, marks,
+      insetT: it + 'px', heroT: (it + 24) + 'px', ttH: (it + 80) + 'px', padP: (it + 64) + 'px', padB: (ib + 24) + 'px', padTab: (ib + 8 + 64 + 24) + 'px', hzB: (ib + 96) + 'px', barB: (ib + 8) + 'px', padN: ib, pickH: 844 - it - 8 - 24, snB: (ib + (stk.length ? 16 : 88)) + 'px',
+      oy: 'auto', shift: st === 'scrolled' && S.sc === undefined ? '-300px' : '0px', pillO: sc ? '1' : '0', scrolled: (e) => { const x = e.target.scrollTop > 180; if (x !== !!this.state.sc) this.setState({ sc: x }); },
+      nearS: big ? 'text-align: center; min-width: 0' : 'flex: none; white-space: nowrap', mname: this.props.nick ?? me.name, mseed: me.seed, status: me.about, near: V.bt ? '4 people near you' : 'Bluetooth is off',
+      tiles: [{ icon: 'qr_code_2', label: 'My QR code', tap: go('qr') }, { icon: 'qr_code_scanner', label: 'Scan a code', tap: go('qr', 'scan') }, { icon: 'edit', label: 'Edit profile', tap: go('edit') }],
+      main: main.map((s) => Object.assign({ title: '', note: '' }, s)), layers, back: () => this.pop(), toStore: go('store', st === 'data-low' ? 'low' : ''), goTab: (k) => nav('tab', k),
+      dlg, shut: () => this.setState({ dlg: null }),
+      scrimCls: 'r7-scrim' + (av ? ' on' : ''), avCls: 'r7-sheet' + (av ? ' on' : ''), avOn: av, toAv: () => this.setState({ av: true }), shutAv: () => this.setState({ av: false }),
+      avNav: (k) => { if (k.indexOf('av-save:') === 0) { this.setState({ av: false, me: Object.assign({}, S.me, { seed: k.slice(8) }) }); this.say('Avatar changed. People near you see it soon'); } else if (k === 'av-close') this.setState({ av: false }); },
+      edNav: (k, x) => { if (k === 'saved') { this.setState({ me: x }); this.say('Profile saved'); this.pop(); } else if (k === 'qr') this.push('qr'); else if (k === 'back') this.pop(); },
+      qrNav: (k) => { if (k === 'back') this.pop(); }, stNav: (k, x) => { if (k === 'cleared') this.setState({ used: x.used, segs: x.seg }); else if (k === 'back') this.pop(); },
+      dot: !big, snack: S.snack || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,10 @@
  "v": 3,
  "pages": [
   {
+   "id": "r7s",
+   "name": "Round 29 Dec: settings"
+  },
+  {
    "id": "r7",
    "name": "Round 29 Dec: groups and new chat"
   },
@@ -288,6 +292,74 @@
    "h": 120,
    "page": "r7",
    "title": "Component: Search, create button and tab bar"
+  },
+  "Settings7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Play: settings",
+   "is_interactive": true
+  },
+  "Handoff-settings.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 2440,
+   "page": "r7s",
+   "title": "For the lead: settings, profile, data and storage"
+  },
+  "Profile7.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: Edit profile",
+   "is_interactive": true
+  },
+  "Qr7.dc.html": {
+   "x": 3020,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: My QR code and Scan",
+   "is_interactive": true
+  },
+  "Storage7.dc.html": {
+   "x": 3490,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: Storage",
+   "is_interactive": true
+  },
+  "Settings-new.dc.html": {
+   "x": 0,
+   "y": 2560,
+   "w": 2720,
+   "h": 3848,
+   "page": "r7s",
+   "title": "Settings: states"
+  },
+  "Profile-new.dc.html": {
+   "x": 0,
+   "y": 6528,
+   "w": 2720,
+   "h": 2906,
+   "page": "r7s",
+   "title": "Profile and QR code: states"
+  },
+  "Data-new.dc.html": {
+   "x": 0,
+   "y": 9554,
+   "w": 2720,
+   "h": 2906,
+   "page": "r7s",
+   "title": "Data and storage: states"
   }
  },
  "order": [
@@ -323,6 +395,14 @@
   "GroupInfo7.dc.html",
   "Invite7.dc.html",
   "AvatarPicker.dc.html",
-  "Bar7.dc.html"
+  "Bar7.dc.html",
+  "Settings7.dc.html",
+  "Handoff-settings.dc.html",
+  "Profile7.dc.html",
+  "Qr7.dc.html",
+  "Storage7.dc.html",
+  "Settings-new.dc.html",
+  "Profile-new.dc.html",
+  "Data-new.dc.html"
  ]
 }

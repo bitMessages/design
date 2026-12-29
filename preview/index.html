@@ -68,7 +68,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <div class="device" id="device" data-src="app/Proto.html"></div>
 </div></header>
 <div class="bar"><div class="wrap">
-<nav aria-label="Pages"><a class="first" href="#app">App</a><a href="#app-proto">Prototype</a><a href="#app-next1">Next</a><a href="#app-core">Core screens</a><a href="#app-p2">Pass 2</a><a href="#app-p3">Pass 3</a><a href="#app-p4">Pass 4</a><a href="#app-p5">Pass 5</a><a href="#app-a11y">Accessibility</a><a href="#app-comp">Screen components</a><a href="#app-spec">Specs</a><a href="#app-p6">Pass 6</a><a href="#app-p7">Pass 7</a><a href="#app-p13">Pass 13</a><a href="#app-p14">Pass 14</a><a class="first" href="#experiments">Experiments</a><a href="#experiments-r7">Round 29 Dec</a><a href="#experiments-ai">Assistant (local AI)</a><a href="#experiments-lib">Library and radio</a><a href="#experiments-comp">Screen components</a></nav>
+<nav aria-label="Pages"><a class="first" href="#app">App</a><a href="#app-proto">Prototype</a><a href="#app-next1">Next</a><a href="#app-core">Core screens</a><a href="#app-p2">Pass 2</a><a href="#app-p3">Pass 3</a><a href="#app-p4">Pass 4</a><a href="#app-p5">Pass 5</a><a href="#app-a11y">Accessibility</a><a href="#app-comp">Screen components</a><a href="#app-spec">Specs</a><a href="#app-p6">Pass 6</a><a href="#app-p7">Pass 7</a><a href="#app-p13">Pass 13</a><a href="#app-p14">Pass 14</a><a class="first" href="#experiments">Experiments</a><a href="#experiments-r7s">Round 29 Dec: settings</a><a href="#experiments-r7">Round 29 Dec: groups and new chat</a><a href="#experiments-ai">Assistant (local AI)</a><a href="#experiments-lib">Library and radio</a><a href="#experiments-comp">Screen components</a></nav>
 <input id="find" type="search" placeholder="Search" aria-label="Find a board">
 </div></div>
 <main class="wrap">
@@ -762,6 +762,60 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <div class="canvas" id="experiments">
 <h2>Experiments</h2>
 <p>Ideas that are not in the app: parked ones and new rounds. A screen moves to App once it is approved.</p>
+<section id="experiments-r7s">
+<h3>Round 29 Dec: settings</h3>
+<p class="count">8 boards</p>
+<ul>
+<li class="card" data-find="play: settings">
+<a href="experiments/Settings7.html">
+<span class="thumb" data-src="experiments/Settings7.html" data-w="390" data-h="844"></span>
+<span class="name">Play: settings</span>
+<span class="meta">390 × 844 · clickable</span>
+</a></li>
+<li class="card" data-find="for the lead: settings, profile, data and storage">
+<a href="experiments/Handoff-settings.html">
+<span class="thumb" data-src="experiments/Handoff-settings.html" data-w="2000" data-h="2440"></span>
+<span class="name">For the lead: settings, profile, data and storage</span>
+<span class="meta">2000 × 2440</span>
+</a></li>
+<li class="card" data-find="component: edit profile">
+<a href="experiments/Profile7.html">
+<span class="thumb" data-src="experiments/Profile7.html" data-w="390" data-h="844"></span>
+<span class="name">Component: Edit profile</span>
+<span class="meta">390 × 844 · clickable</span>
+</a></li>
+<li class="card" data-find="component: my qr code and scan">
+<a href="experiments/Qr7.html">
+<span class="thumb" data-src="experiments/Qr7.html" data-w="390" data-h="844"></span>
+<span class="name">Component: My QR code and Scan</span>
+<span class="meta">390 × 844 · clickable</span>
+</a></li>
+<li class="card" data-find="component: storage">
+<a href="experiments/Storage7.html">
+<span class="thumb" data-src="experiments/Storage7.html" data-w="390" data-h="844"></span>
+<span class="name">Component: Storage</span>
+<span class="meta">390 × 844 · clickable</span>
+</a></li>
+<li class="card" data-find="settings: states">
+<a href="experiments/Settings-new.html">
+<span class="thumb" data-src="experiments/Settings-new.html" data-w="2720" data-h="3848"></span>
+<span class="name">Settings: states</span>
+<span class="meta">2720 × 3848</span>
+</a></li>
+<li class="card" data-find="profile and qr code: states">
+<a href="experiments/Profile-new.html">
+<span class="thumb" data-src="experiments/Profile-new.html" data-w="2720" data-h="2906"></span>
+<span class="name">Profile and QR code: states</span>
+<span class="meta">2720 × 2906</span>
+</a></li>
+<li class="card" data-find="data and storage: states">
+<a href="experiments/Data-new.html">
+<span class="thumb" data-src="experiments/Data-new.html" data-w="2720" data-h="2906"></span>
+<span class="name">Data and storage: states</span>
+<span class="meta">2720 × 2906</span>
+</a></li>
+</ul>
+</section>
 <section id="experiments-r7">
 <h3>Round 29 Dec: groups and new chat</h3>
 <p class="count">12 boards</p>
@@ -987,7 +1041,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </div>
 <p id="none" hidden>No board has that in its title.</p>
 </main>
-<footer><div class="wrap">133 boards on 18 pages.</div></footer>
+<footer><div class="wrap">141 boards on 19 pages.</div></footer>
 <script>
 (function () {
   // Thumbnails are the real boards in small frames, alive only near the screen.

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile and QR code: states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="b7" data-theme="light" style="width: 2720px; min-height: 2906px"><div class="b7-row"><div class="b7-cap"><span class="label-large">Edit profile</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" marks="{{yes}}" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Changed: Save wakes up</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" state="changed" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">No name</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" state="empty" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Name at the 32 byte limit</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" state="long" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Could not save</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" state="failed" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Close with changes</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" state="discard" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div class="b7-cap"><span class="label-large">Change the avatar</span><div class="b7-ph" style="height: 846px"><dc-import name="Settings7" state="avatar" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">My QR code</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7"  hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Scan a code</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">The code is too old</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan-old" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Another kind of code</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan-other" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Verified</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan-ok" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div class="b7-cap"><span class="label-large">Camera is not allowed</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan-off" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">The camera does not open</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" state="scan-fail" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" theme="dark" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark: the code stays on white</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" theme="dark" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone</span><div class="b7-ph" style="height: 846px"><dc-import name="Qr7" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Text 200 %</span><div class="b7-ph" style="height: 846px"><dc-import name="Profile7" ts="a200" hint-size="390px,844px"></dc-import></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":2906}}'>
+class Component extends DCLogic { renderVals() { return { yes: true }; } }
+</script>
+</body>
+</html>
