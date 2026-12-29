@@ -134,7 +134,7 @@ class Component extends DCLogic {
       if (k) this.trT = setTimeout(() => this.setState({ tr: '' }), rm ? 160 : 720);
     };
     const snack = (t) => { this.navT = Date.now(); clearTimeout(this.snT); this.setState({ snack: t }); this.snT = setTimeout(() => this.setState({ snack: '' }), 2200); };
-    const lk = Object.assign({ mode: 'system', pal: 'purple', dyn: 'off', black: 'off', msg: 'm', wall: 'plain' }, st.look || {});
+    const lk = Object.assign({ mode: 'system', pal: 'bitmessages', dyn: 'off', black: 'off', msg: 'm', wall: 'plain' }, st.look || {});
     const tab = { chats: 'home', people: 'people', outbox: 'outbox', settings: 'settings' };
     const nav = (k) => {
       this.navT = Date.now();

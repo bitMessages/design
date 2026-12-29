@@ -15,7 +15,7 @@ class Component extends DCLogic {
     }[st] || {};
     const pick = (k, d) => (P[k] ? P[k] : (S[k] !== undefined ? S[k] : (pre[k] !== undefined ? pre[k] : d)));
     const mode = pick('mode', 'system');
-    const pal = pick('pal', 'purple');
+    const pal = pick('pal', 'bitmessages');
     const black = pick('black', 'off') === 'on';
     const msg = pick('msg', 'm');
     const wall = wk(pick('wall', 'plain'));
@@ -29,8 +29,8 @@ class Component extends DCLogic {
     const tellNav = (k) => { if (this.props.onNav) this.props.onNav(k); };
     // set: change locally, and tell the prototype so the whole app restyles.
     const set = (k, v) => { const o = {}; o[k] = v; this.setState(o); tellNav('look:' + k + ':' + v); };
-    const SW = {"purple": {"name": "Purple", "light": {"primary": "#6750a4", "pc": "#eaddff", "sc": "#e8def8", "tc": "#ffd8e4"}, "dark": {"primary": "#d0bcff", "pc": "#4f378b", "sc": "#4a4458", "tc": "#633b48"}}, "blue": {"name": "Blue", "light": {"primary": "#425e91", "pc": "#d7e2ff", "sc": "#dae2f9", "tc": "#fad7fc"}, "dark": {"primary": "#acc7ff", "pc": "#294677", "sc": "#3f4759", "tc": "#573e5b"}}, "teal": {"name": "Teal", "light": {"primary": "#006b5f", "pc": "#9ef2e3", "sc": "#cce8e2", "tc": "#cbe6ff"}, "dark": {"primary": "#82d5c7", "pc": "#005048", "sc": "#334b47", "tc": "#2d4a60"}}, "green": {"name": "Green", "light": {"primary": "#3b693a", "pc": "#bcf0b4", "sc": "#d5e8cf", "tc": "#bcebf0"}, "dark": {"primary": "#a1d39a", "pc": "#235024", "sc": "#3b4b38", "tc": "#1f4d52"}}, "amber": {"name": "Amber", "light": {"primary": "#7b580c", "pc": "#ffdea8", "sc": "#f7dfbb", "tc": "#cfebc1"}, "dark": {"primary": "#eec06d", "pc": "#5e4200", "sc": "#54442a", "tc": "#364d2e"}}, "red": {"name": "Red", "light": {"primary": "#904a45", "pc": "#ffdad6", "sc": "#ffdad6", "tc": "#fedea6"}, "dark": {"primary": "#ffb3ac", "pc": "#73332f", "sc": "#5d3f3c", "tc": "#584419"}}, "pink": {"name": "Pink", "light": {"primary": "#8e4958", "pc": "#ffd9de", "sc": "#ffd9de", "tc": "#ffdcbb"}, "dark": {"primary": "#ffb2bf", "pc": "#713341", "sc": "#5c3f44", "tc": "#5f401d"}}, "mono": {"name": "Grey", "light": {"primary": "#000000", "pc": "#3b3b3b", "sc": "#d4d4d4", "tc": "#747474"}, "dark": {"primary": "#ffffff", "pc": "#d4d4d4", "sc": "#474747", "tc": "#919191"}}};
-    const order = ['purple', 'blue', 'teal', 'green', 'amber', 'red', 'pink', 'mono'];
+    const SW = {"bitmessages": {"name": "BitMessages", "light": {"primary": "#006623", "pc": "#bcf2c6", "sc": "#d1edd0", "tc": "#b2effc"}, "dark": {"primary": "#5de373", "pc": "#15401c", "sc": "#29412d", "tc": "#004a54"}}, "purple": {"name": "Purple", "light": {"primary": "#6750a4", "pc": "#eaddff", "sc": "#e8def8", "tc": "#ffd8e4"}, "dark": {"primary": "#d0bcff", "pc": "#4f378b", "sc": "#4a4458", "tc": "#633b48"}}, "blue": {"name": "Blue", "light": {"primary": "#425e91", "pc": "#d7e2ff", "sc": "#dae2f9", "tc": "#fad7fc"}, "dark": {"primary": "#acc7ff", "pc": "#294677", "sc": "#3f4759", "tc": "#573e5b"}}, "teal": {"name": "Teal", "light": {"primary": "#006b5f", "pc": "#9ef2e3", "sc": "#cce8e2", "tc": "#cbe6ff"}, "dark": {"primary": "#82d5c7", "pc": "#005048", "sc": "#334b47", "tc": "#2d4a60"}}, "green": {"name": "Green", "light": {"primary": "#3b693a", "pc": "#bcf0b4", "sc": "#d5e8cf", "tc": "#bcebf0"}, "dark": {"primary": "#a1d39a", "pc": "#235024", "sc": "#3b4b38", "tc": "#1f4d52"}}, "amber": {"name": "Amber", "light": {"primary": "#7b580c", "pc": "#ffdea8", "sc": "#f7dfbb", "tc": "#cfebc1"}, "dark": {"primary": "#eec06d", "pc": "#5e4200", "sc": "#54442a", "tc": "#364d2e"}}, "red": {"name": "Red", "light": {"primary": "#904a45", "pc": "#ffdad6", "sc": "#ffdad6", "tc": "#fedea6"}, "dark": {"primary": "#ffb3ac", "pc": "#73332f", "sc": "#5d3f3c", "tc": "#584419"}}, "pink": {"name": "Pink", "light": {"primary": "#8e4958", "pc": "#ffd9de", "sc": "#ffd9de", "tc": "#ffdcbb"}, "dark": {"primary": "#ffb2bf", "pc": "#713341", "sc": "#5c3f44", "tc": "#5f401d"}}, "mono": {"name": "Grey", "light": {"primary": "#000000", "pc": "#3b3b3b", "sc": "#d4d4d4", "tc": "#747474"}, "dark": {"primary": "#ffffff", "pc": "#d4d4d4", "sc": "#474747", "tc": "#919191"}}};
+    const order = ['bitmessages', 'purple', 'blue', 'teal', 'green', 'amber', 'red', 'pink', 'mono'];
     const tone = effTheme === 'dark' ? 'dark' : 'light';
     const SIZES = [['s', 14, 'Small'], ['m', 16, 'Default'], ['l', 18, 'Large'], ['xl', 20, 'Larger'], ['xxl', 24, 'Largest']];
     const sizeIdx = Math.max(0, SIZES.findIndex((x) => x[0] === msg));
@@ -53,7 +53,7 @@ class Component extends DCLogic {
       colNote: dyn ? 'Turn off Wallpaper colours to pick one of these.' : ios ? 'iPhone has no system colour for apps, so the colour is picked here.' : 'Colours follow Material 3. Text and buttons keep their contrast in every palette.',
       swatches: order.map((k) => { const c = SW[k][tone]; const on = !dyn && pal === k; return {
         name: SW[k].name, on, checked: String(on), disabled: dyn ? 'true' : undefined,
-        aria: SW[k].name + (k === 'purple' ? ', default' : '') + (dyn ? '. Turn off Wallpaper colours first' : ''),
+        aria: SW[k].name + (k === 'bitmessages' ? ', default' : '') + (dyn ? '. Turn off Wallpaper colours first' : ''),
         bg: 'linear-gradient(to bottom, ' + c.primary + ' 50%, transparent 50%), linear-gradient(to right, ' + c.sc + ' 50%, ' + c.tc + ' 50%)',
         pick: () => { if (dyn) { tellNav('hint:Turn off Wallpaper colours first'); return; } set('pal', k); } }; }),
       sizeIdx, sizeShown: sz[1] + ' · ' + sz[2], sizeFmt: (v) => String(SIZES[v] ? SIZES[v][1] : ''),
