@@ -26,10 +26,15 @@ header p{margin:0 0 32px;max-width:52ch;color:var(--on-surface-variant);font-siz
 .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
 .bar nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .bar nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;color:var(--on-surface-variant);font-size:14px;font-weight:500}
+.bar nav a.first{color:var(--on-surface);font-weight:700}
+.bar nav a.first:not(:first-child){margin-left:12px}
 .bar nav a:hover{background:var(--surface-container-high)}
 .bar input{flex:none;width:200px;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--surface-container-high);color:var(--on-surface);font:inherit;font-size:16px}
 section{padding:40px 0 16px}
-h2{margin:0 0 4px;font-size:28px;line-height:36px;font-weight:500;text-wrap:balance}
+h2,h3{margin:0 0 4px;font-size:28px;line-height:36px;font-weight:500;text-wrap:balance}
+.canvas+.canvas{margin-top:56px;border-top:1px solid var(--outline-variant)}
+.canvas>h2{margin:0;padding-top:56px;font-size:45px;line-height:52px}
+.canvas>h2+p{margin:8px 0 0;max-width:60ch;color:var(--on-surface-variant)}
 .count{margin:0 0 20px;color:var(--on-surface-variant);font-size:14px;line-height:20px}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 16px}
 .card a{display:block;border-radius:16px}
@@ -67,6 +72,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <input id="find" type="search" placeholder="Search" aria-label="Find a board">
 </div></div>
 <main class="wrap">
+<div class="canvas" id="app">
 <section id="app-proto">
 <h2>Prototype</h2>
 <p class="count">4 boards</p>
@@ -739,6 +745,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </a></li>
 </ul>
 </section>
+</div>
 <p id="none" hidden>No board has that in its title.</p>
 </main>
 <footer><div class="wrap">99 boards on 13 pages.</div></footer>
@@ -790,6 +797,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
       section.hidden = !left;
       any = any || left > 0;
     });
+    document.querySelectorAll('.canvas').forEach(function (canvas) { canvas.hidden = !canvas.querySelector('section:not([hidden])'); });
     document.getElementById('none').hidden = any;
   });
 })();
