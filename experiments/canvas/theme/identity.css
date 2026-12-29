@@ -1,0 +1,24 @@
+/* App identity palette (approved app tokens, not part of the M3E design system).
+   One tonal palette per hue: 8 hues 45 degrees apart from hue 10, requested chroma 36; each tone clips to the sRGB gamut (as M3 primary palettes do).
+   Light: container T80, on-container T10. Dark: container T30, on-container T90.
+   Index = first byte of the identity key fingerprint mod 8, so a peer has the same colour on every phone. */
+:root, [data-theme="light"] {
+  --id-0-container: #ffb2bc; --on-id-0-container: #3b0714; /* hue 10, chroma 36 requested: T80 31.3, T10 36.4 */
+  --id-1-container: #ffb783; --on-id-1-container: #301400; /* hue 55, chroma 36 requested: T80 33.5, T10 24.4 */
+  --id-2-container: #d9c76f; --on-id-2-container: #211b00; /* hue 100, chroma 36 requested: T80 36.1, T10 19.9 */
+  --id-3-container: #a2d399; --on-id-3-container: #002203; /* hue 145, chroma 36 requested: T80 35.7, T10 30.8 */
+  --id-4-container: #81d5cd; --on-id-4-container: #00201e; /* hue 190, chroma 36 requested: T80 35.9, T10 18.0 */
+  --id-5-container: #90cef4; --on-id-5-container: #001e2c; /* hue 235, chroma 36 requested: T80 36.1, T10 20.3 */
+  --id-6-container: #bcc3ff; --on-id-6-container: #0d154b; /* hue 280, chroma 36 requested: T80 34.5, T10 36.0 */
+  --id-7-container: #e9b5ef; --on-id-7-container: #300a39; /* hue 325, chroma 36 requested: T80 36.3, T10 35.8 */
+}
+[data-theme="dark"] {
+  --id-0-container: #72333e; --on-id-0-container: #ffd9dd; /* hue 10, chroma 36 requested: T30 35.8, T90 14.4 */
+  --id-1-container: #6d390b; --on-id-1-container: #ffdcc5; /* hue 55, chroma 36 requested: T30 36.0, T90 14.5 */
+  --id-2-container: #524700; --on-id-2-container: #f6e388; /* hue 100, chroma 36 requested: T30 33.4, T90 36.1 */
+  --id-3-container: #255023; --on-id-3-container: #bdf0b3; /* hue 145, chroma 36 requested: T30 35.9, T90 36.1 */
+  --id-4-container: #00504b; --on-id-4-container: #9df2e9; /* hue 190, chroma 36 requested: T30 29.7, T90 36.1 */
+  --id-5-container: #004c69; --on-id-5-container: #c4e7ff; /* hue 235, chroma 36 requested: T30 33.3, T90 24.0 */
+  --id-6-container: #3b4279; --on-id-6-container: #dfe0ff; /* hue 280, chroma 36 requested: T30 36.3, T90 19.2 */
+  --id-7-container: #603768; --on-id-7-container: #fdd6ff; /* hue 325, chroma 36 requested: T30 36.3, T90 26.4 */
+}

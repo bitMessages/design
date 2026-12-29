@@ -6,6 +6,10 @@
    "name": "Prototype"
   },
   {
+   "id": "next1",
+   "name": "Next: groups and new chat (not in the app yet)"
+  },
+  {
    "id": "core",
    "name": "Core screens"
   },
@@ -43,7 +47,7 @@
   },
   {
    "id": "p7",
-   "name": "Pass 7: new icon, Library, local AI, radio, big emoji, gaps"
+   "name": "Pass 7: big emoji, gaps"
   },
   {
    "id": "p13",
@@ -626,61 +630,21 @@
    "page": "p6",
    "title": "N6 Handoff: NavigationSuiteScaffold, floating bar, search in the bar (v3)"
   },
-  "Library.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 4040,
-   "h": 4100,
-   "title": "L Library: offline articles (parked 15 Dec, not in version 1)",
-   "page": "p7"
-  },
-  "Local-AI.dc.html": {
-   "x": 4120,
-   "y": 0,
-   "w": 3540,
-   "h": 6400,
-   "title": "A Local AI: assistant in chats and groups, app components and M3 Expressive (proposal, pass 8)",
-   "page": "p7"
-  },
-  "Radio-ptt.dc.html": {
-   "x": 0,
-   "y": 6520,
-   "w": 2720,
-   "h": 2700,
-   "title": "R Walkie-talkie: push to talk over the mesh (proposal)",
-   "page": "p7"
-  },
   "Big-emoji.dc.html": {
-   "x": 2800,
-   "y": 6520,
+   "x": 0,
+   "y": 0,
    "w": 2160,
    "h": 1640,
-   "title": "E Big emoji: emoji-only messages shown large (proposal)",
+   "title": "E Big emoji: emoji-only messages shown large",
    "page": "p7"
   },
   "Gaps.dc.html": {
-   "x": 5040,
-   "y": 6520,
+   "x": 2240,
+   "y": 0,
    "w": 2720,
    "h": 1900,
    "title": "G Gaps: typing, mesh off, relay, newer database, search in chat",
    "page": "p7"
-  },
-  "Assistant-states.dc.html": {
-   "h": 2036,
-   "page": "core",
-   "title": "C14 Assistant – chats and groups (pass 9, from page 7)",
-   "w": 4040,
-   "x": 0,
-   "y": 8624
-  },
-  "Assistant-settings.dc.html": {
-   "h": 2036,
-   "page": "core",
-   "title": "C15 Assistant – settings, models and onboarding (pass 9)",
-   "w": 3600,
-   "x": 0,
-   "y": 10780
   },
   "Saved-states.dc.html": {
    "h": 2036,
@@ -688,63 +652,23 @@
    "title": "C16 Saved messages – like Telegram, only on this phone (pass 9)",
    "w": 1840,
    "x": 0,
-   "y": 12936
+   "y": 8624
   },
   "Extras-states.dc.html": {
    "h": 2036,
    "page": "core",
-   "title": "C17 Big emoji, typing, search, live talk and gaps (pass 9)",
-   "w": 4920,
+   "title": "C17 Big emoji, typing, search and gaps (pass 9)",
+   "w": 2720,
    "x": 0,
-   "y": 15092
-  },
-  "Radio.dc.html": {
-   "h": 844,
-   "page": "comp",
-   "title": "Radio – live talk (push to talk)",
-   "w": 390,
-   "x": 7770,
-   "y": 0
-  },
-  "ProviderMark.dc.html": {
-   "h": 40,
-   "page": "comp",
-   "title": "ProviderMark – AI provider slot",
-   "w": 40,
-   "x": 8240,
-   "y": 0
-  },
-  "Assistant-controls.dc.html": {
-   "h": 2036,
-   "page": "core",
-   "title": "C18 Assistant – models, thinking, answer settings and photos (pass 10)",
-   "w": 4480,
-   "x": 0,
-   "y": 17248
-  },
-  "Assistant-tools.dc.html": {
-   "h": 2036,
-   "page": "core",
-   "title": "C19 Assistant tools for text – in the assistant chat and in chats with people (pass 10)",
-   "w": 3600,
-   "x": 0,
-   "y": 19404
-  },
-  "AiChat.dc.html": {
-   "h": 844,
-   "page": "comp",
-   "title": "AiChat – assistant chat with models, thinking, settings and tools",
-   "w": 390,
-   "x": 8360,
-   "y": 0
+   "y": 10780
   },
   "Appearance-states.dc.html": {
    "h": 2036,
    "page": "core",
-   "title": "C20 Appearance – theme, Material 3 colours, pure black, text size (pass 12)",
+   "title": "C20 Appearance: theme, Material 3 colours, pure black, text size",
    "w": 3160,
    "x": 0,
-   "y": 21560
+   "y": 12936
   },
   "Wallpaper-states.dc.html": {
    "h": 3338,
@@ -752,7 +676,7 @@
    "title": "C21 Chat backgrounds – Pixel-style picker, 7 layered backgrounds (pass 12)",
    "w": 2720,
    "x": 0,
-   "y": 23716
+   "y": 15092
   },
   "Appearance.dc.html": {
    "h": 844,
@@ -850,6 +774,100 @@
    "h": 1960,
    "page": "p14",
    "title": "Where avatars show, groups included, light and dark"
+  },
+  "Home7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Play: create a group from the button beside the search",
+   "is_interactive": true
+  },
+  "Bar7.dc.html": {
+   "x": 4728,
+   "y": 1880,
+   "w": 358,
+   "h": 120,
+   "page": "next1",
+   "title": "Component: Search, create button and tab bar"
+  },
+  "NewChat7.dc.html": {
+   "x": 2848,
+   "y": 1880,
+   "w": 390,
+   "h": 804,
+   "page": "next1",
+   "title": "Component: New message sheet",
+   "is_interactive": true
+  },
+  "GroupInfo7.dc.html": {
+   "x": 3318,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Group details",
+   "is_interactive": true
+  },
+  "Invite7.dc.html": {
+   "x": 3788,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Invitation",
+   "is_interactive": true
+  },
+  "AvatarPicker7.dc.html": {
+   "x": 4258,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "next1",
+   "title": "Component: Avatar picker (copy, fits a sheet)",
+   "is_interactive": true
+  },
+  "Create-motion.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 1760,
+   "page": "next1",
+   "title": "Create button beside the search: motion",
+   "is_interactive": true
+  },
+  "Handoff-groups.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 2000,
+   "h": 1500,
+   "page": "next1",
+   "title": "For the lead: groups and new chat"
+  },
+  "Create-states.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 2720,
+   "h": 1964,
+   "page": "next1",
+   "title": "Chats: header and create button, states"
+  },
+  "NewChat-states.dc.html": {
+   "x": 0,
+   "y": 3964,
+   "w": 2720,
+   "h": 3688,
+   "page": "next1",
+   "title": "New message and new group: states"
+  },
+  "GroupInfo-states.dc.html": {
+   "x": 0,
+   "y": 7772,
+   "w": 2720,
+   "h": 3848,
+   "page": "next1",
+   "title": "Group details: states"
   }
  },
  "order": [
@@ -924,20 +942,10 @@
   "Nav6-search.dc.html",
   "Nav6-rail.dc.html",
   "Nav6-spec.dc.html",
-  "Library.dc.html",
-  "Local-AI.dc.html",
-  "Radio-ptt.dc.html",
   "Big-emoji.dc.html",
   "Gaps.dc.html",
-  "Assistant-states.dc.html",
-  "Assistant-settings.dc.html",
   "Saved-states.dc.html",
   "Extras-states.dc.html",
-  "Radio.dc.html",
-  "ProviderMark.dc.html",
-  "Assistant-controls.dc.html",
-  "Assistant-tools.dc.html",
-  "AiChat.dc.html",
   "Appearance-states.dc.html",
   "Wallpaper-states.dc.html",
   "Appearance.dc.html",
@@ -951,6 +959,17 @@
   "Av.dc.html",
   "Avatars-system.dc.html",
   "Avatars-spec.dc.html",
-  "Avatars-places.dc.html"
+  "Avatars-places.dc.html",
+  "Home7.dc.html",
+  "Bar7.dc.html",
+  "NewChat7.dc.html",
+  "GroupInfo7.dc.html",
+  "Invite7.dc.html",
+  "AvatarPicker7.dc.html",
+  "Create-motion.dc.html",
+  "Handoff-groups.dc.html",
+  "Create-states.dc.html",
+  "NewChat-states.dc.html",
+  "GroupInfo-states.dc.html"
  ]
 }

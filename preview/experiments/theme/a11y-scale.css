@@ -1,0 +1,39 @@
+/* Large-text overrides for design frames only (data-ts on a screen root).
+   a200 = Android 200% (Android 14 non-linear table, to verify on a device). ax5 = iOS AX5 (HIG Dynamic Type).
+   On device, the OS does this scaling; these rules only draw it. */
+[data-ts="a200"] .display-small, [data-ts="a200"] .emphasized-display-small { font-size: 43.3px; line-height: 53px; }
+[data-ts="a200"] .headline-medium, [data-ts="a200"] .emphasized-headline-medium { font-size: 37.3px; line-height: 48px; }
+[data-ts="a200"] .headline-small, [data-ts="a200"] .emphasized-headline-small { font-size: 36.0px; line-height: 48px; }
+[data-ts="a200"] .title-large, [data-ts="a200"] .emphasized-title-large { font-size: 35.0px; line-height: 45px; }
+[data-ts="a200"] .title-medium, [data-ts="a200"] .emphasized-title-medium { font-size: 28.0px; line-height: 42px; }
+[data-ts="a200"] .title-small, [data-ts="a200"] .emphasized-title-small { font-size: 26.0px; line-height: 37px; }
+[data-ts="a200"] .body-large, [data-ts="a200"] .emphasized-body-large { font-size: 28.0px; line-height: 42px; }
+[data-ts="a200"] .body-medium, [data-ts="a200"] .emphasized-body-medium { font-size: 26.0px; line-height: 37px; }
+[data-ts="a200"] .body-small, [data-ts="a200"] .emphasized-body-small { font-size: 24.0px; line-height: 32px; }
+[data-ts="a200"] .label-large, [data-ts="a200"] .emphasized-label-large { font-size: 26.0px; line-height: 37px; }
+[data-ts="a200"] .label-medium, [data-ts="a200"] .emphasized-label-medium { font-size: 24.0px; line-height: 32px; }
+[data-ts="a200"] .label-small, [data-ts="a200"] .emphasized-label-small { font-size: 22.0px; line-height: 32px; }
+[data-ts="ax5"] .display-small, [data-ts="ax5"] .emphasized-display-small { font-size: 63.5px; line-height: 78px; }
+[data-ts="ax5"] .headline-medium, [data-ts="ax5"] .emphasized-headline-medium { font-size: 58.0px; line-height: 75px; }
+[data-ts="ax5"] .headline-small, [data-ts="ax5"] .emphasized-headline-small { font-size: 49.7px; line-height: 66px; }
+[data-ts="ax5"] .title-large, [data-ts="ax5"] .emphasized-title-large { font-size: 56.0px; line-height: 71px; }
+[data-ts="ax5"] .title-medium, [data-ts="ax5"] .emphasized-title-medium { font-size: 49.9px; line-height: 75px; }
+[data-ts="ax5"] .title-small, [data-ts="ax5"] .emphasized-title-small { font-size: 45.7px; line-height: 65px; }
+[data-ts="ax5"] .body-large, [data-ts="ax5"] .emphasized-body-large { font-size: 49.9px; line-height: 75px; }
+[data-ts="ax5"] .body-medium, [data-ts="ax5"] .emphasized-body-medium { font-size: 45.7px; line-height: 65px; }
+[data-ts="ax5"] .body-small, [data-ts="ax5"] .emphasized-body-small { font-size: 43.0px; line-height: 57px; }
+[data-ts="ax5"] .label-large, [data-ts="ax5"] .emphasized-label-large { font-size: 45.7px; line-height: 65px; }
+[data-ts="ax5"] .label-medium, [data-ts="ax5"] .emphasized-label-medium { font-size: 43.0px; line-height: 57px; }
+[data-ts="ax5"] .label-small, [data-ts="ax5"] .emphasized-label-small { font-size: 40.0px; line-height: 58px; }
+/* Navigation bar labels: capped (approved). Android 150% = 18 dp, iOS AX1 = 22 pt. */
+[data-ts="a200"] .m3e-nav-label { font-size: 18px !important; line-height: 24px !important; }
+[data-ts="ax5"] .m3e-nav-label { font-size: 22px !important; line-height: 28px !important; }
+/* Layout rules at large sizes */
+[data-ts] .lt-wrap { flex-wrap: wrap; white-space: normal !important; }
+[data-ts] .lt-name { flex-shrink: 0; max-width: 100%; }
+[data-ts] .lt-prev { white-space: normal !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+[data-ts="ax5"] .lt-hide-ax5 { display: none !important; }
+[data-ts="ax5"] .lt-bar { flex-wrap: wrap; padding-bottom: 8px !important; }
+[data-ts] .lt-stack { flex-direction: column; align-items: stretch !important; }
+.lt-trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fp-g { display: inline-block; white-space: nowrap; margin-right: 0.5em; }

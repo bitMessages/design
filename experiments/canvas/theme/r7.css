@@ -1,0 +1,195 @@
+/* Round 29 Dec: create button beside the search field, New message sheet, new group, group details, settings.
+   Values are the handoff values (dp = px). Motion uses the app's expressive tokens. */
+.r7 { position: relative; overflow: hidden; font-family: var(--font-plain); color: var(--on-surface); box-sizing: border-box; }
+.r7 button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Bar: search field and create button in one row over the tabs ---------- */
+.r7-bar { position: relative; width: 358px; height: 120px; pointer-events: none; }
+.r7-bar > * { pointer-events: auto; }
+/* Closed: 48 dp high over the tabs, 302 wide beside the create button (358 where there is no button). Open: slides 64 dp down into the tab row, gives 56 dp at the start to the Close circle and grows to the end edge. */
+.r7-field { position: absolute; left: 0; right: 0; top: 0; height: 48px; box-sizing: border-box; display: flex; align-items: center; border-radius: var(--corner-full);
+  background: color-mix(in srgb, var(--surface-container-high) 84%, transparent); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  border: 1px solid color-mix(in srgb, var(--outline) 45%, transparent); box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+  transition: transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), left var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), right var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial); }
+.r7-field.cr { right: 56px; }
+[data-theme="dark"] .r7-field { border-color: rgba(255,255,255,0.16); box-shadow: 0 3px 10px rgba(0,0,0,0.45); }
+.r7-field.open { left: 56px; right: 0; transform: translateY(64px); }
+.r7-field:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-field:has(.r7-fbtn:focus-visible) { outline: none; }
+.r7-fbtn { all: unset; box-sizing: border-box; flex-grow: 1; min-width: 0; height: 46px; padding-left: 13px; display: flex; align-items: center; gap: 10px; color: var(--on-surface-variant); cursor: pointer; border-radius: var(--corner-full); }
+.r7-fbtn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-in { all: unset; flex-grow: 1; min-width: 0; height: 46px; padding-left: 10px; color: var(--on-surface); }
+.r7-in::placeholder { color: var(--on-surface-variant); }
+/* 48 dp circle, 8 dp from the field, same height and shadow as the field. It leaves at once and comes back after the field has made room. */
+.r7-create { all: unset; box-sizing: border-box; position: absolute; right: 0; top: 0; width: 48px; height: 48px; cursor: pointer; border-radius: var(--corner-full); transition: opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects) 200ms, transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) 200ms; }
+.r7-create > span { width: 48px; height: 48px; border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); box-shadow: 0 3px 10px rgba(0,0,0,0.14); display: flex; align-items: center; justify-content: center; transition: transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial); }
+.r7-create:active > span, .r7-create.pr > span { transform: scale(0.9); }
+.r7-create .r7-plus { display: inline-flex; transition: transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial); }
+.r7-create.go .r7-plus { transform: rotate(90deg); }
+.r7-create.off { opacity: 0; transform: scale(0.6); pointer-events: none; transition-delay: 0ms; }
+.r7-title { all: unset; box-sizing: border-box; height: 48px; padding: 0 8px; margin-left: -8px; display: inline-flex; align-items: center; border-radius: var(--corner-medium); cursor: pointer; }
+.r7-title:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* The top row goes while search is open, as in the app. */
+.r7-top { position: absolute; left: 0; right: 0; height: 64px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px; transition: opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects), transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial); }
+.r7-top.off { opacity: 0; transform: translateY(-64px); pointer-events: none; }
+.rm .r7-top.off { transform: none; }
+.r7-create:focus-visible > span { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-tabs { position: absolute; left: 31px; top: 56px; width: 296px; height: 64px; }
+.r7-close { all: unset; position: absolute; left: 0; top: 64px; width: 48px; height: 48px; border-radius: var(--corner-full); cursor: pointer; }
+.r7-close:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* The whole bar: away on scroll, and 24 dp down with a fade while a sheet is up. */
+.r7-dock { transition: transform var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), opacity var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects); }
+.r7-dock.away { transform: translateY(184px); }
+.r7-dock.under { transform: translateY(24px); opacity: 0; pointer-events: none; }
+
+/* ---------- Sheet ---------- */
+.r7-scrim { all: unset; position: absolute; inset: 0; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity var(--duration-expressive-default-effects) var(--easing-expressive-default-effects); }
+.r7-scrim.on { opacity: 0.32; pointer-events: auto; }
+.r7-sheet { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 28px 28px 0 0; overflow: hidden; background: var(--surface-container-low); color: var(--on-surface); box-shadow: var(--elevation-level1); transform: translateY(calc(100% + 8px)); visibility: hidden; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), visibility 0s linear 500ms; }
+.r7-sheet.on { transform: none; visibility: visible; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), visibility 0s; }
+.r7-handle { flex: none; height: 24px; display: flex; align-items: center; justify-content: center; }
+.r7-handle > span { width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4; }
+.r7-head { flex: none; min-height: 56px; box-sizing: border-box; padding: 0 8px 0 4px; display: flex; align-items: center; gap: 4px; }
+.r7-ib { all: unset; box-sizing: border-box; flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--corner-full); color: var(--on-surface); cursor: pointer; }
+.r7-ib:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
+.r7-ib:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+/* Steps inside one sheet: shared axis X. Forward: new content from +30 dp, old one to -30 dp, fade through 300 ms. */
+.r7-step { flex-grow: 1; min-height: 0; display: flex; flex-direction: column; }
+.r7-fwd { animation: r7-fwd 300ms var(--easing-legacy-emphasized-decelerate) both; }
+.r7-bwd { animation: r7-bwd 300ms var(--easing-legacy-emphasized-decelerate) both; }
+@keyframes r7-fwd { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes r7-bwd { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+/* Full page over a page: comes in from the end edge, as the app's page transition. */
+.r7-page { position: absolute; inset: 0; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), visibility 0s linear 500ms; transform: translateX(100%); visibility: hidden; }
+.r7-page.on { transform: none; visibility: visible; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), visibility 0s; }
+
+/* Search field inside a sheet or a page: 48 dp pill, no shadow. */
+.r7-sf { flex: none; margin: 0 16px 8px; min-height: 48px; box-sizing: border-box; padding: 0 4px 0 14px; display: flex; align-items: center; border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); }
+.r7-sf:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Rows ---------- */
+.r7-scroll { overflow-y: auto; scrollbar-width: none; }
+.r7-scroll::-webkit-scrollbar { display: none; }
+.r7-row { all: unset; box-sizing: border-box; position: relative; width: 100%; min-height: 64px; padding: 8px 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; }
+.r7-row::after { content: ""; position: absolute; inset: 0; background: var(--on-surface); opacity: 0; pointer-events: none; transition: opacity 150ms; }
+.r7-row:hover::after { opacity: 0.08; }
+.r7-row:active::after { opacity: 0.12; }
+.r7-row:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.r7-row[aria-disabled="true"] { cursor: default; }
+.r7-row[aria-disabled="true"]::after { display: none; }
+.r7-row.dis > .r7-av, .r7-row.dis .r7-nm { opacity: 0.38; }
+.r7-av { position: relative; flex: none; display: block; width: 40px; height: 40px; }
+.r7-radar { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--r7-rowbg, var(--surface-container-low)); border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; }
+.r7-tx { flex: 1 1 0; min-width: 0; display: block; }
+.r7-tx > * { display: block; }
+.r7-tx > .r7-nl { display: flex; }
+.r7-tx > * + * { margin-top: 2px; }
+.r7-nl { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.r7-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.r7-code { flex: none; font-family: var(--font-mono); color: var(--on-surface-variant); }
+.r7-ln { color: var(--on-surface-variant); }
+.r7-ic { flex: none; width: 40px; height: 40px; border-radius: var(--corner-full); display: flex; align-items: center; justify-content: center; background: var(--secondary-container); color: var(--on-secondary-container); }
+.r7-sec { padding: 16px 16px 4px; color: var(--primary); }
+.r7-cb { flex: none; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--on-surface-variant); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: transparent; transition: background-color 150ms, border-color 150ms; }
+.r7-cb.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.r7-cb.dis { opacity: 0.38; }
+/* Chosen people: 32 dp chips with a 48 dp target; tap removes. */
+.r7-chips { flex: none; display: flex; gap: 8px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+.r7-chip { all: unset; position: relative; flex: none; box-sizing: border-box; min-height: 32px; margin: 8px 0; padding: 0 8px 0 4px; display: inline-flex; align-items: center; gap: 6px; border-radius: var(--corner-full); background: var(--secondary-container); color: var(--on-secondary-container); cursor: pointer; animation: r7-pop var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) both; }
+.r7-chip::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; bottom: -8px; }
+.r7-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@keyframes r7-pop { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: none; } }
+.r7-foot { flex: none; box-sizing: border-box; padding: 12px 16px; border-top: 1px solid var(--outline-variant); background: var(--surface-container-low); display: flex; align-items: center; gap: 12px; }
+.r7-btn { all: unset; box-sizing: border-box; min-height: 48px; padding: 12px 24px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); cursor: pointer; text-align: center; }
+.r7-btn.ton { background: var(--secondary-container); color: var(--on-secondary-container); }
+.r7-btn.txt { background: transparent; color: var(--primary); padding: 12px 16px; }
+.r7-btn.err { background: transparent; color: var(--error); padding: 12px 16px; }
+.r7-btn[aria-disabled="true"] { background: color-mix(in srgb, var(--on-surface) 12%, transparent); color: color-mix(in srgb, var(--on-surface) 38%, transparent); cursor: default; }
+.r7-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-note { display: flex; gap: 12px; align-items: flex-start; color: var(--on-surface-variant); }
+.r7-tf { box-sizing: border-box; min-height: 56px; padding: 6px 16px; display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--outline); border-radius: var(--corner-medium); background: transparent; }
+.r7-tf:focus-within, .r7-tf.foc { border: 2px solid var(--primary); padding: 5px 15px; }
+.r7-tf.bad { border: 2px solid var(--error); padding: 5px 15px; }
+.r7-tf input { all: unset; width: 100%; min-width: 0; color: var(--on-surface); caret-color: var(--primary); }
+.r7-tf input::placeholder { color: var(--on-surface-variant); }
+
+/* ---------- Grouped cards (the app's grouped list: page surface-container, rows surface-bright, 2 dp gaps, corners 20 and 4) ---------- */
+.r7-grp { display: flex; flex-direction: column; gap: 2px; border-radius: 20px; overflow: hidden; }
+.r7-grp > * { border-radius: 4px; background: var(--surface-bright); --r7-rowbg: var(--surface-bright); }
+.r7-tile { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; min-height: 64px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 20px; background: var(--surface-bright); color: var(--primary); cursor: pointer; text-align: center; }
+.r7-tile:hover { background: color-mix(in srgb, var(--on-surface) 6%, var(--surface-bright)); }
+.r7-tile:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-tag { flex: none; padding: 2px 8px; border-radius: var(--corner-small); background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.r7-fl { all: unset; box-sizing: border-box; position: relative; flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--corner-full); background: var(--secondary-container); color: var(--on-secondary-container); cursor: pointer; }
+.r7-fl::before { content: ""; position: absolute; inset: -4px; }
+.r7-fl:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.r7-dlg { box-sizing: border-box; width: 312px; padding: 24px; border-radius: 28px; background: var(--surface-container-high); display: flex; flex-direction: column; gap: 16px; }
+.r7-pop { animation: r7-dlg var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) both; }
+@keyframes r7-dlg { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+
+/* Board parts (not the UI) */
+.b7 { box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; gap: 48px; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); }
+.b7-row { display: flex; gap: 48px; align-items: flex-start; }
+.b7-cap { width: 392px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+.b7-cap > .label-large { min-height: 40px; display: flex; align-items: flex-end; color: var(--on-surface-variant); }
+.b7-ph { width: 392px; height: 846px; box-sizing: border-box; border: 1px solid var(--outline-variant); overflow: hidden; }
+.b7-card { box-sizing: border-box; padding: 24px; border-radius: 20px; background: var(--surface-container-lowest); display: flex; flex-direction: column; gap: 12px; }
+.b7-card h3, .b7-card p, .b7 h2 { margin: 0; }
+.b7-t { display: grid; gap: 4px 24px; padding: 10px 0; border-top: 1px solid var(--outline-variant); }
+
+/* Reduce Motion: no movement. Fades only, 150 ms (100 ms for the sheet), and the search field cross-fades. */
+.rm .r7-field, .rm .r7-create, .rm .r7-create > span, .rm .r7-create .r7-plus { transition: opacity 150ms linear !important; }
+.rm .r7-create.go .r7-plus, .rm .r7-create:active > span, .rm .r7-create.pr > span { transform: none; }
+.rm .r7-create.off { transform: none; }
+.rm .r7-dock { transition: opacity 150ms linear; }
+.rm .r7-dock.away { transform: none; opacity: 0; pointer-events: none; }
+.rm .r7-dock.under { transform: none; }
+.rm .r7-sheet, .rm .r7-page { transform: none; opacity: 0; transition: opacity 100ms linear, visibility 0s linear 100ms; }
+.rm .r7-sheet.on, .rm .r7-page.on { opacity: 1; transition: opacity 100ms linear, visibility 0s; }
+.rm .r7-fwd, .rm .r7-bwd, .rm .r7-chip, .rm .r7-pop { animation: kf-fade-in 150ms linear both !important; }
+.rm .r7-tabs .n6-ind, .rm .r7-tabs .n6-it { transition: opacity 150ms linear !important; }
+@media (prefers-reduced-motion: reduce) {
+  .r7-field, .r7-create, .r7-create > span, .r7-create .r7-plus { transition: opacity 150ms linear !important; }
+  .r7-create.go .r7-plus, .r7-create.off { transform: none; }
+  .r7-dock { transition: opacity 150ms linear; }
+  .r7-dock.away { transform: none; opacity: 0; pointer-events: none; }
+  .r7-dock.under { transform: none; }
+  .r7-sheet, .r7-page { transform: none; opacity: 0; transition: opacity 100ms linear, visibility 0s linear 100ms; }
+  .r7-sheet.on, .r7-page.on { opacity: 1; transition: opacity 100ms linear, visibility 0s; }
+  .r7-fwd, .r7-bwd, .r7-chip, .r7-pop { animation: kf-fade-in 150ms linear both !important; }
+  .r7-tabs .n6-ind, .r7-tabs .n6-it { transition: opacity 150ms linear !important; }
+}
+
+/* ---------- Settings (r7): switch in a row, status bar, storage bar, QR card ---------- */
+.r7-sw { flex: none; position: relative; box-sizing: border-box; width: 52px; height: 32px; border: 2px solid var(--outline); border-radius: 16px; background: var(--surface-container-highest); transition: background-color 150ms, border-color 150ms; }
+.r7-sw > i { position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--outline); transition: transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial), background-color 150ms; }
+.r7-sw.on { background: var(--primary); border-color: var(--primary); }
+.r7-sw.on > i { transform: translateX(20px) scale(1.5); background: var(--on-primary); }
+.r7-val { flex: none; max-width: 45%; color: var(--on-surface-variant); text-align: end; }
+.r7-new { flex: none; padding: 0 6px; border-radius: 6px; background: var(--tertiary); color: var(--on-tertiary); font: 600 11px/18px var(--font-plain); letter-spacing: 0.4px; }
+.r7-rd { flex: none; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--on-surface-variant); border-radius: 50%; position: relative; }
+.r7-rd.on { border-color: var(--primary); }
+.r7-rd.on::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--primary); }
+.r7-h { margin: 0; padding: 0 16px; color: var(--primary); }
+.r7-hint { margin: 0; padding: 0 16px; color: var(--on-surface-variant); }
+.r7-seg { display: flex; gap: 3px; height: 16px; }
+.r7-seg > span { border-radius: 4px; min-width: 6px; transition: flex-grow var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial); }
+.r7-seg > span:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.r7-seg > span:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.r7-dot { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+/* Profile part of Settings: tinted top, avatar 112 dp, scrolls away under the bar. */
+.r7-hero { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; border-radius: 0 0 32px 32px; background: var(--primary-container); color: var(--on-primary-container); overflow: hidden; }
+.r7-hero > * { position: relative; }
+.r7-hero::before { content: ""; position: absolute; left: 50%; top: -150px; width: 460px; height: 460px; margin-left: -230px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.r7-avb { all: unset; position: relative; flex: none; border-radius: var(--corner-full); cursor: pointer; }
+.r7-avb:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.r7-bdg { position: absolute; right: -2px; bottom: -2px; width: 36px; height: 36px; box-sizing: border-box; border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; }
+/* The code itself is always dark on white, in both themes, so every camera reads it. */
+.r7-qr { box-sizing: border-box; width: 310px; border-radius: 32px; background: #fff; color: #1a1c19; box-shadow: var(--elevation-level2); }
+.r7-tick { height: 4px; border-radius: 2px; overflow: hidden; background: rgba(0,0,0,0.12); }
+.r7-tick > i { display: block; height: 100%; border-radius: 2px; background: #006623; transform-origin: left; animation: r7-tick 30s linear infinite; }
+@keyframes r7-tick { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.rm .r7-sw > i { transition: none; }
+.rm .r7-tick > i { animation-timing-function: steps(6); }
+@media (prefers-reduced-motion: reduce) { .r7-sw > i, .r7-seg > span { transition: none; } .r7-tick > i { animation-timing-function: steps(6); } }
+.sr-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

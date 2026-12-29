@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+.ob-in{all:unset;box-sizing:border-box;width:100%;color:var(--on-surface)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div style="height: {{insetTop}}; flex: none"></div>
+
+<div style="height: 64px; flex: none; box-sizing: border-box; padding: 0 16px 0 4px; display: flex; align-items: center; gap: 4px">
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ true }}">
+<x-import component-from-global-scope="M3E.IconButton" variant="tonal" icon="arrow_back" aria-label="Back" on-click="{{goBack}}"></x-import>
+</sc-if>
+<span style="flex-grow: 1"></span>
+<span class="label-large" style="color: var(--on-surface-variant)">{{stepLabel}}</span>
+</div>
+
+<div style="flex-grow: 1; min-height: 0; box-sizing: border-box; padding: 16px 32px 0; display: flex; flex-direction: column; gap: 16px">
+
+<sc-if value="{{hero.show}}" hint-placeholder-val="{{ true }}">
+<span style="width: 64px; height: 64px; border-radius: var(--corner-full); background: {{hero.bg}}; color: {{hero.fg}}; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i32">{{hero.icon}}</span></span>
+<h1 class="headline-medium" style="margin: 0">{{hero.title}}</h1>
+<p class="body-large" style="margin: 0; color: var(--on-surface-variant)">{{hero.body}}</p>
+</sc-if>
+
+<sc-if value="{{isHow}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding-top: 8px">
+<sc-for list="{{howRows}}" as="h" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{h.icon}}</span>
+<span class="body-large">{{h.text}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isPerm}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<sc-for list="{{perms}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 8px 0">
+<span style="width: 40px; height: 40px; flex: none; border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i24">{{p.icon}}</span></span>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span class="title-medium">{{p.name}} <span class="label-medium" style="color: var(--on-surface-variant)">· {{p.need}}</span></span>
+<span class="body-medium" style="color: var(--on-surface-variant)">{{p.why}}</span>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{permNote}}" hint-placeholder-val="{{ false }}">
+<span class="body-small" style="color: var(--on-surface-variant)">{{permNote}}</span>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isAi}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="M3E.Card" variant="outlined">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 16px; align-items: center">
+<dc-import name="ProviderMark" provider="{{ai.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 2px"><span class="title-medium">{{ai.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{ai.sub}}</span></div>
+</div>
+<span class="body-medium" style="display: flex; gap: 8px; align-items: flex-start; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">{{ai.noteIcon}}</span>{{ai.note}}</span>
+</div>
+</x-import>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+<span class="body-medium" style="display: flex; gap: 12px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">chat</span>It is a chat called Assistant. In groups it writes a draft only you see.</span>
+<span class="body-medium" style="display: flex; gap: 12px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">settings</span>Change or turn it off any time in Settings.</span>
+</div>
+</sc-if>
+<sc-if value="{{isIdentity}}" hint-placeholder-val="{{ false }}">
+<h1 class="headline-medium" style="margin: 0">Create your identity</h1>
+<div style="display: flex; align-items: center; gap: 16px">
+<dc-import name="Av" seed="{{myAv}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" letter="{{initial}}" size="72" theme="{{theme}}" label="{{avLabel}}" hint-size="72px,72px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+<span class="body-medium" style="color: var(--on-surface-variant)">{{avNote}}</span>
+<div style="display: flex; gap: 8px">
+<x-import component-from-global-scope="M3E.Button" variant="outlined" size="s" icon="edit" on-click="{{goAvatar}}">Change</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" icon="shuffle" on-click="{{goShuffle}}">Shuffle</x-import>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label style="box-sizing: border-box; height: 56px; padding: 8px 16px 6px; display: flex; flex-direction: column; justify-content: center; border-radius: 4px 4px 0 0; background: var(--surface-container-highest); border-bottom: {{field.line}}">
+<span class="body-small" style="color: {{field.labelColor}}">Nickname</span>
+<input class="ob-in body-large" type="text" value="{{field.value}}" aria-invalid="{{field.invalid}}" aria-describedby="ob-help">
+</label>
+<span id="ob-help" class="body-small" style="padding: 0 16px; display: flex; align-items: center; gap: 4px; color: {{field.helpColor}}">{{field.help}}</span>
+</div>
+<x-import component-from-global-scope="M3E.Card" variant="outlined">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">info</span>
+<span class="body-medium">Your identity is only on this phone. There is no recovery.</span>
+</div>
+</x-import>
+</sc-if>
+
+<sc-if value="{{isQr}}" hint-placeholder-val="{{ false }}">
+<h1 class="headline-medium" style="margin: 0">Your QR code</h1>
+<p class="body-large" style="margin: 0; color: var(--on-surface-variant)">Friends scan this code to verify you.</p>
+<div style="align-self: center; width: 248px; height: 248px; box-sizing: border-box; padding: 16px; border-radius: var(--corner-large); background: var(--primary-fixed); border: 1px solid var(--outline-variant); display: flex; align-items: center; justify-content: center">
+<div role="img" aria-label="QR code for your identity" style="width: 216px; height: 216px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--on-primary-fixed); border: 2px dashed var(--on-primary-fixed-variant); box-sizing: border-box; border-radius: var(--corner-small)">
+<span class="m3e-icon i32" aria-hidden="true">qr_code</span>
+<span class="label-medium">[QR from identity key]</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span class="label-medium" style="color: var(--on-surface-variant)">Fingerprint</span>
+<span class="title-medium mono" style="text-align: center; max-width: 240px">3F2A 9C1E 77B0 D45A 0E8C 21F7 B9A3 6D0C</span>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: none; box-sizing: border-box; padding: 16px 32px {{bottomPad}}; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{secondary}}" hint-placeholder-val="{{ false }}">
+<x-import component-from-global-scope="M3E.Button" variant="outlined" size="m" icon="{{secondaryIcon}}" on-click="{{goSecondary}}" style="align-self: stretch">{{secondary}}</x-import>
+</sc-if>
+<x-import component-from-global-scope="M3E.Button" variant="filled" size="m" emphasized="{{yes}}" icon="{{primaryIcon}}" on-click="{{goPrimary}}" style="align-self: stretch">{{primary}}</x-import>
+</div>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"myAv":{"editor":"text","default":""},"step":{"editor":"enum","options":["welcome","how","permissions","bt-refused","assistant","assistant-download","identity","identity-error","qr","update-needed"],"default":"welcome"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const step = this.props.step ?? 'welcome';
+    const nav = (k) => () => { if (this.props.onNav) this.props.onNav(k); };
+
+    const PC = ['var(--primary-container)', 'var(--on-primary-container)'];
+    const heroes = {
+      welcome: { icon: 'radar', bg: PC[0], fg: PC[1], title: 'Chat with people near you', body: 'Messages go from phone to phone over Bluetooth and Wi-Fi. There is no internet, no account and no phone number.' },
+      how: { icon: 'route', bg: PC[0], fg: PC[1], title: 'How messages travel', body: '' },
+      permissions: { icon: 'bluetooth', bg: PC[0], fg: PC[1], title: 'Allow nearby connections', body: 'The app needs these permissions to find phones near you.' },
+      assistant: { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
+      'assistant-download': { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
+      'update-needed': { icon: 'system_update', bg: PC[0], fg: PC[1], title: 'Update BitMessage to open your chats', body: 'Your chats were saved by a newer version of the app. Install the update to open them. Nothing is lost, and nothing was erased.' },
+      'bt-refused': { icon: 'bluetooth_disabled', bg: 'var(--error-container)', fg: 'var(--on-error-container)', title: 'Bluetooth is needed', body: ios ? 'The app cannot work without Bluetooth. Allow Bluetooth for this app in Settings.' : 'The app cannot work without Nearby devices. Allow it for this app in Settings.' }
+    };
+    const hero = heroes[step] ? Object.assign({ show: true }, heroes[step]) : { show: false };
+    if (step === 'how') hero.body = 'A message can go through other phones to reach your friend.';
+    const howRows = [
+      { icon: 'route', text: 'A message can go through up to 7 phones.' },
+      { icon: 'outbox', text: 'If your friend is out of range, the message waits on your phone.' },
+      { icon: 'info', text: ios ? 'On iPhone, messages move slower when the app is closed.' : 'Battery optimization can stop the app in the background.' }
+    ];
+    const perms = ios ? [
+      { icon: 'bluetooth', name: 'Bluetooth', need: 'Required', why: 'Finds phones near you and sends messages.' },
+      { icon: 'notifications', name: 'Notifications', need: 'Optional', why: 'Tells you about new messages.' }
+    ] : [
+      { icon: 'bluetooth', name: 'Nearby devices', need: 'Required', why: 'Finds phones near you and sends messages.' },
+      { icon: 'wifi_tethering', name: 'Nearby Wi-Fi devices', need: 'Required for fast transfer', why: 'Sends photos and files by fast transfer.' },
+      { icon: 'notifications', name: 'Notifications', need: 'Optional', why: 'Tells you about new messages.' }
+    ];
+    const err = step === 'identity-error';
+    const steps = { welcome: 1, how: 2, permissions: 3, 'bt-refused': 3, assistant: 4, 'assistant-download': 4, identity: 5, 'identity-error': 5, qr: 5 };
+    const aiStep = step === 'assistant' || step === 'assistant-download';
+    const dl = step === 'assistant-download';
+    const prim = {
+      welcome: ['Continue', 'arrow_forward'], how: ['Continue', 'arrow_forward'], permissions: ['Allow', 'check'],
+      'bt-refused': [ios ? 'Open Settings' : 'Open settings', 'settings'], assistant: ['Turn on', 'check'], 'update-needed': [ios ? 'Open the App Store' : 'Open Google Play', 'open_in_new'], 'assistant-download': ['Download 2.58 GB', 'download'], identity: ['Start', ''], 'identity-error': ['Start', ''], qr: ['Start', '']
+    }[step];
+    return {
+      theme, yes: true, hero, howRows, perms, goBack: nav('back'), goPrimary: nav('primary'), goSecondary: nav('secondary'), goAvatar: nav('avatar'), goShuffle: nav('av-shuffle'),
+      myAv: this.props.myAv ?? '', avLabel: this.props.myAv ? 'Your avatar' : 'Your avatar, made from your identity key', avNote: this.props.myAv ? 'You can change it later in Settings.' : 'Made from your identity key. You can change it any time.',
+      android: !ios, insetTop: ios ? '47px' : '24px', bottomPad: ios ? '50px' : '48px',
+      showBack: step !== 'welcome' && step !== 'update-needed',
+      stepLabel: steps[step] ? 'Step ' + steps[step] + ' of 5' : '',
+      isAi: aiStep,
+      ai: dl ? { prov: 'gemma', name: 'Gemma 4 E2B', sub: '2.58 GB · fits this phone · Apache-2.0', noteIcon: 'wifi', note: 'This phone has no built-in model. The download starts only when you tap, and only on Wi-Fi.' }
+        : { prov: ios ? 'apple' : 'gemini', name: ios ? 'Apple Intelligence' : 'Gemini Nano', sub: 'Built into this phone · ready', noteIcon: 'download_done', note: 'Nothing to download. It uses the model your phone already has.' },
+      isHow: step === 'how', isPerm: step === 'permissions',
+      isIdentity: step === 'identity' || err, isQr: step === 'qr',
+      permNote: ios ? '' : 'On Android 11 and earlier, the app asks for Location. Android needs it to scan for Bluetooth.',
+      initial: err ? '?' : 'R',
+      field: err
+        ? { value: '', invalid: 'true', line: '2px solid var(--error)', labelColor: 'var(--error)', helpColor: 'var(--error)', help: 'Enter a nickname' }
+        : { value: 'Ruslan', invalid: 'false', line: '2px solid var(--primary)', labelColor: 'var(--primary)', helpColor: 'var(--on-surface-variant)', help: 'People nearby see this name. It does not need to be unique.' },
+      secondary: step === 'identity' || err ? 'Show my QR code' : aiStep ? 'Not now' : '', secondaryIcon: aiStep ? undefined : 'qr_code',
+      primary: prim[0], primaryIcon: prim[1] || undefined
+    };
+  }
+}
+</script>
+</body>
+</html>

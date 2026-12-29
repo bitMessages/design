@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chats with the create button beside the search</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" class="{{root}}" style="width: 390px; height: 844px; background: var(--surface)">
+<div class="r7-scroll" onScroll="{{scrolled}}" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: {{padT}} 0 {{padB}}">
+<sc-if value="{{otherTab}}" hint-placeholder-val="{{ false }}"><h1 class="sr-h" style="margin: 0">{{tabName}}</h1></sc-if>
+<sc-if value="{{listTab}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<button type="button" class="r7-row" aria-label="{{r.aria}}" onClick="{{r.open}}" style="min-height: 72px"><span class="r7-av" aria-hidden="true"><sc-if value="{{r.icon}}" hint-placeholder-val="{{ false }}"><span class="r7-ic" style="margin: 0; background: var(--primary-container); color: var(--on-primary-container)"><span class="m3e-icon i24" data-fill="">{{r.icon}}</span></span></sc-if><sc-if value="{{r.person}}" hint-placeholder-val="{{ true }}"><dc-import name="Av" seed="{{r.seed}}" pkey="{{r.pkey}}" letter="{{r.name}}" size="40" group="{{r.group}}" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></sc-if><sc-if value="{{r.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span><span class="r7-tx" aria-hidden="true"><span class="r7-nl"><span class="r7-nm {{r.nCls}}">{{r.name}}</span><sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" style="color: var(--on-surface-variant); flex: none">group</span></sc-if><sc-if value="{{r.mute}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20" style="color: var(--on-surface-variant); flex: none">notifications_off</span></sc-if><span style="flex-grow: 1"></span><sc-if value="{{r.pin}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i16" style="color: var(--on-surface-variant); flex: none">push_pin</span></sc-if><span class="label-medium" style="color: var(--on-surface-variant); flex: none">{{r.time}}</span></span><span style="display: flex; align-items: center; gap: 6px"><span class="r7-ln body-medium lt-trunc" style="flex-grow: 1">{{r.line}}</span><sc-if value="{{r.badge}}" hint-placeholder-val="{{ false }}"><span class="emphasized-label-small" style="flex: none; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--corner-full); background: {{r.bB}}; color: {{r.bF}}; display: flex; align-items: center; justify-content: center">{{r.badge}}</span></sc-if></span></span></button>
+</sc-for>
+<sc-if value="{{nores}}" hint-placeholder-val="{{ false }}"><div style="padding: 64px 40px; text-align: center; display: flex; flex-direction: column; gap: 8px"><p class="title-medium" style="margin: 0">Nothing found</p><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">Search looks at names and messages on this phone.</p></div></sc-if>
+</sc-if>
+<sc-if value="{{otherTab}}" hint-placeholder-val="{{ false }}"><p class="body-medium" style="margin: 0; padding: 200px 40px 0; text-align: center; color: var(--on-surface-variant)">This prototype shows the Chats tab. {{tabName}} stays as it is in the app: {{tabNote}}</p></sc-if>
+</div>
+<div class="n6-hz n6-hz-t" style="height: {{hzT}}"></div>
+<div class="n6-hz n6-hz-b" style="height: {{hzB}}; opacity: {{hzO}}; transition: opacity 150ms linear"></div>
+
+<sc-if value="{{listTab}}" hint-placeholder-val="{{ true }}"><div class="{{topCls}}" aria-hidden="{{topHid}}" style="top: {{insetT}}; z-index: 3"><h1 style="margin: 0; display: flex; flex-grow: 1; min-width: 0"><button type="button" class="r7-title" aria-label="bitMessages. Long press to start the emergency wipe" onClick="{{wipeTip}}"><span class="emphasized-title-large">bitMessages</span></button></h1><button type="button" class="n6-chip n6-glass label-large" aria-label="6 people in this area. Bluetooth mesh on" onClick="{{net}}"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--primary)">radar</span><span aria-hidden="true">6</span></button></div></sc-if>
+<div class="{{dockCls}}" style="position: absolute; left: 16px; bottom: {{dockB}}; z-index: 4">
+<dc-import name="Bar7" theme="{{theme}}" platform="{{platform}}" sel="{{sel}}" search="{{search}}" create="{{create}}" query="{{q}}" rm="{{rm}}" interactive="{{yes}}" on-search="{{onSearch}}" on-select="{{onSelect}}" on-create="{{onCreate}}" hint-size="358px,120px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: {{kbH}}; z-index: 3; background: var(--surface-container-highest); transform: translateY({{kbY}}); transition: transform 250ms cubic-bezier(0.2, 0, 0, 1); display: flex; align-items: center; justify-content: center; color: var(--on-surface-variant)"><span class="label-large">Phone keyboard</span></div>
+
+<div class="{{chatCls}}" style="z-index: 5; background: var(--surface)" aria-label="{{g.name}}">
+<sc-if value="{{chatOn}}" hint-placeholder-val="{{ false }}">
+<div class="fb-bar" style="top: {{insetT}}"><button type="button" class="r7-fl" aria-label="Back to chats" onClick="{{closeChat}}"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button><button type="button" aria-label="{{pillAria}}" onClick="{{openInfo}}" style="all: unset; flex-grow: 1; min-width: 0; box-sizing: border-box; height: 48px; padding: 0 16px 0 4px; display: flex; align-items: center; gap: 8px; border-radius: var(--corner-full); background: var(--surface-container-high); cursor: pointer"><span aria-hidden="true" style="width: 40px; height: 40px; flex: none"><dc-import name="Av" seed="{{g.seed}}" pkey="{{g.pkey}}" group="{{g.group}}" letter="{{g.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span><span aria-hidden="true" class="r7-tx"><span class="title-small lt-trunc">{{g.name}}</span><span class="r7-ln body-small">{{g.sub}}</span></span></button></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: {{msgB}}; display: flex; flex-direction: column; align-items: center; gap: 8px"><sc-for list="{{g.sys}}" as="y" hint-placeholder-count="2"><span class="label-medium" style="padding: 6px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); text-align: center">{{y}}</span></sc-for></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: {{inB}}; display: flex; gap: 8px"><span style="flex-grow: 1; height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)" class="body-large">Message</span><span aria-hidden="true" style="width: 48px; height: 48px; flex: none; border-radius: var(--corner-full); background: var(--surface-container-high); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i24">mic</span></span></div>
+</sc-if>
+</div>
+<div class="{{infoCls}}" style="z-index: 6"><sc-if value="{{infoOn}}" hint-placeholder-val="{{ false }}"><dc-import name="GroupInfo7" theme="{{theme}}" platform="{{platform}}" state="{{g.state}}" gname="{{g.name}}" gseed="{{g.seed}}" only="{{g.fresh}}" invited="{{g.inv}}" rm="{{rm}}" on-nav="{{infoNav}}" hint-size="390px,844px"></dc-import></sc-if></div>
+
+<button type="button" tabindex="-1" aria-label="Close" class="{{scrimCls}}" style="z-index: 8" onClick="{{shut}}"></button>
+<div role="dialog" aria-modal="true" aria-label="New message" class="{{sheetCls}}" style="z-index: 9"><sc-if value="{{sheetOn}}" hint-placeholder-val="{{ false }}"><dc-import name="NewChat7" theme="{{theme}}" platform="{{platform}}" step="{{step0}}" h="{{sheetH}}" rm="{{rm}}" on-nav="{{sheetNav}}" hint-size="390px,804px"></dc-import></sc-if></div>
+<sc-if value="{{snack}}" hint-placeholder-val="{{ false }}"><div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: 176px; z-index: 7; padding: 14px 16px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface)"><span class="body-medium">{{snack}}</span></div></sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><div class="sys-status" aria-hidden="true" style="z-index: 13"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div><div class="sys-nav" aria-hidden="true" style="z-index: 13"><span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["rest","pressed","sheet","people","name","search","search-text","scrolled","created"],"default":"rest"},"rm":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; this.y = 0; this.acc = 0; }
+  componentWillUnmount() { clearTimeout(this.t); clearTimeout(this.u); }
+  static get R() { return [
+    { id: 'live', name: 'Live area', code: '', seed: '', pkey: 'LIVE', icon: 'public', mute: true, badge: '3', line: '6 in this area · Nino: Water closes at 20:00', time: '14:32' },
+    { id: 'saved', name: 'Saved messages', code: '', seed: '', pkey: 'SAVED', icon: 'bookmark', pin: true, line: 'Pharmacy on the corner is open until 20:00', time: '14:20' },
+    { id: 'campb', name: 'Camp B', code: '', seed: '', pkey: 'C4B07E19A2D35F0B', group: true, badge: '5', near: true, line: 'Sam: The water truck is at the gate', time: '14:18' },
+    { id: 'm', name: 'Mariam', code: '#4821', seed: '100500', pkey: 'PEER-0', near: true, line: 'See you at the north entrance', time: '14:02' },
+    { id: 's', name: 'Sam', code: '#0377', seed: '002f0d', pkey: 'PEER-5', near: true, badge: '2', line: 'The second radio is here', time: '13:47' },
+    { id: 'hike', name: 'Hike crew', code: '', seed: '002e16', pkey: 'HIKE', group: true, mute: true, badge: '1', line: 'You left the ridge at 11:30', time: '12:15' },
+    { id: 'l', name: 'Levan', code: '#1290', seed: '004a0a', pkey: 'PEER-2', line: 'Voice message, 0:14', time: '11:58' },
+    { id: 'n', name: 'Nino', code: '#5512', seed: '200003', pkey: 'PEER-3', near: true, line: 'Thanks, got it', time: '10:31' },
+    { id: 'a', name: 'Ana', code: '#7750', seed: '', pkey: '0A5E', near: true, line: 'You: Where are you now?', time: '09:12' },
+    { id: 'g', name: 'Giorgi', code: '#6634', seed: '', pkey: '7E1C', line: 'Photo', time: 'Mon' },
+    { id: 't', name: 'Tamar', code: '#9043', seed: '101a02', pkey: '33B0', line: 'The bus leaves at 8', time: 'Mon' },
+    { id: 'd', name: 'Dato', code: '#2208', seed: '', pkey: '5D11', near: true, line: 'You: OK', time: 'Sun' }
+  ]; }
+  open() { clearTimeout(this.t); this.setState({ sheet: true, mount: true, away: false }); }
+  shut() { this.setState({ sheet: false }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ mount: false }), 520); }
+  say(x) { clearTimeout(this.u); this.setState({ snack: x }); this.u = setTimeout(() => this.setState({ snack: '' }), 3500); }
+  renderVals() {
+    const S = this.state, st = this.props.state ?? 'rest';
+    const theme = this.props.theme ?? 'light', ios = (this.props.platform ?? 'android') === 'ios', rm = !!this.props.rm;
+    const it = ios ? 47 : 24, ib = ios ? 34 : 24, kb = ios ? 336 : 300;
+    const sheet = S.sheet ?? (st === 'sheet' || st === 'people' || st === 'name');
+    const mount = S.mount ?? sheet;
+    const sel = S.sel ?? 'chats';
+    const srch = S.srch ?? (st === 'search' || st === 'search-text');
+    const q = S.q ?? (st === 'search-text' ? 'ma' : '');
+    const away = S.away ?? st === 'scrolled';
+    const fresh = S.made || (st === 'created' ? { name: 'Lake camp', seed: '10240c', n: 3, names: ['Mariam', 'Sam', 'Levan'] } : null);
+    const chat = S.chat ?? (st === 'created' ? 'new' : '');
+    const info = !!S.info;
+    let rows = Component.R.map((r) => Object.assign({}, r, { group: !!r.group, icon: r.icon || '', person: !r.icon, near: !!r.near, pin: !!r.pin, mute: !!r.mute, badge: r.badge || '', nCls: r.badge && !r.mute ? 'emphasized-title-medium' : 'title-medium', bB: r.mute ? 'var(--surface-container-highest)' : 'var(--tertiary)', bF: r.mute ? 'var(--on-surface-variant)' : 'var(--on-tertiary)' }));
+    if (fresh) rows.splice(2, 0, { id: 'new', nCls: 'title-medium', icon: '', person: true, name: fresh.name, code: '', seed: fresh.seed, pkey: 'NEW-GROUP-7C', group: true, line: 'You created the group', time: '14:32' });
+    const all = rows;
+    if (srch && q) rows = rows.filter((r) => (r.name + ' ' + r.line).toLowerCase().indexOf(q.toLowerCase()) >= 0);
+    rows = rows.map((r) => Object.assign({}, r, { aria: r.name + (r.group ? ', group' : '') + (r.badge ? ', ' + r.badge + ' unread' : '') + '. ' + r.line + '. ' + r.time, open: () => { if (r.icon) this.say(r.name + ' opens as it does today'); else this.setState({ chat: r.id, last: r.id }); } }));
+    const cur = all.find((r) => r.id === (chat || S.last)) || all.find((r) => r.id === 'campb');
+    const g = Object.assign({}, cur);
+    const isNew = cur.id === 'new';
+    g.state = cur.id === 'hike' ? 'member' : 'creator';
+    g.sub = isNew ? '1 member · ' + fresh.n + ' invited' : cur.group ? '8 members · 4 in this area' : cur.near ? 'Nearby' : 'Seen ' + cur.time;
+    g.sys = isNew ? ['You created the group', fresh.n === 1 ? 'Invitation sent to ' + fresh.names[0] : fresh.n + ' invitations sent. People appear here after they join'] : cur.group ? ['Messages are end-to-end encrypted'] : ['Messages are end-to-end encrypted'];
+    g.fresh = isNew;
+    g.inv = isNew ? fresh.people || [{ id: 'm', name: 'Mariam', code: '#4821', seed: '100500', pkey: 'PEER-0', ver: true, near: true }, { id: 's', name: 'Sam', code: '#0377', seed: '002f0d', pkey: 'PEER-5', ver: true, near: true }, { id: 'l', name: 'Levan', code: '#1290', seed: '004a0a', pkey: 'PEER-2', ver: true, near: false }].slice(0, Math.min(3, fresh.n)) : undefined;
+    const up = srch ? kb + 8 : ib + 8;
+    const nm = { chats: 'Chats', people: 'People', outbox: 'Outbox', settings: 'Settings' }[sel];
+    const field = sel === 'chats' || sel === 'people';
+    return {
+      theme, platform: ios ? 'ios' : 'android', rm, yes: true, android: !ios, root: 'r7' + (rm ? ' rm' : ''),
+      insetT: it + 'px', topCls: 'r7-top' + (srch ? ' off' : ''), topHid: String(srch), wipeTip: () => this.say('Hold the title to start the emergency wipe, as today'), net: () => this.say('The network card opens here'), padT: (it + (srch ? 8 : 64)) + 'px', padB: (srch ? kb + 96 : ib + 152) + 'px', hzT: (it + (srch ? 8 : 64)) + 'px', hzB: (srch ? kb + 104 : ib + 168) + 'px', hzO: away && !srch ? '0' : '1',
+      tabName: nm, listTab: sel === 'chats', otherTab: sel !== 'chats', tabNote: sel === 'people' ? 'the search field takes the whole row, there is nothing to create.' : 'there is no search field here.',
+      rows, nores: !rows.length,
+      scrolled: (e) => { const y = e.target.scrollTop, dy = y - this.y; this.y = y; if (srch) return; if (y < 8) { this.acc = 0; if (away) this.setState({ away: false }); return; } if (dy * this.acc < 0) this.acc = 0; this.acc += dy; if (this.acc > 24 && !away) this.setState({ away: true }); if (this.acc < -8 && away) this.setState({ away: false }); },
+      dockCls: 'r7-dock' + (sheet ? ' under' : away && !srch ? ' away' : ''), dockB: up + 'px',
+      kbH: kb + 'px', kbY: srch ? '0px' : '110%',
+      sel, search: srch ? 'open' : 'closed', q, create: sheet ? 'open' : st === 'pressed' && S.sheet === undefined ? 'pressed' : 'rest',
+      onSearch: (e) => { if (e === 'open') this.setState({ srch: true, away: false }); else if (e === 'close') this.setState({ srch: false, q: '' }); else this.setState({ q: e.slice(2) }); },
+      onSelect: (id) => this.setState({ sel: id, srch: false, q: '', away: false }),
+      onCreate: () => this.open(), shut: () => this.shut(),
+      scrimCls: 'r7-scrim' + (sheet ? ' on' : ''), sheetCls: 'r7-sheet' + (sheet ? ' on' : ''), sheetOn: mount, sheetH: 844 - it - 8, step0: st === 'people' ? 'people' : st === 'name' ? 'name' : 'message',
+      sheetNav: (k, x) => {
+        if (k === 'close') this.shut();
+        else if (k === 'scan') { this.shut(); this.say('The QR scanner opens here'); }
+        else if (k === 'created') { this.shut(); this.setState({ made: x, chat: 'new', last: 'new' }); }
+        else if (k === 'chat') { this.shut(); this.setState({ chat: x.id, last: x.id }); }
+      },
+      chatCls: 'r7-page' + (chat ? ' on' : ''), chatOn: !!(chat || S.last), closeChat: () => this.setState({ chat: '', info: false }),
+      infoCls: 'r7-page' + (info ? ' on' : ''), infoOn: info || !!S.infoWas, openInfo: () => { if (cur.group) this.setState({ info: true, infoWas: true }); else this.say('The profile opens here'); },
+      infoNav: (k, x) => { if (k === 'back' || k === 'search') this.setState({ info: false }); else if (k === 'left') { this.setState({ info: false, chat: '' }); this.say('You left the group'); } else if (k === 'renamed' && isNew) this.setState({ made: Object.assign({}, fresh, x) }); else if (k === 'chat') this.setState({ info: false, chat: x.id, last: x.id }); },
+      g, pillAria: g.name + '. ' + g.sub + '. Open details', msgB: (ib + 88) + 'px', inB: (ib + 8) + 'px', snack: S.snack || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

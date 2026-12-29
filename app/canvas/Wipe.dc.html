@@ -82,7 +82,7 @@ class Component extends DCLogic {
       endHold: () => { if (!live) return; clearInterval(this.iv); if (this.state && this.state.h) this.setState({ h: 0 }); },
       headIcon: err ? 'error' : 'delete_forever',
       title: err ? 'Wipe did not finish' : 'Erase everything?',
-      body: err ? 'Some data is still on this phone. Hold the button again to erase it.' : 'This erases all chats, Saved messages, assistant chats and your identity. Downloaded AI models stay unless you chose to delete them in Settings. You cannot undo this.'
+      body: err ? 'Some data is still on this phone. Hold the button again to erase it.' : 'This erases all chats, Saved messages and your identity. You cannot undo this.'
     };
   }
 }

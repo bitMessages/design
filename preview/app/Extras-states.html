@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=4920">
-<title>C17 Big emoji, typing, search, live talk and gaps (pass 9)</title>
+<meta name="viewport" content="width=2720">
+<title>C17 Big emoji, typing, search and gaps (pass 9)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
@@ -65,16 +65,6 @@ body{margin:0}
 @media (prefers-reduced-motion: reduce){.ch-dot{animation:none;opacity:0.7}}
 .fw-search{margin:8px 24px;min-height:48px;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;gap:12px;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface-variant)}
 </style>
-<style data-board="Radio">
-body{margin:0}
-.rd-ptt{all:unset;box-sizing:border-box;width:168px;height:168px;border-radius:var(--corner-full);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;touch-action:none;transition:border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial),transform var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial)}
-.rd-ptt:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
-.rd-ptt[data-on="true"]{border-radius:var(--corner-extra-large);transform:scale(1.04)}
-.rd-ptt[aria-disabled="true"]{cursor:default}
-.rd-ic{--_icon:48px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 48 !important}
-.rd-av{width:56px;height:56px;box-sizing:border-box;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center}
-@media (prefers-reduced-motion: reduce){.rd-ptt{transition:none}.rd-ptt[data-on="true"]{transform:none}}
-</style>
 <style data-board="Settings">
 body{margin:0}
 /* Grouped settings (Android 16 style). Page = surface-container, rows = surface-bright.
@@ -108,9 +98,6 @@ body{margin:0}
 <style data-board="Album">
 body{margin:0}
 </style>
-<style data-board="ProviderMark">
-body{margin:0}
-</style>
 <style data-board="MsgMenu">
 body{margin:0}
 /* Reactions are content, not interface icons: system emoji font (Noto Color Emoji on Android, Apple Color Emoji on iOS). */
@@ -138,14 +125,11 @@ body{margin:0}
 <script src="../vendor/react-dom.production.min.js"></script>
 <script src="../vendor/runtime.js"></script>
 <script src="ds/m3e/components/bundle.js"></script>
-<script>DC.assets({"209986ee2c4cb3efba0f07afc9cdb378":"209986ee2c4cb3efba0f07afc9cdb378.png","4bfda1fb0cd54168076216331e5bf3b7":"4bfda1fb0cd54168076216331e5bf3b7.png","5129edea093c41bb3606ef9054ecd33e":"5129edea093c41bb3606ef9054ecd33e.png","c6e272991d388934143c586b3675d77a":"c6e272991d388934143c586b3675d77a.png","d404059cff76ae03b02f509b91131899":"d404059cff76ae03b02f509b91131899.png","ff5b2e3ba430e0b41f3320ad71a34e92":"ff5b2e3ba430e0b41f3320ad71a34e92.png"});</script>
 <script src="boards/Extras-states.js"></script>
 <script src="boards/Chat.js"></script>
-<script src="boards/Radio.js"></script>
 <script src="boards/Settings.js"></script>
 <script src="boards/Onboarding.js"></script>
 <script src="boards/Album.js"></script>
-<script src="boards/ProviderMark.js"></script>
 <script src="boards/MsgMenu.js"></script>
 <script src="boards/Attach.js"></script>
 <script src="boards/Av.js"></script>

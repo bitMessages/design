@@ -1,0 +1,103 @@
+/* Floating bars (spec G3 change). Fill: opaque surface-container-high. One elevation level (2). Dark: 1 dp outline-variant border. */
+.fb-bar { position: absolute; left: 0; right: 0; z-index: 3; box-sizing: border-box; padding: 8px; display: flex; align-items: center; gap: 8px; }
+.fb-bar .m3e-ibtn { flex: none; }
+.fb-btn { flex: none; display: inline-flex; border-radius: var(--corner-full); box-shadow: var(--elevation-level2); }
+/* Title pill: same 40 dp height as the back and menu circles (pass 5). 48 dp touch target through ::before. Grows with large text. */
+.fb-pill { all: unset; position: relative; box-sizing: border-box; flex-grow: 1; min-width: 0; min-height: 40px; padding: 2px 12px 2px 4px; display: flex; align-items: center; gap: 8px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface); box-shadow: var(--elevation-level2); cursor: pointer; }
+.fb-pill::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+.fb-pill:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+[data-theme="dark"] .fb-pill, [data-theme="dark"] .fb-btn { border: 1px solid var(--outline-variant); }
+/* 16 dp icons for the pill's name and status lines (14/20 and 12/16 text). */
+.i16 { --_icon: 16px; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20 !important; }
+.i16[data-fill] { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20 !important; }
+/* Status line: full at normal sizes; one reachability icon at Android 200% and iOS AX3+. */
+.fb-st-mini { display: none; align-items: center; color: var(--on-surface-variant); }
+[data-ts] .fb-st-full { display: none !important; }
+[data-ts] .fb-st-mini { display: inline-flex; }
+/* Media album tiles */
+.al-open { all: unset; box-sizing: border-box; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+.al-open:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+/* Floating composer (Chat, Group, Live area). Same rules as the top bar. */
+.fb-field { flex-grow: 1; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 4px 16px 4px 4px; display: flex; flex-direction: row; align-items: flex-end; gap: 0; border-radius: var(--corner-extra-large); background: var(--surface-container-high); color: var(--on-surface); box-shadow: var(--elevation-level2); }
+[data-theme="dark"] .fb-field { border: 1px solid var(--outline-variant); }
+.fb-field:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* Grows to 5 lines, then scrolls inside the pill. */
+.fb-ta { all: unset; box-sizing: border-box; display: block; width: 100%; max-height: 120px; max-height: 5lh; overflow-y: auto; resize: none; white-space: pre-wrap; color: var(--on-surface); }
+.fb-ta::placeholder { color: var(--on-surface-variant); }
+.fb-ta:disabled { opacity: 0.38; }
+.fb-kb { position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; border-top: 2px dashed var(--outline); background: var(--surface-container-highest); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; }
+.fb-in { flex-grow: 1; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 8px 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+/* Android system bars (drawn on Android frames; edge-to-edge, content goes under them). Not scaled with text. */
+.sys-status { position: absolute; left: 0; right: 0; top: 0; height: 24px; z-index: 6; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 4px; color: var(--on-surface); pointer-events: none; font-family: var(--font-plain); font-size: 14px; line-height: 20px; font-weight: 500; }
+.sys-nav { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; z-index: 6; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.sys-nav span { width: 108px; height: 4px; border-radius: 2px; background: var(--on-surface); opacity: 0.6; }
+.fb-bottom > .fb-btn { margin-bottom: 4px; }
+/* Search app bar (tab screens). M3 baseline search bar: 56 dp min, full width, 16 dp margins. Grows with text. */
+.sb { min-height: 56px; margin: 8px 16px; box-sizing: border-box; padding: 4px 4px 4px 16px; display: flex; align-items: center; gap: 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface); }
+.sb:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.sb-in { all: unset; flex-grow: 1; min-width: 0; padding: 12px 0; color: var(--on-surface); }
+.sb-in::placeholder { color: var(--on-surface-variant); }
+.sb-chip { all: unset; box-sizing: border-box; flex: none; min-height: 48px; min-width: 48px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: var(--corner-full); background: var(--surface-container-highest); color: var(--on-surface-variant); cursor: pointer; }
+.sb-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* Hidden tab heading: announced on tab change */
+.sr-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+/* Motion classes (B5). Spatial = movement, effects = fades. Reduce motion: fade only, 150 ms or less. */
+@keyframes kf-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes kf-scrim { from { opacity: 0 } to { opacity: 0.32 } }
+@keyframes kf-sheet-up { from { transform: translateY(100%) } to { transform: translateY(0) } }
+@keyframes kf-menu-in { from { opacity: 0; transform: scale(0.85) } to { opacity: 1; transform: scale(1) } }
+@keyframes kf-lift { from { transform: scale(1); box-shadow: var(--elevation-level0) } to { transform: scale(1.03); box-shadow: var(--elevation-level3) } }
+@keyframes kf-msg-new { from { opacity: 0; transform: translateY(48px) scale(0.96) } to { opacity: 1; transform: translateY(0) scale(1) } }
+.anim-scrim { animation: kf-scrim var(--duration-expressive-default-effects) var(--easing-expressive-default-effects) both; }
+.anim-sheet { animation: kf-sheet-up var(--duration-standard-default-spatial) var(--easing-standard-default-spatial) both; }
+.anim-menu { animation: kf-menu-in var(--duration-expressive-fast-spatial) var(--easing-standard-fast-spatial) both; }
+.anim-lift { animation: kf-lift var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) both; }
+.anim-msg-new { animation: kf-msg-new var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial) both; }
+.anim-fade { animation: kf-fade-in var(--duration-expressive-fast-effects) var(--easing-expressive-fast-effects) both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet, .anim-menu, .anim-lift, .anim-msg-new { animation: kf-fade-in 150ms linear both !important; }
+}
+/* Message context menu */
+.mm-item { all: unset; box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.mm-item:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.mm-scrim { all: unset; position: absolute; inset: 0; background: var(--scrim); opacity: 0.32; cursor: pointer; }
+/* Attachment sheet */
+.at-tile { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; aspect-ratio: 1; cursor: pointer; overflow: hidden; }
+.at-tile:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+.at-chip { all: unset; box-sizing: border-box; min-height: 32px; padding: 0 16px 0 8px; display: inline-flex; align-items: center; gap: 8px; border-radius: var(--corner-small); border: 1px solid var(--outline); color: var(--on-surface-variant); cursor: pointer; }
+.at-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.at-chip-wrap { min-height: 48px; display: inline-flex; align-items: center; }
+
+/* Rotating QR code: the code changes every 30 s. The line shows the time left and restarts with each new code.
+   It carries information, so it also runs with reduce motion (linear, no easing, no movement of content). */
+@keyframes kf-qr { from { transform: scaleX(1) } to { transform: scaleX(0) } }
+.qr-timer { height: 4px; border-radius: var(--corner-full); background: var(--surface-container-highest); overflow: hidden; }
+.qr-timer > span { display: block; height: 100%; background: var(--primary); transform-origin: left center; animation: kf-qr 30s linear infinite; animation-delay: -12s; }
+
+/* Reaction chips (private chats only). One reaction per person per message; a private message has at most 2.
+   The chip overlaps the bubble's bottom edge by 8 dp; a 2 dp ring in the page colour separates it from the bubble.
+   Visual 28 dp high; the touch target is 48 x 48 (extends beyond the chip). Emoji are content: system emoji font. */
+.ch-rx { all: unset; box-sizing: border-box; min-height: 28px; min-width: 36px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border: 2px solid var(--surface); border-radius: var(--corner-full); cursor: pointer; position: relative; }
+.ch-rx::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 48px); height: 48px; transform: translate(-50%, -50%); }
+.ch-rx:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+.ch-rx-e { font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; font-size: 16px; line-height: 1; }
+/* Plain tooltip (M3): inverse surface, body-small, 4 dp corners, shown on long press or focus. */
+.tip { position: absolute; z-index: 9; max-width: 220px; box-sizing: border-box; min-height: 24px; padding: 4px 8px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); }
+/* Unread divider in a conversation */
+.ch-div { display: flex; align-items: center; gap: 12px; color: var(--primary); }
+.ch-div::before, .ch-div::after { content: ""; flex-grow: 1; height: 1px; background: var(--outline-variant); }
+/* Counter badge on the scroll-to-latest button */
+.sc-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 6px; border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; }
+
+/* Reaction pop: expressive fast spatial (damping 0.6, stiffness 800). The overshoot comes from the curve. */
+@keyframes kf-pop { from { opacity: 0; transform: scale(0.4) } to { opacity: 1; transform: scale(1) } }
+.anim-pop { animation: kf-pop var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial) both; transform-origin: center; }
+/* Snackbar and toast: enter from 16 dp lower, expressive default effects for opacity. */
+@keyframes kf-snack { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+.anim-snack { animation: kf-snack var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial) both; }
+/* Dialog: scale 0.9 to 1 from the centre, standard default spatial; scrim fades with it. */
+@keyframes kf-dialog { from { opacity: 0; transform: scale(0.9) } to { opacity: 1; transform: scale(1) } }
+.anim-dialog { animation: kf-dialog var(--duration-expressive-fast-spatial) var(--easing-standard-fast-spatial) both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-snack, .anim-dialog { animation: kf-fade-in 150ms linear both !important; }
+}

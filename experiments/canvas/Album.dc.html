@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Media album in a message</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 264px; border-radius: {{radius}}; overflow: hidden; color: var(--on-surface)">
+<button type="button" class="al-open" aria-label="{{aria}}" style="position: absolute; inset: 0; z-index: 0"></button>
+<div aria-hidden="true" style="position: relative; z-index: 1; pointer-events: none; display: grid; gap: 2px; grid-template-columns: {{cols}}; grid-template-rows: {{rows}}">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div style="position: relative; overflow: hidden; grid-row: {{t.row}}; background: {{t.bg}}; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<sc-if value="{{t.isDone}}" hint-placeholder-val="{{ true }}"><span class="label-small" style="color: {{t.fg}}">{{t.photoLabel}}</span></sc-if>
+<sc-if value="{{t.isQueued}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">outbox</span></span>
+</sc-if>
+<sc-if value="{{t.isPreview}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; inset: -12px; filter: blur(10px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))"><span style="background: {{t.pv1}}"></span><span style="background: {{t.pv2}}"></span></span>
+</sc-if>
+<sc-if value="{{t.isNone}}" hint-placeholder-val="{{ false }}">
+<span style="position: relative; padding: 6px 10px; border-radius: var(--corner-full); background: {{t.chipBg}}; color: var(--on-surface-variant); display: flex; align-items: center; gap: 4px"><span class="m3e-icon i20">{{t.noneIcon}}</span><span class="label-medium">{{t.size}}</span></span>
+</sc-if>
+<sc-if value="{{t.isLoading}}" hint-placeholder-val="{{ false }}">
+<span style="position: relative; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; pointer-events: auto">
+<x-import component-from-global-scope="M3E.ProgressIndicator" type="circular" value="{{t.progress}}"></x-import>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><x-import component-from-global-scope="M3E.IconButton" icon="close" size="xs" aria-label="Cancel download" tab-index="{{minus1}}"></x-import></span>
+</span>
+<span class="label-small" style="position: relative; color: var(--on-surface-variant)">{{t.size}}</span>
+</sc-if>
+<sc-if value="{{t.isFailed}}" hint-placeholder-val="{{ false }}">
+<span class="m3e-icon i24" style="color: var(--error)">error</span>
+<span style="pointer-events: auto"><x-import component-from-global-scope="M3E.Button" variant="text" size="xs" tab-index="{{minus1}}">Retry</x-import></span>
+</sc-if>
+<sc-if value="{{t.isMore}}" hint-placeholder-val="{{ false }}"><span class="headline-small">{{t.more}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<span aria-hidden="true" style="position: absolute; z-index: 2; right: 6px; bottom: 6px; padding: 2px 8px; display: flex; align-items: center; gap: 4px; border-radius: var(--corner-full); background: var(--inverse-surface); color: var(--inverse-on-surface)">
+<span class="label-small">{{time}}</span>
+<sc-if value="{{stA}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20 anim-fade">schedule</span></sc-if><sc-if value="{{stB}}" hint-placeholder-val="{{ false }}"><span class="m3e-icon i20 anim-fade">check</span></sc-if><sc-if value="{{stC}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i20 anim-fade">{{stIcon}}</span></sc-if>
+</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"data":{"editor":null,"tsType":"{ n: number, size: string, ratio?: number, ratioLabel?: string, tiles: { state: string, size?: string, progress?: number, id?: number, preview?: boolean }[], out: boolean, time: string, st?: string, who?: string }"},"$preview":{"width":264,"height":264}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const d = this.props.data || { n: 3, size: '9 MB', out: true, time: '14:10', st: 'delivered', tiles: [{ state: 'done', id: 1 }, { state: 'done', id: 3 }, { state: 'done', id: 5 }] };
+    const n = d.n;
+    const shown = d.tiles.slice(0, 4);
+    const raw = d.ratio ? Math.round(264 / d.ratio) : 198;
+    const single = Math.max(120, Math.min(320, raw));
+    const cropped = n === 1 && raw !== single;
+    const layout = n === 1 ? ['1fr', single + 'px'] : n === 2 ? ['1fr 1fr', '131px'] : n === 3 ? ['1fr 1fr', '100px 100px'] : ['1fr 1fr', '131px 131px'];
+    const ST = { delivered: 'done_all', read: 'done_all', sent: 'check', sending: 'schedule', queued: 'outbox', failed: 'error' };
+    const STL = { delivered: 'Delivered', read: 'Read', sent: 'Sent', sending: 'Sending', queued: 'Queued', failed: 'Failed' };
+    const tiles = shown.map((t, i) => {
+      const more = n > 4 && i === 3 ? '+' + (n - 3) : '';
+      const st = more ? 'more' : t.state;
+      const id = t.id ?? i;
+      const pv = st === 'none'; // decision 2.5: blurred preview is the only not-downloaded variant
+      return {
+        row: n === 3 && i === 0 ? '1 / span 2' : 'auto',
+        bg: st === 'done' || st === 'queued' ? 'var(--id-' + id + '-container)' : 'var(--surface-container-highest)',
+        fg: 'var(--on-id-' + id + '-container)',
+        photoLabel: cropped ? '[photo, ' + (raw > 320 ? 'top and bottom' : 'sides') + ' cropped]' : (n === 1 && d.ratioLabel ? '[photo ' + d.ratioLabel + ']' : '[photo]'),
+        isDone: st === 'done' || st === 'queued', isQueued: st === 'queued', isNone: st === 'none', isPreview: pv,
+        pv1: 'var(--id-' + id + '-container)', pv2: 'var(--id-' + ((id + 3) % 8) + '-container)',
+        chipBg: pv ? 'var(--surface-container-high)' : 'transparent',
+        noneIcon: pv ? 'download' : 'image',
+        isLoading: st === 'loading', isFailed: st === 'failed', isMore: !!more, more,
+        size: t.size || '', progress: t.progress || 0
+      };
+    });
+    const ready = d.ready ?? d.tiles.filter((t) => t.state === 'done' || t.state === 'queued').length;
+    const what = n + (n === 1 ? ' photo' : ' photos');
+    const aria = d.out
+      ? 'You sent ' + what + ', ' + d.size + '. ' + d.time + (d.st ? '. ' + STL[d.st] : '')
+      : what + ' from ' + (d.who || 'Sam') + ', ' + d.size + '. ' + ready + ' downloaded.' + (ready < n ? ' Actions: download, retry, cancel.' : '') + ' ' + d.time;
+    return {
+      tiles, cols: layout[0], rows: layout[1], minus1: -1,
+      radius: d.out ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+      time: d.time, stIcon: d.out && d.st ? ST[d.st] : '', stA: d.out && d.st === 'sending', stB: d.out && d.st === 'sent', stC: d.out && !!d.st && d.st !== 'sending' && d.st !== 'sent', aria
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -50,14 +50,19 @@ iframe{position:absolute;left:${-p.x}px;top:${-p.y}px;width:${p.x + p.w}px;heigh
 
 export function indexPage(config, canvases) {
   const first = canvases.find((canvas) => canvas.prototype);
-  const sections = canvases.flatMap((canvas) => canvas.layout.pages.map((page) => {
+  const groups = canvases.map((canvas) => ({ ...canvas, sections: canvas.layout.pages.map((page) => {
     const boards = Object.entries(canvas.layout.boards)
       .filter(([, board]) => board.page === page.id)
       .sort(([, a], [, b]) => a.y - b.y || a.x - b.x)
       .map(([file, board]) => ({ ...board, href: `${canvas.id}/${file.replace(/\.dc\.html$/, '')}.html` }));
-    return { id: `${canvas.id}-${slug(page.id)}`, name: page.name, group: canvas.title, boards };
-  }));
+    return { id: `${canvas.id}-${slug(page.id)}`, name: page.name, boards };
+  }) }));
+  const sections = groups.flatMap((group) => group.sections);
+  // The part before the colon names a page in the bar, unless two pages share it.
+  const short = (name) => name.replace(/:.*$/, '');
+  const label = (name) => (sections.filter((s) => short(s.name) === short(name)).length > 1 ? name : short(name));
   const total = sections.reduce((sum, section) => sum + section.boards.length, 0);
+  const heading = groups.length > 1 ? 'h3' : 'h2';
   const card = (board) => `<li class="card" data-find="${escape(board.title.toLowerCase())}">
 <a href="${board.href}">
 <span class="thumb" data-src="${board.href}" data-w="${board.w}" data-h="${board.h}"></span>
@@ -92,10 +97,15 @@ header p{margin:0 0 32px;max-width:52ch;color:var(--on-surface-variant);font-siz
 .bar .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px}
 .bar nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .bar nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;color:var(--on-surface-variant);font-size:14px;font-weight:500}
+.bar nav a.first{color:var(--on-surface);font-weight:700}
+.bar nav a.first:not(:first-child){margin-left:12px}
 .bar nav a:hover{background:var(--surface-container-high)}
 .bar input{flex:none;width:200px;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--surface-container-high);color:var(--on-surface);font:inherit;font-size:16px}
 section{padding:40px 0 16px}
-h2{margin:0 0 4px;font-size:28px;line-height:36px;font-weight:500;text-wrap:balance}
+h2,h3{margin:0 0 4px;font-size:28px;line-height:36px;font-weight:500;text-wrap:balance}
+.canvas+.canvas{margin-top:56px;border-top:1px solid var(--outline-variant)}
+.canvas>h2{margin:0;padding-top:56px;font-size:45px;line-height:52px}
+.canvas>h2+p{margin:8px 0 0;max-width:60ch;color:var(--on-surface-variant)}
 .count{margin:0 0 20px;color:var(--on-surface-variant);font-size:14px;line-height:20px}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 16px}
 .card a{display:block;border-radius:16px}
@@ -123,22 +133,25 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <p>Every screen, state and spec of the app, drawn live in the browser. Start with the prototype: it opens chats, joins the live area, changes settings and wipes the phone.</p>
 <div class="actions">
 ${first ? `<a class="btn main" href="${first.id}/prototype.html">Open the prototype</a>\n<a class="btn" href="${first.id}/${first.prototype.board}.html">With controls</a>` : ''}
+${groups.slice(1).map((g) => `<a class="btn" href="#${g.id}">${escape(g.title)}</a>`).join('\n')}
 </div>
 </div>
 ${first ? `<div class="device" id="device" data-src="${first.id}/${first.prototype.board}.html"></div>` : ''}
 </div></header>
 <div class="bar"><div class="wrap">
-<nav aria-label="Pages">${sections.map((s) => `<a href="#${s.id}">${escape(s.name.replace(/:.*$/, ''))}</a>`).join('')}</nav>
+<nav aria-label="Pages">${groups.map((g) => (groups.length > 1 ? `<a class="first" href="#${g.id}">${escape(g.title)}</a>` : '') + g.sections.map((s) => `<a href="#${s.id}">${escape(label(s.name))}</a>`).join('')).join('')}</nav>
 <input id="find" type="search" placeholder="Search" aria-label="Find a board">
 </div></div>
 <main class="wrap">
-${sections.map((s) => `<section id="${s.id}">
-<h2>${escape(s.name)}</h2>
+${groups.map((g) => `<div class="canvas" id="${g.id}">
+${groups.length > 1 ? `<h2>${escape(g.title)}</h2>\n${g.note ? `<p>${escape(g.note)}</p>\n` : ''}` : ''}${g.sections.map((s) => `<section id="${s.id}">
+<${heading}>${escape(s.name)}</${heading}>
 <p class="count">${s.boards.length} ${s.boards.length === 1 ? 'board' : 'boards'}</p>
 <ul>
 ${s.boards.map(card).join('\n')}
 </ul>
 </section>`).join('\n')}
+</div>`).join('\n')}
 <p id="none" hidden>No board has that in its title.</p>
 </main>
 <footer><div class="wrap">${total} boards on ${sections.length} pages.</div></footer>
@@ -190,6 +203,7 @@ ${s.boards.map(card).join('\n')}
       section.hidden = !left;
       any = any || left > 0;
     });
+    document.querySelectorAll('.canvas').forEach(function (canvas) { canvas.hidden = !canvas.querySelector('section:not([hidden])'); });
     document.getElementById('none').hidden = any;
   });
 })();

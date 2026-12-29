@@ -8,6 +8,13 @@
       "artifact": "6508f538-f2ab-491b-8e6d-3da9b113452c",
       "folder": "app",
       "prototype": { "board": "Proto", "x": 64, "y": 64, "w": 392, "h": 846 }
+    },
+    {
+      "id": "experiments",
+      "title": "Experiments",
+      "note": "Ideas that are not in the app: parked ones and new rounds. A screen moves to App once it is approved.",
+      "artifact": "66024368-1228-459a-869d-409facdc93b9",
+      "folder": "experiments"
     }
   ],
   "shared": [

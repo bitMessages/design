@@ -1,4 +1,4 @@
-DC.board("Nav6Bar", [{"t":"el","tag":"div","props":[["data-theme",{"p":["theme"]}],["class",{"p":["rootClass"]}],["style",{"s":["position: relative; width: ",{"p":["rootW"]},"; height: 64px; font-family: var(--font-plain); color: var(--on-surface)"]}]],"kids":[{"t":"el","tag":"nav","props":[["aria-label","Main"],["ref",{"p":["barRef"]}],["class",{"p":["barClass"]}],["style","width: 296px; height: 64px"],["onPointerDown",{"p":["down"]}],["onPointerMove",{"p":["move"]}],["onPointerUp",{"p":["up"]}],["onPointerCancel",{"p":["cancel"]}]],"kids":[{"t":"el","tag":"div","props":[["class",{"p":["indClass"]}],["style",{"s":["left: ",{"p":["indL"]},"; right: ",{"p":["indR"]},"; top: ",{"p":["indTop"]},"; bottom: ",{"p":["indTop"]},"; transition: ",{"p":["indT"]}]}]],"kids":[]},{"t":"el","tag":"div","props":[["role","tablist"],["aria-label","Main"],["aria-hidden",{"p":["tabsHidden"]}],["style",{"s":["display: flex; position: relative; z-index: 1; pointer-events: ",{"p":["tabsPE"]}]}]],"kids":[{"t":"for","list":{"p":["items"]},"as":"it","kids":[{"t":"el","tag":"button","props":[["type","button"],["role","tab"],["class",{"p":["it","cls"]}],["aria-selected",{"p":["it","selected"]}],["aria-label",{"p":["it","aria"]}],["tabindex",{"p":["it","tabindex"]}],["style",{"s":["width: 72px; height: 56px; transform: ",{"p":["it","tx"]},"; opacity: ",{"p":["it","op"]}]}],["onClick",{"p":["it","click"]}]],"kids":[{"t":"el","tag":"span","props":[["class","n6-ic"],["aria-hidden","true"]],"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","anim"]}],["style","display: inline-flex"]],"kids":[{"t":"if","value":{"p":["it","bubbles"]},"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","cbCls"]}]],"kids":[{"t":"el","tag":"i","props":[["class","b"]],"kids":[]},{"t":"el","tag":"i","props":[["class","s"]],"kids":[]}]}]},{"t":"if","value":{"p":["it","glyph"]},"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","iconCls"]}]],"kids":[{"t":"text","parts":[{"p":["it","icon"]}]}]}]}]},{"t":"if","value":{"p":["it","badge"]},"kids":[{"t":"el","tag":"span","props":[["class","n6-badge"]],"kids":[{"t":"text","parts":[{"p":["it","badge"]}]}]}]}]}]}]}]},{"t":"if","value":{"p":["closeOn"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-bs-close"],["aria-label",{"p":["closeAria"]}],["onClick",{"p":["closeSearch"]}]],"kids":[]}]}]},{"t":"if","value":{"p":["hasSearch"]},"kids":[{"t":"el","tag":"div","props":[["class",{"p":["bsClass"]}],["role","search"],["style",{"s":["width: ",{"p":["bsW"]}]}],["aria-hidden",{"p":["bsHidden"]}]],"kids":[{"t":"if","value":{"p":["bsClosed"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-bs-btn"],["aria-label",{"p":["searchAria"]}],["aria-expanded","false"],["tabindex",{"p":["bsTab"]}],["onClick",{"p":["openSearch"]}]],"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i24"],["aria-hidden","true"]],"kids":["search"]}]}]},{"t":"if","value":{"p":["bsOpen"]},"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i20"],["aria-hidden","true"],["style","flex: none; margin-left: 14px; color: var(--on-surface-variant)"]],"kids":["search"]},{"t":"el","tag":"input","props":[["class","n6-in body-large"],["ref",{"p":["inRef"]}],["type","search"],["enterkeyhint","search"],["aria-label",{"p":["searchAria"]}],["placeholder",{"p":["placeholder"]}],["value",{"p":["query"]}],["onChange",{"p":["typeQ"]}],["onKeyDown",{"p":["keyQ"]}],["style",{"s":["padding: 0 4px 0 10px; opacity: ",{"p":["fieldO"]}]}]],"kids":[]},{"t":"if","value":{"p":["query"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-ib"],["aria-label","Clear search"],["onClick",{"p":["clearQ"]}],["style","width: 44px; height: 48px"]],"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i20"],["aria-hidden","true"]],"kids":["cancel"]}]}]}]}]}]},{"t":"if","value":{"p":["tip"]},"kids":[{"t":"el","tag":"div","props":[["class","n6-tip title-small"],["aria-hidden","true"],["style",{"s":["left: ",{"p":["tipX"]}]}]],"kids":[{"t":"text","parts":[{"p":["tip"]}]}]}]}]}], function (DCLogic, React) {
+DC.board("Nav6Bar", [{"t":"el","tag":"div","props":[["data-theme",{"p":["theme"]}],["class",{"p":["rootClass"]}],["style",{"s":["position: relative; width: ",{"p":["rootW"]},"; height: 64px; font-family: var(--font-plain); color: var(--on-surface)"]}]],"kids":[{"t":"el","tag":"nav","props":[["aria-label","Main"],["ref",{"p":["barRef"]}],["class",{"p":["barClass"]}],["style",{"s":["position: absolute; left: ",{"p":["navL"]},"; top: 0; width: 296px; height: 64px"]}],["onPointerDown",{"p":["down"]}],["onPointerMove",{"p":["move"]}],["onPointerUp",{"p":["up"]}],["onPointerCancel",{"p":["cancel"]}]],"kids":[{"t":"el","tag":"div","props":[["class",{"p":["indClass"]}],["style",{"s":["left: ",{"p":["indL"]},"; right: ",{"p":["indR"]},"; top: ",{"p":["indTop"]},"; bottom: ",{"p":["indTop"]},"; transition: ",{"p":["indT"]}]}]],"kids":[]},{"t":"el","tag":"div","props":[["role","tablist"],["aria-label","Main"],["aria-hidden",{"p":["tabsHidden"]}],["style",{"s":["display: flex; position: relative; z-index: 1; pointer-events: ",{"p":["tabsPE"]}]}]],"kids":[{"t":"for","list":{"p":["items"]},"as":"it","kids":[{"t":"el","tag":"button","props":[["type","button"],["role","tab"],["class",{"p":["it","cls"]}],["aria-selected",{"p":["it","selected"]}],["aria-label",{"p":["it","aria"]}],["tabindex",{"p":["it","tabindex"]}],["style",{"s":["width: 72px; height: 56px; transform: ",{"p":["it","tx"]},"; opacity: ",{"p":["it","op"]}]}],["onClick",{"p":["it","click"]}]],"kids":[{"t":"el","tag":"span","props":[["class","n6-ic"],["aria-hidden","true"]],"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","anim"]}],["style","display: inline-flex"]],"kids":[{"t":"if","value":{"p":["it","bubbles"]},"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","cbCls"]}]],"kids":[{"t":"el","tag":"i","props":[["class","b"]],"kids":[]},{"t":"el","tag":"i","props":[["class","s"]],"kids":[]}]}]},{"t":"if","value":{"p":["it","glyph"]},"kids":[{"t":"el","tag":"span","props":[["class",{"p":["it","iconCls"]}]],"kids":[{"t":"text","parts":[{"p":["it","icon"]}]}]}]}]},{"t":"if","value":{"p":["it","badge"]},"kids":[{"t":"el","tag":"span","props":[["class","n6-badge"]],"kids":[{"t":"text","parts":[{"p":["it","badge"]}]}]}]}]}]}]}]}]},{"t":"if","value":{"p":["hasSearch"]},"kids":[{"t":"el","tag":"div","props":[["class",{"p":["bsClass"]}],["role","search"],["style",{"p":["bsPos"]}]],"kids":[{"t":"if","value":{"p":["bsClosed"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-bs-btn body-large"],["aria-label",{"p":["searchAria"]}],["aria-expanded","false"],["onClick",{"p":["openSearch"]}]],"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i20"],["aria-hidden","true"]],"kids":["search"]},{"t":"el","tag":"span","props":[],"kids":[{"t":"text","parts":[{"p":["placeholder"]}]}]}]}]},{"t":"if","value":{"p":["bsOpen"]},"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i20"],["aria-hidden","true"],["style","flex: none; margin-left: 13px; color: var(--on-surface-variant)"]],"kids":["search"]},{"t":"el","tag":"input","props":[["class","n6-in body-large"],["ref",{"p":["inRef"]}],["type","search"],["enterkeyhint","search"],["aria-label",{"p":["searchAria"]}],["placeholder",{"p":["placeholder"]}],["value",{"p":["query"]}],["onChange",{"p":["typeQ"]}],["onKeyDown",{"p":["keyQ"]}],["style",{"s":["padding: 0 4px 0 10px; opacity: ",{"p":["fieldO"]}]}]],"kids":[]},{"t":"if","value":{"p":["query"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-ib"],["aria-label","Clear search"],["onClick",{"p":["clearQ"]}],["style","width: 44px; height: 46px"]],"kids":[{"t":"el","tag":"span","props":[["class","m3e-icon i20"],["aria-hidden","true"]],"kids":["cancel"]}]}]}]}]}]},{"t":"if","value":{"p":["closeOn"]},"kids":[{"t":"el","tag":"button","props":[["type","button"],["class","n6-bs-close"],["aria-label",{"p":["closeAria"]}],["onClick",{"p":["closeSearch"]}]],"kids":[]}]},{"t":"if","value":{"p":["tip"]},"kids":[{"t":"el","tag":"div","props":[["class","n6-tip title-small"],["aria-hidden","true"],["style",{"s":["left: ",{"p":["tipX"]}]}]],"kids":[{"t":"text","parts":[{"p":["tip"]}]}]}]}]}], function (DCLogic, React) {
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { cur: null, drag: null, press: null, longTip: false, play: null, moveFrom: null }; this.el = null; this.skipClick = false; this.timer = null; }
   componentWillUnmount() { clearTimeout(this.timer); }
@@ -21,10 +21,12 @@ class Component extends DCLogic {
     const badge = Number(this.props.badge ?? 1);
     const rm = !!this.props.rm;
     const W = 296, S = 72, P = 4;
-    // Search inside the bar (Dec 12, Ruslan): the round button right of the tabs widens leftward into a compact field,
-    // while the tab group folds into one 48 dp circle that holds the current tab's icon (tap it to close search).
+    // Search as the app has it: a 48 dp glass pill 8 dp over the tabs, 16 dp from the screen edges (358 dp).
+    // Opening slides it 64 dp down into the tabs' row and gives 56 dp at the start to the Close circle, which is the folded tab group.
     const sMode = this.props.search ?? 'none';
-    const hasSearch = sMode !== 'none';
+    const wide = sMode !== 'none';
+    const hasSearch = wide && sMode !== 'hidden';
+    const NL = wide ? 31 : 0; // the 296 dp tab group is centred in 358 dp
     const sp = { none: 0, hidden: 0, button: 0, opening: 0.5, open: 1, back: 0.6 }[sMode] ?? 0;
     const lerp = (a, b) => a + (b - a) * sp;
     const searching = sp > 0;
@@ -48,7 +50,7 @@ class Component extends DCLogic {
     let indTop = 10;
     if (searching) {
       // The pill becomes the 48 dp close circle at the bar's left end.
-      L = lerp(L, 0); R = lerp(R, W - 48); indTop = lerp(10, 8);
+      L = lerp(L, -NL); R = lerp(R, W - 48 + NL); indTop = lerp(10, 8);
     }
     if (sToggled && !rm) { const d = 'var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial)'; trans = 'left ' + d + ', right ' + d + ', top ' + d + ', bottom ' + d + ', transform 350ms'; }
 
@@ -85,7 +87,7 @@ class Component extends DCLogic {
         cbCls: 'n6-cb' + (isSel ? ' f' : ''),
         anim: playing && !rm ? ('n6-a-' + t.id) : '',
         badge: failed ? String(badge) : '',
-        tx: (searching && i === sel) ? ('translateX(' + Math.round(lerp(0, 24 - (P + sel * S + S / 2))) + 'px)') : 'none',
+        tx: (searching && i === sel) ? ('translateX(' + Math.round(lerp(0, 24 - NL - (P + sel * S + S / 2))) + 'px)') : 'none',
         op: searching ? (i === sel ? '1' : String(Math.max(0, 1 - sp * 2))) : '1',
         tabindex: searching ? '-1' : '0',
         click: () => { if (this.skipClick) { this.skipClick = false; return; } if (live) select(i); else if (this.props.onSelect) this.props.onSelect(t.id); }
@@ -97,17 +99,16 @@ class Component extends DCLogic {
     const tipCenter = mode === 'drag' ? (P + at * S + S / 2) : (P + near * S + S / 2);
     return {
       theme: this.props.theme ?? 'light',
-      rootW: hasSearch ? '352px' : '296px',
+      rootW: wide ? '358px' : '296px', navL: NL + 'px',
       indTop: indTop + 'px',
       tabsHidden: String(searching), tabsPE: searching ? 'none' : 'auto',
       closeOn: sMode === 'open' || sMode === 'back',
       closeAria: 'Close search, back to ' + T[sel].label,
       closeSearch: () => { if (this.props.onSearch) this.props.onSearch('close'); },
       hasSearch,
-      bsClass: 'n6-bs n6-glass' + (sMode === 'hidden' ? ' hid' : '') + (searching ? ' on' : ''),
-      bsW: Math.round(lerp(48, 296)) + 'px',
-      bsHidden: String(sMode === 'hidden'), bsTab: sMode === 'hidden' ? '-1' : '0',
-      bsClosed: sMode === 'hidden' || sMode === 'button' || sMode === 'opening',
+      bsClass: 'n6-bs n6-glass',
+      bsPos: 'left: ' + Math.round(lerp(0, 56)) + 'px; transform: translateY(' + Math.round(lerp(0, 64)) + 'px)',
+      bsClosed: sMode === 'button' || sMode === 'opening',
       bsOpen: sMode === 'open' || sMode === 'back',
       searchAria: this.props.placeholder ?? 'Search chats',
       placeholder: this.props.placeholder ?? 'Search chats',
@@ -124,7 +125,7 @@ class Component extends DCLogic {
       indL: L + 'px', indR: R + 'px', indT: trans,
       items,
       tip: tipIx >= 0 ? T[tipIx].label : '',
-      tipX: tipCenter + 'px',
+      tipX: (tipCenter + NL) + 'px',
       barRef: (el) => { this.el = el; },
       down: (e) => {
         if (!live || e.button > 0) return;

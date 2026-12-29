@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" class="{{root}}" style="width: 390px; height: 844px; background: var(--surface-container)">
+<div class="r7-scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: {{padT}} 16px {{padB}}"><div style="display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{big}}" hint-placeholder-val="{{ false }}"><h1 class="headline-small" style="margin: 0; padding: 0 16px">Edit profile</h1></sc-if>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><button type="button" class="r7-avb" aria-label="Change your avatar" onClick="{{toAv}}" style="width: 96px; height: 96px"><dc-import name="Av" seed="{{seed}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" letter="{{letter}}" size="96" theme="{{theme}}" label="" hint-size="96px,96px"></dc-import><span class="r7-bdg" aria-hidden="true" style="box-shadow: 0 0 0 3px var(--surface-container)"><span class="m3e-icon i20">edit</span></span></button><button type="button" class="r7-btn txt label-large" onClick="{{toAv}}">Change avatar</button></div>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 16px; border-radius: 20px; background: var(--error-container); color: var(--on-error-container); display: flex; gap: 12px"><span class="m3e-icon i24" aria-hidden="true">error</span><span class="r7-tx"><span class="title-small">Not saved</span><span class="body-medium">Your old name is still in use. Try again.</span></span></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="{{nCls}}"><span class="body-small" style="color: {{nLab}}">Name</span><input class="body-large" type="text" value="{{name}}" aria-invalid="{{nBad}}" onChange="{{typeN}}"></label><span class="lt-wrap" style="display: flex; gap: 8px; padding: 0 16px"><span class="body-small" role="status" style="flex-grow: 1; color: {{nHelpC}}">{{nHelp}}</span><sc-if value="{{nLeft}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="color: var(--on-surface-variant)">{{nLeft}}</span></sc-if></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="r7-tf"><span style="display: flex; gap: 8px; align-items: center"><span class="body-small" style="color: var(--on-surface-variant)">Status</span><sc-if value="{{marks}}" hint-placeholder-val="{{ false }}"><span class="r7-new">NEW</span></sc-if></span><input class="body-large" type="text" value="{{about}}" placeholder="Where you are, what you need" onChange="{{typeS}}"></label><span class="lt-wrap" style="display: flex; gap: 8px; padding: 0 16px"><span class="body-small" style="flex-grow: 1; color: var(--on-surface-variant)">Optional. Everybody near you sees it</span><sc-if value="{{sLeft}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="color: var(--on-surface-variant)">{{sLeft}}</span></sc-if></span></div>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="r7-h title-small">Your identity</h2><div class="r7-grp">
+<div style="padding: 12px 16px; display: flex; gap: 16px; align-items: flex-start"><span class="r7-ic" aria-hidden="true" style="background: var(--secondary-container); color: var(--on-secondary-container)"><span class="m3e-icon i24">tag</span></span><span class="r7-tx"><span class="body-large" style="font-family: var(--font-mono)">#5930</span><span class="r7-ln body-medium">Tells you apart from others called {{letter}}. It comes from your key and never changes.</span></span></div>
+<div style="padding: 12px 16px; display: flex; gap: 16px; align-items: flex-start"><span class="r7-ic" aria-hidden="true" style="background: var(--secondary-container); color: var(--on-secondary-container)"><span class="m3e-icon i24">key</span></span><span class="r7-tx"><span class="body-large">Key fingerprint</span><span class="body-medium" style="font-family: var(--font-mono); color: var(--on-surface-variant)"><sc-for list="{{fp}}" as="g" hint-placeholder-count="8"><span class="fp-g">{{g}}</span></sc-for></span></span></div>
+<button type="button" class="r7-row" style="min-height: 56px" onClick="{{toQr}}"><span class="r7-ic" aria-hidden="true" style="background: var(--primary-container); color: var(--on-primary-container)"><span class="m3e-icon i24">qr_code_2</span></span><span class="r7-tx"><span class="body-large">My QR code</span><span class="r7-ln body-medium">Friends scan it to verify you</span></span><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+</div><p class="r7-hint body-small">Your identity is only on this phone. There is no recovery. If you delete the app, the identity is lost.</p></section>
+</div></div>
+<div class="n6-hz n6-hz-t" aria-hidden="true" style="height: {{padT}}; opacity: 0"></div>
+<div class="fb-bar" style="top: {{insetT}}"><button type="button" class="r7-fl" aria-label="Close" onClick="{{close}}"><span class="m3e-icon i24" aria-hidden="true">close</span></button><span class="headline-small lt-trunc" aria-hidden="{{big}}" style="padding-left: 8px; flex-grow: 1">{{title}}</span><button type="button" class="r7-btn label-large" aria-disabled="{{off}}" onClick="{{save}}" style="min-height: 40px; padding: 8px 20px">Save</button></div>
+<button type="button" aria-label="Close" tabindex="-1" class="{{scrimCls}}" style="z-index: 8" onClick="{{shutAv}}"></button>
+<div role="dialog" aria-modal="true" aria-label="Your avatar" class="{{avCls}}" style="z-index: 9"><sc-if value="{{avOn}}" hint-placeholder-val="{{ false }}"><div class="r7-handle" aria-hidden="true"><span></span></div><dc-import name="AvatarPicker" theme="{{theme}}" who="me" seed="{{seed}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" nick="{{letter}}" h="{{pickH}}" pad="{{padN}}" on-nav="{{avNav}}" hint-size="390px,740px"></dc-import></sc-if></div>
+<sc-if value="{{ask}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center"><button type="button" aria-label="Keep editing" class="mm-scrim anim-scrim" onClick="{{shut}}"></button><div role="alertdialog" aria-modal="true" aria-label="Discard changes?" class="r7-dlg r7-pop" style="position: relative"><h2 class="headline-small" style="margin: 0">Discard changes?</h2><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">Your name, status and avatar stay as they were.</p><div class="lt-stack" style="display: flex; justify-content: flex-end; gap: 8px; margin: 0 -8px -8px 0"><button type="button" class="r7-btn txt label-large" onClick="{{shut}}">Keep editing</button><button type="button" class="r7-btn err label-large" onClick="{{leave}}">Discard</button></div></div></div></sc-if><sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><div class="sys-status" aria-hidden="true" style="z-index: 13; color: {{sysC}}"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div><div class="sys-nav" aria-hidden="true" style="z-index: 13; color: {{sysC}}"><span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["rest","changed","empty","long","failed","discard"],"default":"rest"},"nick":{"editor":null},"about":{"editor":null},"seed":{"editor":null},"marks":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"ts":{"editor":"enum","options":["","a200","ax5"],"default":""},"rm":{"editor":"boolean","default":false},"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; }
+  renderVals() {
+    const S = this.state, st = this.props.state || 'rest', big = !!this.props.ts;
+    const theme = this.props.theme ?? 'light', ios = (this.props.platform ?? 'android') === 'ios';
+    const nav = (k, x) => { if (this.props.onNav) this.props.onNav(k, x); };
+    const it = ios ? 47 : 24, ib = ios ? 34 : 24;
+    const bytes = (s) => new TextEncoder().encode(s).length;
+    const cut = (s, n) => { let r = ''; for (const c of s) { if (bytes(r + c) > n) break; r += c; } return r; };
+    const n0 = this.props.nick ?? 'Ruslan', s0 = this.props.about ?? 'At camp B until Sunday', d0 = this.props.seed ?? '';
+    const start = { empty: '', long: 'Ruslan from the north gate camp', changed: 'Ruslan K', discard: 'Ruslan K', failed: 'Ruslan K' }[st];
+    const name = S.name ?? (start !== undefined ? start : n0), about = S.about ?? s0, seed = S.seed ?? d0;
+    const blank = !name.trim(), dirty = name !== n0 || about !== s0 || seed !== d0;
+    const left = 32 - bytes(name), sl = 60 - bytes(about);
+    const failed = S.failed ?? st === 'failed', ask = S.ask ?? st === 'discard', av = !!S.av;
+    return {
+      theme, ts: this.props.ts || undefined, android: !ios, sysC: 'inherit', insetT: it + 'px', padT: (it + 64) + 'px', padB: (ib + 24) + 'px', snB: (ib + 16) + 'px', padN: ib, marks: !!this.props.marks, root: 'r7' + (this.props.rm ? ' rm' : ''), big, title: big ? '' : 'Edit profile',
+      name, about, seed, letter: blank ? n0 : name.trim(), failed,
+      nCls: 'r7-tf' + (blank ? ' bad' : st === 'changed' || st === 'long' ? ' foc' : ''), nBad: String(blank), nLab: blank ? 'var(--error)' : 'var(--on-surface-variant)', nHelpC: blank ? 'var(--error)' : 'var(--on-surface-variant)',
+      nHelp: blank ? 'Enter a name' : left === 0 ? 'This is the longest name' : 'Everybody near you sees it', nLeft: left <= 6 ? left + ' left' : '', sLeft: sl <= 12 ? sl + ' left' : '',
+      typeN: (e) => this.setState({ name: cut(e.target.value, 32), failed: false }), typeS: (e) => this.setState({ about: cut(e.target.value, 60) }),
+      fp: ['3F2A', '9C1E', '77B0', 'D45A', '0E8C', '21F7', 'B9A3', '6D0C'],
+      off: String(blank || !dirty), save: () => { if (!blank && dirty) nav('saved', { name: name.trim(), about: about.trim(), seed }); },
+      close: () => { if (dirty) this.setState({ ask: true }); else nav('back'); }, ask, shut: () => this.setState({ ask: false }), leave: () => { this.setState({ ask: false }); nav('back'); },
+      toQr: () => nav('qr'), toAv: () => this.setState({ av: true }), shutAv: () => this.setState({ av: false }), avOn: av, scrimCls: 'r7-scrim' + (av ? ' on' : ''), avCls: 'r7-sheet' + (av ? ' on' : ''), pickH: 844 - it - 32,
+      avNav: (k) => { if (k.indexOf('av-save:') === 0) this.setState({ seed: k.slice(8), av: false }); else if (k === 'av-close') this.setState({ av: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+{
+ "v": 3,
+ "pages": [
+  {
+   "id": "r7s",
+   "name": "Round 29 Dec: settings"
+  },
+  {
+   "id": "r7",
+   "name": "Round 29 Dec: groups and new chat"
+  },
+  {
+   "id": "ai",
+   "name": "Assistant (local AI)"
+  },
+  {
+   "id": "lib",
+   "name": "Library and radio"
+  },
+  {
+   "id": "comp",
+   "name": "Screen components"
+  }
+ ],
+ "boards": {
+  "Assistant-states.dc.html": {
+   "h": 2036,
+   "page": "ai",
+   "title": "C14 Assistant – chats and groups (pass 9, from page 7)",
+   "w": 4040,
+   "x": 0,
+   "y": 0
+  },
+  "Assistant-settings.dc.html": {
+   "h": 2036,
+   "page": "ai",
+   "title": "C15 Assistant – settings, models and onboarding (pass 9)",
+   "w": 3600,
+   "x": 0,
+   "y": 2156
+  },
+  "Assistant-controls.dc.html": {
+   "h": 2036,
+   "page": "ai",
+   "title": "C18 Assistant – models, thinking, answer settings and photos (pass 10)",
+   "w": 4480,
+   "x": 0,
+   "y": 4312
+  },
+  "Assistant-tools.dc.html": {
+   "h": 2036,
+   "page": "ai",
+   "title": "C19 Assistant tools for text – in the assistant chat and in chats with people (pass 10)",
+   "w": 3600,
+   "x": 0,
+   "y": 6468
+  },
+  "Local-AI.dc.html": {
+   "x": 0,
+   "y": 8624,
+   "w": 3540,
+   "h": 6400,
+   "title": "Local AI: the first proposal (pass 8)",
+   "page": "ai"
+  },
+  "Library.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 4040,
+   "h": 4100,
+   "title": "Library: offline articles (Wikipedia and others)",
+   "page": "lib"
+  },
+  "Radio-ptt.dc.html": {
+   "x": 0,
+   "y": 4220,
+   "w": 2720,
+   "h": 2700,
+   "title": "Radio: push to talk over the mesh",
+   "page": "lib"
+  },
+  "Extras-states.dc.html": {
+   "h": 2036,
+   "page": "lib",
+   "title": "Extras: the live talk frames (copy; the rest of this board is in the stable design)",
+   "w": 4920,
+   "x": 0,
+   "y": 7040
+  },
+  "AiChat.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "AiChat – assistant chat with models, thinking, settings and tools",
+   "w": 390,
+   "x": 0,
+   "y": 0
+  },
+  "Radio.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Radio – live talk (push to talk)",
+   "w": 390,
+   "x": 470,
+   "y": 0
+  },
+  "Home.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Home (component)",
+   "w": 390,
+   "x": 940,
+   "y": 0
+  },
+  "Group.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Group chat (component)",
+   "w": 390,
+   "x": 1410,
+   "y": 0
+  },
+  "Chat.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Private conversation (component)",
+   "w": 390,
+   "x": 1880,
+   "y": 0
+  },
+  "Settings.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Settings (component)",
+   "w": 390,
+   "x": 2350,
+   "y": 0
+  },
+  "Onboarding.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Onboarding (component)",
+   "w": 390,
+   "x": 2820,
+   "y": 0
+  },
+  "Album.dc.html": {
+   "h": 264,
+   "page": "comp",
+   "title": "Album (component)",
+   "w": 264,
+   "x": 3290,
+   "y": 0
+  },
+  "MsgMenu.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Message menu (component)",
+   "w": 390,
+   "x": 3634,
+   "y": 0
+  },
+  "Attach.dc.html": {
+   "h": 844,
+   "page": "comp",
+   "title": "Attachment sheet (component)",
+   "w": 390,
+   "x": 4104,
+   "y": 0
+  },
+  "Nav6Bar.dc.html": {
+   "x": 4574,
+   "y": 0,
+   "w": 352,
+   "h": 64,
+   "page": "comp",
+   "title": "Floating tab bar (component, search inside it)"
+  },
+  "Av.dc.html": {
+   "x": 5006,
+   "y": 0,
+   "w": 120,
+   "h": 120,
+   "page": "comp",
+   "title": "Av: one avatar from a seed"
+  },
+  "ProviderMark.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "ProviderMark – AI provider slot",
+   "w": 40,
+   "x": 5206,
+   "y": 0
+  },
+  "Home7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Play: create a group from the button beside the search",
+   "is_interactive": true
+  },
+  "Create-motion.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 1760,
+   "page": "r7",
+   "title": "Create button beside the search: motion",
+   "is_interactive": true
+  },
+  "Handoff-groups.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 2000,
+   "h": 1500,
+   "page": "r7",
+   "title": "For the lead: groups and new chat"
+  },
+  "Main.dc.html": {
+   "x": 4630,
+   "y": 0,
+   "w": 1200,
+   "h": 844,
+   "page": "r7",
+   "title": "Start here"
+  },
+  "Create-states.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 2720,
+   "h": 1964,
+   "page": "r7",
+   "title": "Chats: header and create button, states"
+  },
+  "NewChat-states.dc.html": {
+   "x": 0,
+   "y": 3964,
+   "w": 2720,
+   "h": 3688,
+   "page": "r7",
+   "title": "New message and new group: states"
+  },
+  "GroupInfo-states.dc.html": {
+   "x": 0,
+   "y": 7772,
+   "w": 2720,
+   "h": 3848,
+   "page": "r7",
+   "title": "Group details: states"
+  },
+  "NewChat7.dc.html": {
+   "x": 2848,
+   "y": 1880,
+   "w": 390,
+   "h": 804,
+   "page": "r7",
+   "title": "Component: New message sheet",
+   "is_interactive": true
+  },
+  "GroupInfo7.dc.html": {
+   "x": 3318,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Group details",
+   "is_interactive": true
+  },
+  "Invite7.dc.html": {
+   "x": 3788,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Invitation",
+   "is_interactive": true
+  },
+  "AvatarPicker.dc.html": {
+   "x": 4258,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "page": "r7",
+   "title": "Component: Avatar picker (copy, fits a sheet)",
+   "is_interactive": true
+  },
+  "Bar7.dc.html": {
+   "x": 4728,
+   "y": 1880,
+   "w": 358,
+   "h": 120,
+   "page": "r7",
+   "title": "Component: Search, create button and tab bar"
+  },
+  "Settings7.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Play: settings",
+   "is_interactive": true
+  },
+  "Handoff-settings.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 2000,
+   "h": 2440,
+   "page": "r7s",
+   "title": "For the lead: settings, profile, data and storage"
+  },
+  "Profile7.dc.html": {
+   "x": 2550,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: Edit profile",
+   "is_interactive": true
+  },
+  "Qr7.dc.html": {
+   "x": 3020,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: My QR code and Scan",
+   "is_interactive": true
+  },
+  "Storage7.dc.html": {
+   "x": 3490,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "page": "r7s",
+   "title": "Component: Storage",
+   "is_interactive": true
+  },
+  "Settings-new.dc.html": {
+   "x": 0,
+   "y": 2560,
+   "w": 2720,
+   "h": 3848,
+   "page": "r7s",
+   "title": "Settings: states"
+  },
+  "Profile-new.dc.html": {
+   "x": 0,
+   "y": 6528,
+   "w": 2720,
+   "h": 2906,
+   "page": "r7s",
+   "title": "Profile and QR code: states"
+  },
+  "Data-new.dc.html": {
+   "x": 0,
+   "y": 9554,
+   "w": 2720,
+   "h": 2906,
+   "page": "r7s",
+   "title": "Data and storage: states"
+  }
+ },
+ "order": [
+  "Assistant-states.dc.html",
+  "Assistant-settings.dc.html",
+  "Assistant-controls.dc.html",
+  "Assistant-tools.dc.html",
+  "Local-AI.dc.html",
+  "Library.dc.html",
+  "Radio-ptt.dc.html",
+  "Extras-states.dc.html",
+  "AiChat.dc.html",
+  "Radio.dc.html",
+  "Home.dc.html",
+  "Group.dc.html",
+  "Chat.dc.html",
+  "Settings.dc.html",
+  "Onboarding.dc.html",
+  "Album.dc.html",
+  "MsgMenu.dc.html",
+  "Attach.dc.html",
+  "Nav6Bar.dc.html",
+  "Av.dc.html",
+  "ProviderMark.dc.html",
+  "Home7.dc.html",
+  "Create-motion.dc.html",
+  "Handoff-groups.dc.html",
+  "Main.dc.html",
+  "Create-states.dc.html",
+  "NewChat-states.dc.html",
+  "GroupInfo-states.dc.html",
+  "NewChat7.dc.html",
+  "GroupInfo7.dc.html",
+  "Invite7.dc.html",
+  "AvatarPicker.dc.html",
+  "Bar7.dc.html",
+  "Settings7.dc.html",
+  "Handoff-settings.dc.html",
+  "Profile7.dc.html",
+  "Qr7.dc.html",
+  "Storage7.dc.html",
+  "Settings-new.dc.html",
+  "Profile-new.dc.html",
+  "Data-new.dc.html"
+ ]
+}

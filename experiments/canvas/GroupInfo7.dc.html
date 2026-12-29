@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group details</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" class="{{root}}" style="width: 390px; height: 844px; background: var(--surface-container)">
+<div class="r7-scroll" onScroll="{{scrolled}}" style="position: absolute; inset: 0; overflow-y: {{oy}}; box-sizing: border-box; padding: {{padT}} 16px {{padB}}">
+<div style="display: flex; flex-direction: column; gap: 16px; transform: translateY({{shift}})">
+
+<section aria-label="Group" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 0 16px">
+<button type="button" aria-label="{{avLabel}}" onClick="{{tapAv}}" style="all: unset; width: 96px; height: 96px; border-radius: var(--corner-full); cursor: {{avCur}}; margin-bottom: 8px"><dc-import name="Av" seed="{{gseed}}" pkey="C4B07E19A2D35F0B" group="{{yes}}" letter="{{gname}}" size="96" theme="{{theme}}" label="" hint-size="96px,96px"></dc-import></button>
+<h1 class="headline-small" style="margin: 0; overflow-wrap: anywhere">{{gname}}</h1>
+<p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{sub}}</p>
+</section>
+
+<div class="lt-stack" style="display: flex; gap: 8px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="3"><button type="button" class="r7-tile label-medium" aria-label="{{t.aria}}" onClick="{{t.tap}}"><span class="m3e-icon i24" aria-hidden="true">{{t.icon}}</span><span>{{t.label}}</span></button></sc-for>
+</div>
+
+<sc-if value="{{banner}}" hint-placeholder-val="{{ false }}">
+<div role="note" style="padding: 16px; border-radius: 20px; background: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; gap: 12px"><span class="m3e-icon i24" aria-hidden="true">{{bIcon}}</span><span class="r7-tx"><span class="title-small">{{bTitle}}</span><span class="body-medium">{{bText}}</span></span></div>
+</sc-if>
+
+<div class="r7-grp"><div style="padding: 12px 16px; display: flex; gap: 16px; align-items: flex-start"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant); margin: 2px 8px 0">lock</span><span class="r7-tx"><span class="body-large">End-to-end encrypted</span><span class="r7-ln body-medium">Only members have the key. A new member sees only messages sent after they join.</span></span></div></div>
+
+<sc-if value="{{hasInv}}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="title-small" style="margin: 0; padding: 0 16px; color: var(--primary)">Invited · {{invN}}</h2>
+<div class="r7-grp"><sc-for list="{{inv}}" as="p" hint-placeholder-count="2"><button type="button" class="r7-row" aria-label="{{p.aria}}" onClick="{{p.open}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import><sc-if value="{{p.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="r7-nm body-large">{{p.name}}</span><span class="r7-code label-medium">{{p.code}}</span><sc-if value="{{p.ver}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i16" data-fill="" style="color: var(--primary)">verified</span></sc-if></span><span class="r7-ln body-medium">{{p.line}}</span></span><sc-if value="{{p.role}}" hint-placeholder-val="{{ false }}"><span class="r7-tag label-medium">{{p.role}}</span></sc-if></button></sc-for></div></section>
+</sc-if>
+
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="title-small" style="margin: 0; padding: 0 16px; color: var(--primary)">{{memTitle}}</h2>
+<div class="r7-grp">
+<sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}"><button type="button" class="r7-row" onClick="{{add}}"><span class="r7-ic" aria-hidden="true"><span class="m3e-icon i24">person_add</span></span><span class="body-large" style="color: var(--primary)">Add people</span></button></sc-if>
+<sc-for list="{{you}}" as="p" hint-placeholder-count="1"><button type="button" class="r7-row" aria-label="{{p.aria}}" onClick="{{p.open}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import><sc-if value="{{p.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="r7-nm body-large">{{p.name}}</span><span class="r7-code label-medium">{{p.code}}</span><sc-if value="{{p.ver}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i16" data-fill="" style="color: var(--primary)">verified</span></sc-if></span><span class="r7-ln body-medium">{{p.line}}</span></span><sc-if value="{{p.role}}" hint-placeholder-val="{{ false }}"><span class="r7-tag label-medium">{{p.role}}</span></sc-if></button></sc-for>
+</div></section>
+
+<sc-for list="{{secs}}" as="s" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="title-small" style="margin: 0; padding: 0 16px; color: var(--primary)">{{s.title}}</h2>
+<div class="r7-grp"><sc-for list="{{s.people}}" as="p" hint-placeholder-count="3"><button type="button" class="r7-row" aria-label="{{p.aria}}" onClick="{{p.open}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import><sc-if value="{{p.near}}" hint-placeholder-val="{{ true }}"><span class="r7-radar"><span class="m3e-icon" style="--_icon: 14px; font-size: 14px; width: 14px; height: 14px">radar</span></span></sc-if></span><span class="r7-tx" aria-hidden="true"><span class="r7-nl lt-wrap"><span class="r7-nm body-large">{{p.name}}</span><span class="r7-code label-medium">{{p.code}}</span><sc-if value="{{p.ver}}" hint-placeholder-val="{{ true }}"><span class="m3e-icon i16" data-fill="" style="color: var(--primary)">verified</span></sc-if></span><span class="r7-ln body-medium">{{p.line}}</span></span><sc-if value="{{p.role}}" hint-placeholder-val="{{ false }}"><span class="r7-tag label-medium">{{p.role}}</span></sc-if></button></sc-for></div></section>
+</sc-for>
+
+<div class="r7-grp"><button type="button" class="r7-row" style="min-height: 56px; color: var(--error)" onClick="{{leave}}"><span class="m3e-icon i24" aria-hidden="true" style="margin: 0 8px">logout</span><span class="body-large">Leave group</span></button></div>
+</div>
+</div>
+
+<div class="n6-hz n6-hz-t" style="height: {{padT}}; opacity: {{pillO}}"></div>
+<div class="fb-bar" style="top: {{insetT}}">
+<button type="button" class="r7-fl" aria-label="Back to the chat" onClick="{{back}}" style="box-shadow: var(--elevation-level2)"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button>
+<span aria-hidden="true" class="{{pillCls}}" style="flex-grow: 1; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 4px 16px 4px 4px; display: flex; align-items: center; gap: 8px; border-radius: var(--corner-full); background: var(--surface-container-high); box-shadow: var(--elevation-level2); opacity: {{pillO}}; transition: opacity 150ms linear"><span style="width: 32px; height: 32px; flex: none"><dc-import name="Av" seed="{{gseed}}" pkey="C4B07E19A2D35F0B" group="{{yes}}" letter="{{gname}}" size="32" theme="{{theme}}" label="" hint-size="32px,32px"></dc-import></span><span class="title-small lt-trunc">{{gname}}</span></span>
+<sc-if value="{{boss}}" hint-placeholder-val="{{ true }}"><button type="button" class="r7-fl" aria-label="Edit name and avatar" onClick="{{edit}}" style="box-shadow: var(--elevation-level2)"><span class="m3e-icon i24" aria-hidden="true">edit</span></button></sc-if>
+<sc-if value="{{member}}" hint-placeholder-val="{{ false }}"><span style="width: 40px; flex: none"></span></sc-if>
+</div>
+
+<button type="button" aria-label="Close" tabindex="-1" class="{{scrimCls}}" style="z-index: 8" onClick="{{shut}}"></button>
+<div role="dialog" aria-modal="true" aria-label="{{who.name}}" class="{{memCls}}" style="z-index: 9; padding-bottom: {{padS}}">
+<div class="r7-handle" aria-hidden="true"><span></span></div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 8px 24px 16px"><span style="width: 56px; height: 56px; flex: none"><dc-import name="Av" seed="{{who.seed}}" pkey="{{who.pkey}}" letter="{{who.name}}" size="56" theme="{{theme}}" label="" hint-size="56px,56px"></dc-import></span><span class="r7-tx"><span class="r7-nl lt-wrap"><span class="title-large">{{who.name}}</span><span class="r7-code label-medium">{{who.code}}</span></span><span class="r7-ln body-medium">{{who.line}}</span></span></div>
+<sc-for list="{{memActs}}" as="a" hint-placeholder-count="3"><button type="button" class="r7-row" style="min-height: 56px; padding: 8px 24px; color: {{a.c}}" onClick="{{a.tap}}"><span class="m3e-icon i24" aria-hidden="true">{{a.icon}}</span><span class="body-large">{{a.label}}</span></button></sc-for>
+</div>
+
+<div role="dialog" aria-modal="true" aria-label="Add people" class="{{addCls}}" style="z-index: 9"><sc-if value="{{addOn}}" hint-placeholder-val="{{ false }}"><dc-import name="NewChat7" theme="{{theme}}" platform="{{platform}}" step="people" add-to="{{yes}}" members="{{nAll}}" skip="{{skip}}" h="{{sheetH}}" ts="{{ts}}" rm="{{rm}}" on-nav="{{addNav}}" hint-size="390px,780px"></dc-import></sc-if></div>
+
+<div role="dialog" aria-modal="true" aria-label="Edit group" class="{{edCls}}" style="z-index: 9">
+<sc-if value="{{edForm}}" hint-placeholder-val="{{ false }}">
+<div class="r7-handle" aria-hidden="true"><span></span></div>
+<div class="r7-head"><button type="button" class="r7-ib" aria-label="Close without saving" onClick="{{shut}}"><span class="m3e-icon i24" aria-hidden="true">close</span></button><h2 class="title-large" style="margin: 0; flex-grow: 1">Edit group</h2><button type="button" class="r7-btn txt label-large" onClick="{{saveEd}}">Save</button></div>
+<div style="padding: 8px 16px {{padS}}; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><button type="button" aria-label="Change the group avatar" onClick="{{toAv}}" style="all: unset; position: relative; width: 96px; height: 96px; border-radius: var(--corner-full); cursor: pointer"><dc-import name="Av" seed="{{eseed}}" pkey="C4B07E19A2D35F0B" group="{{yes}}" letter="{{ename}}" size="96" theme="{{theme}}" label="" hint-size="96px,96px"></dc-import><span aria-hidden="true" style="position: absolute; right: -4px; bottom: -4px; width: 36px; height: 36px; box-sizing: border-box; border: 3px solid var(--surface-container-low); border-radius: var(--corner-full); background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">edit</span></span></button><button type="button" class="r7-btn txt label-large" onClick="{{toAv}}">Change avatar</button></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label class="r7-tf"><span class="body-small" style="color: var(--on-surface-variant)">Group name</span><input class="body-large" type="text" value="{{ename}}" onChange="{{typeN}}"></label><span class="body-small" style="padding: 0 16px; color: var(--on-surface-variant)">Members see the change when their phones meet</span></div>
+</div>
+</sc-if>
+<sc-if value="{{edAv}}" hint-placeholder-val="{{ false }}"><div class="r7-handle" aria-hidden="true"><span></span></div><div class="r7-fwd"><dc-import name="AvatarPicker" theme="{{theme}}" who="group" seed="{{eseed}}" pkey="C4B07E19A2D35F0B" nick="{{ename}}" h="{{pickH}}" pad="{{padN}}" on-nav="{{avNav}}" hint-size="390px,740px"></dc-import></div></sc-if>
+</div>
+<sc-if value="{{dLeave}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center"><button type="button" aria-label="Cancel" class="mm-scrim anim-scrim" onClick="{{shut}}"></button><div role="alertdialog" aria-modal="true" aria-label="{{lvTitle}}" class="r7-dlg r7-pop" style="position: relative"><h2 class="headline-small" style="margin: 0">{{lvTitle}}</h2><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{lvText}}</p><div class="lt-stack" style="display: flex; justify-content: flex-end; gap: 8px; margin: 0 -8px -8px 0"><button type="button" class="r7-btn txt label-large" onClick="{{shut}}">Cancel</button><button type="button" class="r7-btn err label-large" onClick="{{doLeave}}">Leave</button></div></div></div></sc-if><sc-if value="{{dRemove}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center"><button type="button" aria-label="Cancel" class="mm-scrim anim-scrim" onClick="{{shut}}"></button><div role="alertdialog" aria-modal="true" aria-label="Remove {{who.name}}?" class="r7-dlg r7-pop" style="position: relative"><h2 class="headline-small" style="margin: 0">Remove {{who.name}}?</h2><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{who.name}} stops getting new messages and keeps the old ones. The group key changes for everybody else.</p><div class="lt-stack" style="display: flex; justify-content: flex-end; gap: 8px; margin: 0 -8px -8px 0"><button type="button" class="r7-btn txt label-large" onClick="{{shut}}">Cancel</button><button type="button" class="r7-btn err label-large" onClick="{{doRemove}}">Remove</button></div></div></div></sc-if>
+<sc-if value="{{snack}}" hint-placeholder-val="{{ false }}"><div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{padB}}; z-index: 11; min-height: 48px; box-sizing: border-box; padding: 14px 16px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium">{{snack}}</span></div></sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><div class="sys-status" aria-hidden="true" style="z-index: 13"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div><div class="sys-nav" aria-hidden="true" style="z-index: 13"><span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["creator","member","invited","creator-gone","full","nobody-near","muted","scrolled","member-sheet","edit","avatar","add","remove","leave","member-leave"],"default":"creator"},"ts":{"editor":"enum","options":["","a200","ax5"],"default":""},"rm":{"editor":"boolean","default":false},"gname":{"editor":null},"gseed":{"editor":null},"myseed":{"editor":null},"invited":{"editor":null},"only":{"editor":null},"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; this.sT = null; }
+  componentWillUnmount() { clearTimeout(this.sT); }
+  static get P() { return [
+    { id: 'm', name: 'Mariam', code: '#4821', seed: '100500', pkey: 'PEER-0', ver: true, near: true, line: 'Nearby' },
+    { id: 's', name: 'Sam', code: '#0377', seed: '002f0d', pkey: 'PEER-5', ver: true, near: true, line: 'Via 2 hops' },
+    { id: 'a', name: 'Ana', code: '#7750', seed: '', pkey: '0A5E', ver: true, near: true, line: 'Nearby' },
+    { id: 'n', name: 'Nino', code: '#5512', seed: '200003', pkey: 'PEER-3', ver: false, near: true, line: 'Nearby' },
+    { id: 'l', name: 'Levan', code: '#1290', seed: '004a0a', pkey: 'PEER-2', ver: true, near: false, line: 'Seen 13:05' },
+    { id: 'g', name: 'Giorgi', code: '#6634', seed: '', pkey: '7E1C', ver: true, near: false, line: 'Seen yesterday' },
+    { id: 't', name: 'Tamar', code: '#9043', seed: '101a02', pkey: '33B0', ver: false, near: false, line: 'Seen Monday' }
+  ]; }
+  say(t) { clearTimeout(this.sT); this.setState({ snack: t, ov: '' }); this.sT = setTimeout(() => this.setState({ snack: '' }), 4000); }
+  renderVals() {
+    const S = this.state, st = this.props.state ?? 'creator';
+    const theme = this.props.theme ?? 'light', ios = (this.props.platform ?? 'android') === 'ios';
+    const boss = ['member', 'member-leave', 'creator-gone'].indexOf(st) < 0;
+    const gone = st === 'creator-gone', full = st === 'full', away = st === 'nobody-near';
+    const nav = (k, x) => { if (this.props.onNav) this.props.onNav(k, x); };
+    const startOv = { 'member-sheet': 'who', 'leave': 'leave', 'member-leave': 'leave', 'remove': 'remove', 'edit': 'edit', 'avatar': 'avatar', 'add': 'add' }[st] || '';
+    const ov = S.ov ?? startOv;
+    const it = ios ? 47 : 24, ib = ios ? 34 : 24;
+    let ppl = this.props.only ? Component.P.slice(0, 0) : Component.P.filter((p) => (S.out || []).indexOf(p.id) < 0);
+    if (gone) ppl = ppl.filter((p) => p.id !== 'm');
+    if (away) ppl = ppl.map((p) => p.near ? Object.assign({}, p, { near: false, line: 'Seen 14:10' }) : p);
+    const say = (p) => p.name + ', number ' + p.code.slice(1).split('').join(' ') + (p.ver ? ', verified' : '') + '. ' + p.line + (p.role ? '. ' + p.role : '');
+    const mk = (p) => { const x = Object.assign({}, p, { role: !boss && !gone && p.id === 'm' ? 'Creator' : '' }); x.aria = say(x); x.open = () => this.setState({ ov: 'who', who: x }); return x; };
+    const list = ppl.map(mk);
+    const near = list.filter((p) => p.near), far = list.filter((p) => !p.near);
+    const base = this.props.invited || (st === 'invited' ? [{ id: 'd', name: 'Dato', code: '#2208', seed: '', pkey: '5D11', ver: false, near: true }, { id: 'e', name: 'Eka', code: '#3171', seed: '', pkey: '91CE', ver: true, near: false }] : []);
+    const inv = base.concat(S.inv || []).filter((p) => (S.out || []).indexOf(p.id) < 0).map((p) => { const x = Object.assign({}, p, { role: '', line: p.near ? 'No answer yet' : 'Not reached yet', wait: true }); x.aria = say(x) + '. Invited'; x.open = () => this.setState({ ov: 'who', who: x }); return x; });
+    const n = full ? 50 : 1 + list.length;
+    const canAdd = boss && !full;
+    const who = S.who || mk(Component.P[1]);
+    const gname = S.name ?? (this.props.gname ?? 'Camp B'), gseed = S.seed ?? (this.props.gseed ?? '');
+    const muted = S.muted ?? st === 'muted';
+    const sc = S.sc ?? st === 'scrolled';
+    const open = (o) => () => this.setState({ ov: o, en: gname, es: gseed });
+    const shut = () => this.setState({ ov: '' });
+    const sheet = (on) => 'r7-sheet' + (on ? ' on' : '');
+    const E = 'var(--error)', O = 'var(--on-surface)';
+    const secs = [];
+    if (near.length) secs.push({ title: 'In this area · ' + (full ? 12 : near.length), people: near });
+    if (far.length) secs.push({ title: 'Out of range · ' + (full ? 37 : far.length), people: far });
+    const tiles = [
+      { icon: muted ? 'notifications_off' : 'notifications', label: muted ? 'Unmute' : 'Mute', aria: muted ? 'Unmute the group' : 'Mute the group', tap: () => this.setState({ muted: !muted }) },
+      { icon: 'search', label: 'Search', aria: 'Search in the chat', tap: () => nav('search') }
+    ];
+    if (canAdd) tiles.push({ icon: 'person_add', label: 'Add', aria: 'Add people', tap: open('add') });
+    return {
+      theme, platform: ios ? 'ios' : 'android', ts: this.props.ts || undefined, rm: !!this.props.rm, root: 'r7' + (this.props.rm ? ' rm' : ''), yes: true, android: !ios,
+      insetT: it + 'px', padT: (it + 56 + 8) + 'px', padB: (ib + 16) + 'px', padS: (ib + 12) + 'px', padN: ib, oy: ov ? 'hidden' : 'auto', shift: st === 'scrolled' && S.sc === undefined ? '-250px' : '0px',
+      gname, gseed, sub: n + (n === 1 ? ' member' : ' members') + (list.length ? ' · ' + (full ? 12 : near.length || 'nobody') + ' in this area' : ''),
+      avLabel: boss ? 'Group avatar. Change' : 'Group avatar', avCur: boss ? 'pointer' : 'default', tapAv: boss ? open('avatar') : () => {},
+      tiles, banner: gone || full, bIcon: gone ? 'info' : 'group', bTitle: gone ? 'The creator left' : 'The group is full',
+      bText: gone ? 'Mariam created this group and left. Everybody can still write, but nobody can be added or removed.' : '50 people is the most. Remove somebody to add another person.',
+      hasInv: inv.length > 0, inv, invN: inv.length, canAdd, add: open('add'),
+      memTitle: n + (n === 1 ? ' member' : ' members'),
+      you: [Object.assign({ name: 'Ruslan', code: '#5930', seed: this.props.myseed ?? '', pkey: '3F2A9C1E77B0D45A0E8C21F7B9A36D0C', ver: false, near: false, line: 'You', role: boss ? 'Creator' : '' }, { aria: 'You, Ruslan' + (boss ? ', creator' : ''), open: () => nav('me') })],
+      secs, leave: open('leave'), back: () => nav('back'), boss, member: !boss, edit: open('edit'),
+      pillO: sc ? '1' : '0', pillCls: '', scrolled: (e) => { const x = e.target.scrollTop > 130; if (x !== !!this.state.sc) this.setState({ sc: x }); },
+      scrimCls: 'r7-scrim' + (['who', 'add', 'edit', 'avatar'].indexOf(ov) >= 0 ? ' on' : ''), shut,
+      who, memCls: sheet(ov === 'who'),
+      memActs: (who.wait ? [] : [{ icon: 'chat', label: 'Message privately', c: O, tap: () => nav('chat', who) }]).concat([{ icon: 'person', label: 'View profile', c: O, tap: () => nav('profile', who) }], boss ? [{ icon: 'person_remove', label: who.wait ? 'Cancel invitation' : 'Remove from group', c: E, tap: who.wait ? () => { this.setState({ out: (S.out || []).concat(who.id) }); this.say('Invitation cancelled'); } : open('remove') }] : []),
+      addCls: sheet(ov === 'add'), addOn: ov === 'add', nAll: n + inv.length, skip: list.concat(inv).map((p) => p.id), sheetH: 844 - it - 8,
+      addNav: (k, x) => { if (k === 'invited') { this.setState({ inv: (S.inv || []).concat(x) }); this.say(x.length === 1 ? 'Invitation sent to ' + x[0].name : x.length + ' invitations sent'); } else shut(); },
+      edCls: sheet(ov === 'edit' || ov === 'avatar'), edForm: ov === 'edit', edAv: ov === 'avatar', ename: S.en ?? gname, eseed: S.es ?? gseed, toAv: () => this.setState({ ov: 'avatar', from: 'edit' }),
+      typeN: (e) => { let o = '', b = 0; for (const c of e.target.value) { const k = c.codePointAt(0); b += k < 128 ? 1 : k < 2048 ? 2 : k < 65536 ? 3 : 4; if (b > 48) break; o += c; } this.setState({ en: o }); },
+      saveEd: () => { const nm = (S.en ?? gname).trim(); if (!nm) return; this.setState({ name: nm, seed: S.es ?? gseed }); nav('renamed', { name: nm, seed: S.es ?? gseed }); this.say('Group changed'); },
+      pickH: 844 - it - 8 - 24,
+      avNav: (k) => { const sv = k.indexOf('gav-save:') === 0; if (S.from === 'edit') this.setState(sv ? { es: k.slice(9), ov: 'edit', from: '' } : { ov: 'edit', from: '' }); else if (sv) { this.setState({ seed: k.slice(9) }); nav('renamed', { name: gname, seed: k.slice(9) }); this.say('Avatar changed'); } else shut(); },
+      dLeave: ov === 'leave', dRemove: ov === 'remove', lvTitle: 'Leave ' + gname + '?',
+      lvText: boss ? 'You created this group. After you leave, nobody can add or remove people any more. The others can still write here.' : gone ? 'You stop getting messages from this group. You cannot come back, because nobody can add people any more.' : 'You stop getting messages from this group. To come back, Mariam has to invite you again.',
+      doLeave: () => { shut(); nav('left'); }, doRemove: () => { this.setState({ out: (S.out || []).concat(who.id) }); this.say(who.name + ' removed. New key sent'); },
+      snack: S.snack || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

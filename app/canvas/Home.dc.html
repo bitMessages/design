@@ -51,11 +51,11 @@ body{margin:0}
 <sc-if value="{{showSearch}}" hint-placeholder-val="{{ true }}">
 <div class="{{hzTop}}" aria-hidden="true" style="height: {{hzTopH}}; z-index: 2"></div>
 <div style="position: relative; z-index: 3; height: 64px; flex: none; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" class="emphasized-title-large" style="flex-grow: 1; min-width: 0; white-space: nowrap; color: var(--on-surface)">bitMessages</span>
 <button type="button" class="n6-chip n6-glass" aria-label="{{net.aria}}" onClick="{{goNet}}">
 <span class="m3e-icon i20" aria-hidden="true" style="color: {{net.chipIconColor}}">{{net.leadIcon}}</span>
 <span class="label-large lt-hide-ax5" aria-hidden="true" style="color: {{net.textColor}}">{{net.text}}</span>
 </button>
-<span style="flex-grow: 1"></span>
 </div>
 </sc-if>
 
@@ -129,9 +129,6 @@ body{margin:0}
 <sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}">
 <span class="m3e-icon i20" style="color: var(--on-surface-variant)">group</span>
 </sc-if>
-<sc-if value="{{r.aiChip}}" hint-placeholder-val="{{ false }}">
-<span class="label-small" style="flex: none; padding: 0 6px; min-height: 20px; display: inline-flex; align-items: center; border-radius: var(--corner-small); background: var(--tertiary-container); color: var(--on-tertiary-container)">AI</span>
-</sc-if>
 <sc-if value="{{r.muted}}" hint-placeholder-val="{{ false }}">
 <span class="m3e-icon i20" style="color: var(--on-surface-variant)">notifications_off</span>
 </sc-if>
@@ -176,8 +173,8 @@ body{margin:0}
 <sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
 <div class="{{hzBot}}" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
 <sc-if value="{{kbOn}}" hint-placeholder-val="{{ false }}"><div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 4">Keyboard</div></sc-if>
-<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
-<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="352px,64px"></dc-import>
+<div style="position: absolute; left: 16px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="358px,64px"></dc-import>
 </div>
 </sc-if>
 <sc-if value="{{bottomSpacer}}" hint-placeholder-val="{{ false }}"><div style="height: {{insetBottom}}; flex: none"></div></sc-if>
@@ -238,7 +235,7 @@ class Component extends DCLogic {
         rowBg: (sel || cur === o.name) ? 'var(--secondary-container)' : 'var(--surface)', current: cur === o.name ? 'true' : undefined,
         name: o.name, initials: o.initials, group: !!o.group, time: o.time, preview: o.preview, mine,
         avBg: o.idBg ? 'var(--' + o.idBg + '-container)' : 'var(--id-' + o.id + '-container)', avFg: o.idBg ? 'var(--on-' + o.idBg + '-container)' : 'var(--on-id-' + o.id + '-container)',
-        iconOn: !!o.icon, avIcon: o.icon || '', aiChip: !!o.ai,
+        iconOn: !!o.icon, avIcon: o.icon || '',
         reachable: o.reach !== 'oor' && o.reach !== 'local', stIcon: st ? st[0] : '', stColor: st ? st[1] : '',
         unread: (unread && cur !== o.name) ? String(unread) : '', muted: !!o.muted,
         // Muted: unread count stays, in a neutral badge; no notification.
@@ -248,7 +245,7 @@ class Component extends DCLogic {
         prevColor: unread ? 'var(--on-surface)' : V,
         timeClass: unread ? 'emphasized-label-medium' : 'label-medium',
         timeColor: unread ? 'var(--on-surface)' : V,
-        aria: o.name + (o.group ? ', group' : '') + (o.ai ? ', AI assistant' : '') + (o.muted ? ', muted' : '') + '. ' + re[1] + '. ' + (st ? 'You: ' : '') + o.preview + (st ? ', ' + st[2] : '') + '. ' + o.time + (unread ? '. ' + unread + ' unread' : '')
+        aria: o.name + (o.group ? ', group' : '') + (o.muted ? ', muted' : '') + '. ' + re[1] + '. ' + (st ? 'You: ' : '') + o.preview + (st ? ', ' + st[2] : '') + '. ' + o.time + (unread ? '. ' + unread + ' unread' : '')
       };
     };
     const off = state === 'no-peers' || state === 'error';
@@ -278,20 +275,18 @@ class Component extends DCLogic {
     if (mode === 'archived') sections = [sec('', [row({ name: 'Market square', initials: 'MS', id: 7, group: true, reach: 'oor', time: 'Sat', preview: 'Giorgi: Closing in 10 minutes' }), row({ name: 'Dato', initials: 'D', id: 6, muted: true, reach: 'oor', time: 'Thu', preview: 'Ok, see you next week', unread: 1 })])];
     // Search in place (page 6, Dec 12): the field is open in the tab bar with "sa"; this list shows the matches.
     if (mode === 'search') sections = [sec('Chats', [row({ name: 'Sam K.', initials: 'S', id: 5, reach: 'hops', time: '14:20', preview: 'Battery at 40%. I stay near the tent.', unread: 2 })]), sec('Messages', [row({ name: 'Hike crew', initials: 'HC', id: 1, group: true, reach: 'nearby', time: '12:40', preview: 'Salome: I will bring the stove' }), row({ name: 'Camp B', initials: 'CB', id: 6, group: true, reach: 'nearby', time: 'Sun', preview: 'Sandro: Same place as yesterday' })])];
-    // Pass 9: chats that live only on this phone. Saved messages first (like Telegram), then the assistant contact.
+    // Pass 9: chats that live only on this phone. Saved messages first (like Telegram).
     if (mode === 'on-phone') {
-      const AIM = ios ? 'Apple Intelligence' : 'Gemini Nano';
       const local = [
-        row({ name: 'Saved messages', initials: '', icon: 'bookmark', idBg: 'primary', reach: 'local', time: '14:32', preview: 'Buy 8 AA batteries before Friday' }),
-        row({ name: 'Assistant', initials: '', icon: 'neurology', idBg: 'tertiary', ai: true, reach: 'local', time: '14:31', preview: AIM + ': Keep it closed if you can. Clean around it…' })
+        row({ name: 'Saved messages', initials: '', icon: 'bookmark', idBg: 'primary', reach: 'local', time: '14:32', preview: 'Buy 8 AA batteries before Friday' })
       ];
       sections = [sec('On this phone', local), sec('Pinned', pinned), sec('Private', priv), sec('Local groups', groups)];
     }
     if (mode === 'deleted') sections = sections.map((x) => Object.assign({}, x, { rows: x.rows.filter((r) => !r.delSel) }));
     const nets = {
-      normal: { leadIcon: 'radar', text: '12 in area', radios: true, aria: '12 peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
-      empty: { leadIcon: 'radar', text: '3 in area', radios: true, aria: '3 peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
-      'no-peers': { leadIcon: 'radar', text: 'No peers', radios: true, aria: 'No peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
+      normal: { leadIcon: 'radar', text: '12', radios: true, aria: '12 peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
+      empty: { leadIcon: 'radar', text: '3', radios: true, aria: '3 peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
+      'no-peers': { leadIcon: 'radar', text: '0', radios: true, aria: 'No peers in this area. Bluetooth mesh and fast transfer on. Open network details' },
       error: { leadIcon: 'bluetooth_disabled', text: 'Bluetooth off', radios: false, aria: 'Bluetooth is off. Open network details' }
     };
     const nums = { normal: '12', empty: '3', 'no-peers': '0', error: '' };
@@ -302,7 +297,7 @@ class Component extends DCLogic {
     const barGone = mode === 'scrolled';
     const srch = mode === 'search';
     const kbH = ios ? 336 : 300;
-    const navH = barGone ? insetB : insetB + 8 + 64;
+    const navH = barGone ? insetB : insetB + 8 + 64 + 56;
     const snack = state === 'no-peers' || mode === 'deleted';
     const liveN = state === 'empty' ? 3 : 12;
     return {
@@ -327,7 +322,7 @@ class Component extends DCLogic {
       onSearch: (e) => { if (e === 'open') nav('search')(); if (e === 'close') nav('search-close')(); },
       barSearch: srch ? 'open' : 'button', barQ: srch ? 'sa' : '', kbOn: srch, kbH: kbH + 'px', srchTop: srch,
       hzTop: 'n6-hz n6-hz-t', hzTopH: ((ios ? 47 : 24) + 64 + 24) + 'px',
-      hzBot: 'n6-hz n6-hz-b', hzBotH: (barGone ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 40)) + 'px',
+      hzBot: 'n6-hz n6-hz-b', hzBotH: (barGone ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 56 + 32)) + 'px',
       barBottom: (srch ? kbH + 8 : insetB + 8) + 'px', barY: barGone ? 'calc(100% + 48px)' : '0px', barHidden: String(barGone),
       android: !ios, insetTop: ios ? '47px' : '24px', insetBottom: ios ? '34px' : '24px',
       snackBottom: (navH + 16) + 'px',

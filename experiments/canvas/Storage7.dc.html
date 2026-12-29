@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storage</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" data-ts="{{ts}}" class="{{root}}" style="width: 390px; height: 844px; background: var(--surface-container)">
+<div class="r7-scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: {{padT}} 16px {{padDock}}"><div style="display: flex; flex-direction: column; gap: 16px; transform: translateY({{shift}})">
+<sc-if value="{{big}}" hint-placeholder-val="{{ false }}"><h1 class="headline-small" style="margin: 0; padding: 0 16px">Storage</h1></sc-if>
+<sc-if value="{{low}}" hint-placeholder-val="{{ false }}"><div role="note" style="padding: 16px; border-radius: 20px; background: var(--error-container); color: var(--on-error-container); display: flex; gap: 12px"><span class="m3e-icon i24" aria-hidden="true">sd_card_alert</span><span class="r7-tx"><span class="title-small">Only 180 MB are free</span><span class="body-medium">Photos, voice messages and files wait until 200 MB are free. bitMessages itself uses {{total}}, so look at other apps too.</span></span></div></sc-if>
+<section aria-label="{{sumAria}}" style="padding: 8px 16px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column"><span class="emphasized-display-small display-small">{{total}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{free}}</span></div><div class="r7-seg" aria-hidden="true" style="height: 24px"><sc-for list="{{seg}}" as="g" hint-placeholder-count="5"><span style="flex: {{g.n}} 1 0; background: {{g.c}}"></span></sc-for></div></section>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="body-large" style="margin: 0; padding: 0 16px; color: var(--on-surface-variant)">No photos, voice messages or files on this phone. What you send and get shows up here.</p></sc-if>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 class="r7-h title-small">{{kTitle}}</h2><div class="r7-grp">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="4"><button type="button" class="r7-row" role="checkbox" aria-checked="{{k.chk}}" aria-label="{{k.aria}}" onClick="{{k.tap}}" style="min-height: 56px"><span class="{{k.cb}}" aria-hidden="true"><span class="m3e-icon i16">check</span></span><span class="r7-tx" aria-hidden="true"><span class="r7-nl"><span class="r7-dot" style="background: {{k.c}}"></span><span class="body-large">{{k.label}}</span></span><sc-if value="{{k.sub}}" hint-placeholder-val="{{ false }}"><span class="r7-ln body-medium">{{k.sub}}</span></sc-if></span><span class="r7-val body-medium" aria-hidden="true">{{k.size}}</span></button></sc-for>
+<div style="padding: 8px 16px; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 16px"><span style="width: 20px; flex: none"></span><span class="r7-tx"><span class="r7-nl"><span class="r7-dot" style="background: {{textC}}"></span><span class="body-large">Text and keys</span></span><span class="r7-ln body-medium">Goes only with the chat itself</span></span><span class="r7-val body-medium">2.1 MB</span></div>
+</div></section>
+<sc-if value="{{hasChats}}" hint-placeholder-val="{{ true }}"><section style="display: flex; flex-direction: column; gap: 8px"><h2 class="r7-h title-small">Largest chats</h2><div class="r7-grp"><sc-for list="{{chats}}" as="p" hint-placeholder-count="4"><button type="button" class="r7-row" aria-label="{{p.aria}}" onClick="{{p.tap}}"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" group="{{p.group}}" letter="{{p.name}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span><span class="r7-tx" aria-hidden="true"><span class="body-large">{{p.name}}</span><span class="r7-ln body-medium">{{p.line}}</span></span><span class="r7-val body-medium" aria-hidden="true">{{p.size}}</span></button></sc-for></div></section></sc-if>
+</div></div>
+<div class="n6-hz n6-hz-t" aria-hidden="true" style="height: {{padT}}; opacity: {{hz}}"></div>
+<div class="fb-bar" style="top: {{insetT}}"><button type="button" class="r7-fl" aria-label="Back" onClick="{{back}}"><span class="m3e-icon i24" aria-hidden="true">arrow_back</span></button><span class="headline-small lt-trunc" style="padding-left: 8px">{{title}}</span></div>
+<sc-if value="{{hasBtn}}" hint-placeholder-val="{{ true }}"><div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{padDock}}; background: linear-gradient(to top, var(--surface-container) 60%, color-mix(in srgb, var(--surface-container) 0%, transparent))"></div><div style="position: absolute; left: 16px; right: 16px; bottom: {{padB}}; z-index: 5; display: flex"><button type="button" class="r7-btn label-large" aria-disabled="{{off}}" onClick="{{askAll}}" style="flex: 1 1 0; min-height: 56px">{{btn}}</button></div></sc-if>
+<sc-if value="{{ask}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center"><button type="button" aria-label="Cancel" class="mm-scrim anim-scrim" onClick="{{shut}}"></button><div role="alertdialog" aria-modal="true" aria-label="{{aTitle}}" class="r7-dlg r7-pop" style="position: relative"><h2 class="headline-small" style="margin: 0">{{aTitle}}</h2><p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{aText}}</p><div class="lt-stack" style="display: flex; justify-content: flex-end; gap: 8px; margin: 0 -8px -8px 0"><button type="button" class="r7-btn txt label-large" onClick="{{shut}}">Cancel</button><button type="button" class="r7-btn err label-large" onClick="{{clear}}">{{aBtn}}</button></div></div></div></sc-if><sc-if value="{{snack}}" hint-placeholder-val="{{ false }}"><div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{snB}}; z-index: 11; min-height: 48px; box-sizing: border-box; padding: 14px 16px; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium">{{snack}}</span></div></sc-if><sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><div class="sys-status" aria-hidden="true" style="z-index: 13; color: {{sysC}}"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div><div class="sys-nav" aria-hidden="true" style="z-index: 13; color: {{sysC}}"><span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["rest","chats","confirm","confirm-saved","cleared","empty","low"],"default":"rest"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"ts":{"editor":"enum","options":["","a200","ax5"],"default":""},"rm":{"editor":"boolean","default":false},"onNav":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = {}; this.sT = null; }
+  componentWillUnmount() { clearTimeout(this.sT); }
+  renderVals() {
+    const S = this.state, st = this.props.state || 'rest', big = !!this.props.ts;
+    const theme = this.props.theme ?? 'light', ios = (this.props.platform ?? 'android') === 'ios';
+    const nav = (k, x) => { if (this.props.onNav) this.props.onNav(k, x); };
+    const it = ios ? 47 : 24, ib = ios ? 34 : 24;
+    const C = { photo: 'var(--primary)', voice: 'color-mix(in srgb, var(--primary) 55%, var(--surface-bright))', file: 'var(--tertiary)', saved: 'color-mix(in srgb, var(--tertiary) 50%, var(--surface-bright))', text: 'var(--outline)' };
+    // Tenths of a megabyte, so that sums stay exact.
+    const N = S.n || (st === 'empty' ? { photo: 0, voice: 0, file: 0, saved: 0 } : st === 'cleared' ? { photo: 0, voice: 0, file: 0, saved: 47 } : { photo: 201, voice: 174, file: 39, saved: 47 });
+    const sel = S.sel || { photo: true, voice: true, file: true, saved: false };
+    const mb = (n) => n ? (n / 10).toFixed(1) + ' MB' : '0 MB';
+    const ks = ['photo', 'voice', 'file', 'saved'], lab = { photo: 'Photos', voice: 'Voice messages', file: 'Files', saved: 'Saved messages' };
+    const have = ks.filter((k) => N[k]), pick = have.filter((k) => sel[k]), sum = pick.reduce((a, k) => a + N[k], 0), total = have.reduce((a, k) => a + N[k], 21);
+    const chatsAll = [['b', 'Camp B', '', 'C4B07E19A2D35F0B', true, 186, '61 photos, 40 voice messages'], ['m', 'Mariam', '100500', 'PEER-0', false, 98, '38 photos, 12 voice messages'], ['h', 'Hike crew', '002e16', 'HIKE', true, 70, '3 files, 22 photos'], ['s', 'Sam', '002f0d', 'PEER-5', false, 41, '17 voice messages']];
+    const full = N.photo === 201 && N.voice === 174 && N.file === 39;
+    const gone = S.gone || [];
+    const one = S.one, ask = S.ask ?? (st === 'confirm' || st === 'confirm-saved');
+    const say = (t) => { clearTimeout(this.sT); this.setState({ snack: t }); this.sT = setTimeout(() => this.setState({ snack: '' }), 4000); };
+    const names = pick.map((k) => lab[k].toLowerCase()), list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0] || '';
+    const withSaved = sel.saved && N.saved || st === 'confirm-saved';
+    const tell = (n) => { const t = ks.filter((k) => n[k]).reduce((a, k) => a + n[k], 21); nav('cleared', { used: mb(t), seg: ks.filter((k) => n[k]).map((k) => ({ n: n[k], c: C[k] })).concat([{ n: 21, c: C.text }]) }); };
+    return {
+      theme, ts: this.props.ts || undefined, android: !ios, sysC: 'inherit', insetT: it + 'px', padT: (it + 64) + 'px', padB: (ib + 24) + 'px', snB: (ib + 16) + 'px', padN: ib, root: 'r7' + (this.props.rm ? ' rm' : ''), big, title: big ? '' : 'Storage', shift: st === 'chats' ? '-190px' : '0px', hz: st === 'chats' ? '1' : '0', padDock: (ib + 24 + 56 + 24) + 'px', snB: (ib + 24 + 56 + 16) + 'px',
+      low: st === 'low' && full, total: mb(total), free: st === 'low' ? 'used, ' + (sum && !full ? '221' : '180') + ' MB free on this phone' : 'used, 21 GB free on this phone', sumAria: 'Storage used: ' + mb(total),
+      seg: have.map((k) => ({ n: N[k], c: C[k] })).concat([{ n: 21, c: C.text }]), none: !have.length, textC: C.text, kTitle: have.length ? 'Choose what to clear' : 'On this phone',
+      kinds: have.map((k) => ({ label: lab[k], sub: k === 'saved' ? 'Photos, voice and files you saved' : '', size: mb(N[k]), c: C[k], chk: String(!!sel[k]), cb: 'r7-cb' + (sel[k] ? ' on' : ''), aria: lab[k] + ', ' + mb(N[k]), tap: () => this.setState({ sel: Object.assign({}, sel, { [k]: !sel[k] }) }) })),
+      hasChats: full && !!chatsAll.filter((c) => gone.indexOf(c[0]) < 0).length, chats: chatsAll.map((c) => ({ name: c[1], seed: c[2], pkey: c[3], group: c[4] || undefined, size: mb(c[5]), line: c[6], aria: c[1] + ', ' + mb(c[5]) + '. ' + c[6], tap: () => nav('chat-media', c[1]) })),
+      hasBtn: !!have.length, off: String(!sum), btn: sum ? 'Clear ' + mb(sum) : 'Choose what to clear', askAll: () => { if (sum) this.setState({ ask: true }); },
+      ask, shut: () => this.setState({ ask: false }), aTitle: 'Clear ' + mb(st === 'confirm-saved' && !S.sel ? 461 : sum) + '?', aBtn: 'Clear',
+      aText: (withSaved ? 'This also removes ' + 'photos, voice and files in Saved messages. ' : '') + 'They go from this phone for good: there is no copy in a cloud. The messages stay and show “Removed from this phone”.',
+      clear: () => { const n = Object.assign({}, N); pick.forEach((k) => { n[k] = 0; }); this.setState({ n, ask: false }); say('Cleared ' + mb(sum)); tell(n); },
+      snack: S.snack ?? (st === 'cleared' ? 'Cleared 41.4 MB' : ''), back: () => nav('back')
+    };
+  }
+}
+</script>
+</body>
+</html>

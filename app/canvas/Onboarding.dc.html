@@ -67,21 +67,6 @@ body{margin:0}
 </div>
 </sc-if>
 
-<sc-if value="{{isAi}}" hint-placeholder-val="{{ false }}">
-<x-import component-from-global-scope="M3E.Card" variant="outlined">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 16px; align-items: center">
-<dc-import name="ProviderMark" provider="{{ai.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import>
-<div style="display: flex; flex-direction: column; gap: 2px"><span class="title-medium">{{ai.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{ai.sub}}</span></div>
-</div>
-<span class="body-medium" style="display: flex; gap: 8px; align-items: flex-start; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">{{ai.noteIcon}}</span>{{ai.note}}</span>
-</div>
-</x-import>
-<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
-<span class="body-medium" style="display: flex; gap: 12px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">chat</span>It is a chat called Assistant. In groups it writes a draft only you see.</span>
-<span class="body-medium" style="display: flex; gap: 12px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">settings</span>Change or turn it off any time in Settings.</span>
-</div>
-</sc-if>
 <sc-if value="{{isIdentity}}" hint-placeholder-val="{{ false }}">
 <h1 class="headline-medium" style="margin: 0">Create your identity</h1>
 <div style="display: flex; align-items: center; gap: 16px">
@@ -137,7 +122,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"myAv":{"editor":"text","default":""},"step":{"editor":"enum","options":["welcome","how","permissions","bt-refused","assistant","assistant-download","identity","identity-error","qr","update-needed"],"default":"welcome"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"myAv":{"editor":"text","default":""},"step":{"editor":"enum","options":["welcome","how","permissions","bt-refused","identity","identity-error","qr","update-needed"],"default":"welcome"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'light';
@@ -150,9 +135,7 @@ class Component extends DCLogic {
       welcome: { icon: 'radar', bg: PC[0], fg: PC[1], title: 'Chat with people near you', body: 'Messages go from phone to phone over Bluetooth and Wi-Fi. There is no internet, no account and no phone number.' },
       how: { icon: 'route', bg: PC[0], fg: PC[1], title: 'How messages travel', body: '' },
       permissions: { icon: 'bluetooth', bg: PC[0], fg: PC[1], title: 'Allow nearby connections', body: 'The app needs these permissions to find phones near you.' },
-      assistant: { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
-      'assistant-download': { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
-      'update-needed': { icon: 'system_update', bg: PC[0], fg: PC[1], title: 'Update BitMessage to open your chats', body: 'Your chats were saved by a newer version of the app. Install the update to open them. Nothing is lost, and nothing was erased.' },
+      'update-needed': { icon: 'system_update', bg: PC[0], fg: PC[1], title: 'Update bitMessages to open your chats', body: 'Your chats were saved by a newer version of the app. Install the update to open them. Nothing is lost, and nothing was erased.' },
       'bt-refused': { icon: 'bluetooth_disabled', bg: 'var(--error-container)', fg: 'var(--on-error-container)', title: 'Bluetooth is needed', body: ios ? 'The app cannot work without Bluetooth. Allow Bluetooth for this app in Settings.' : 'The app cannot work without Nearby devices. Allow it for this app in Settings.' }
     };
     const hero = heroes[step] ? Object.assign({ show: true }, heroes[step]) : { show: false };
@@ -171,22 +154,17 @@ class Component extends DCLogic {
       { icon: 'notifications', name: 'Notifications', need: 'Optional', why: 'Tells you about new messages.' }
     ];
     const err = step === 'identity-error';
-    const steps = { welcome: 1, how: 2, permissions: 3, 'bt-refused': 3, assistant: 4, 'assistant-download': 4, identity: 5, 'identity-error': 5, qr: 5 };
-    const aiStep = step === 'assistant' || step === 'assistant-download';
-    const dl = step === 'assistant-download';
+    const steps = { welcome: 1, how: 2, permissions: 3, 'bt-refused': 3, identity: 4, 'identity-error': 4, qr: 4 };
     const prim = {
       welcome: ['Continue', 'arrow_forward'], how: ['Continue', 'arrow_forward'], permissions: ['Allow', 'check'],
-      'bt-refused': [ios ? 'Open Settings' : 'Open settings', 'settings'], assistant: ['Turn on', 'check'], 'update-needed': [ios ? 'Open the App Store' : 'Open Google Play', 'open_in_new'], 'assistant-download': ['Download 2.58 GB', 'download'], identity: ['Start', ''], 'identity-error': ['Start', ''], qr: ['Start', '']
+      'bt-refused': [ios ? 'Open Settings' : 'Open settings', 'settings'], 'update-needed': [ios ? 'Open the App Store' : 'Open Google Play', 'open_in_new'], identity: ['Start', ''], 'identity-error': ['Start', ''], qr: ['Start', '']
     }[step];
     return {
       theme, yes: true, hero, howRows, perms, goBack: nav('back'), goPrimary: nav('primary'), goSecondary: nav('secondary'), goAvatar: nav('avatar'), goShuffle: nav('av-shuffle'),
       myAv: this.props.myAv ?? '', avLabel: this.props.myAv ? 'Your avatar' : 'Your avatar, made from your identity key', avNote: this.props.myAv ? 'You can change it later in Settings.' : 'Made from your identity key. You can change it any time.',
       android: !ios, insetTop: ios ? '47px' : '24px', bottomPad: ios ? '50px' : '48px',
       showBack: step !== 'welcome' && step !== 'update-needed',
-      stepLabel: steps[step] ? 'Step ' + steps[step] + ' of 5' : '',
-      isAi: aiStep,
-      ai: dl ? { prov: 'gemma', name: 'Gemma 4 E2B', sub: '2.58 GB · fits this phone · Apache-2.0', noteIcon: 'wifi', note: 'This phone has no built-in model. The download starts only when you tap, and only on Wi-Fi.' }
-        : { prov: ios ? 'apple' : 'gemini', name: ios ? 'Apple Intelligence' : 'Gemini Nano', sub: 'Built into this phone · ready', noteIcon: 'download_done', note: 'Nothing to download. It uses the model your phone already has.' },
+      stepLabel: steps[step] ? 'Step ' + steps[step] + ' of 4' : '',
       isHow: step === 'how', isPerm: step === 'permissions',
       isIdentity: step === 'identity' || err, isQr: step === 'qr',
       permNote: ios ? '' : 'On Android 11 and earlier, the app asks for Location. Android needs it to scan for Bluetooth.',
@@ -194,7 +172,7 @@ class Component extends DCLogic {
       field: err
         ? { value: '', invalid: 'true', line: '2px solid var(--error)', labelColor: 'var(--error)', helpColor: 'var(--error)', help: 'Enter a nickname' }
         : { value: 'Ruslan', invalid: 'false', line: '2px solid var(--primary)', labelColor: 'var(--primary)', helpColor: 'var(--on-surface-variant)', help: 'People nearby see this name. It does not need to be unique.' },
-      secondary: step === 'identity' || err ? 'Show my QR code' : aiStep ? 'Not now' : '', secondaryIcon: aiStep ? undefined : 'qr_code',
+      secondary: step === 'identity' || err ? 'Show my QR code' : '', secondaryIcon: 'qr_code',
       primary: prim[0], primaryIcon: prim[1] || undefined
     };
   }

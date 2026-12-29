@@ -64,8 +64,6 @@ body{margin:0}
 <sc-if value="{{s.look}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.look}}" style="z-index: {{Z.look}}"><div class="tl {{F.look}}"><dc-import name="Appearance" theme="{{theme}}" state="{{lookState}}" mode="{{lk.mode}}" pal="{{lk.pal}}" dyn="{{lk.dyn}}" black="{{lk.black}}" msg="{{lk.msg}}" wall="{{lk.wall}}" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
 <sc-if value="{{s.avpick}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.avpick}}" style="z-index: {{Z.avpick}}"><div class="tl {{F.avpick}}"><dc-import name="AvatarPicker" theme="{{theme}}" who="{{avWho}}" seed="{{avSeed}}" pkey="{{avKey}}" nick="{{avNick}}" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
 <sc-if value="{{s.wipe}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.wipe}}" style="z-index: {{Z.wipe}}"><div class="tl {{F.wipe}}"><dc-import name="Wipe" theme="{{theme}}" state="idle" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
-<sc-if value="{{s.aichat}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.aichat}}" style="z-index: {{Z.aichat}}"><div class="tl {{F.aichat}}"><dc-import name="AiChat" theme="{{theme}}" state="{{aiState}}" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
-<sc-if value="{{s.radio}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.radio}}" style="z-index: {{Z.radio}}"><div class="tl {{F.radio}}"><dc-import name="Radio" theme="{{theme}}" state="{{radioState}}" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
 <sc-if value="{{s.pairing}}" hint-placeholder-val="{{ false }}"><div class="tl {{L.pairing}}" style="z-index: {{Z.pairing}}"><div class="tl {{F.pairing}}"><dc-import name="Pairing" theme="{{theme}}" state="{{pairState}}" platform="android" on-nav="{{nav}}" hint-size="390px,844px"></dc-import></div></div></sc-if>
 <sc-if value="{{tr.on}}" hint-placeholder-val="{{ false }}">
 <div data-theme="{{theme}}" class="hero hero-av display-small" style="animation-name: {{tr.av}}; animation-direction: {{tr.dir}}; background: {{tr.bg}}; color: {{tr.fg}}" aria-hidden="true">{{tr.initial}}<sc-if value="{{tr.g}}" hint-placeholder-val="{{ false }}"><dc-import name="Av" seed="{{gAv}}" pkey="C4B07E19A2D35F0B" group="{{tr.g}}" letter="Camp B" size="96" theme="{{theme}}" label="" hint-size="96px,96px"></dc-import></sc-if></div>
@@ -130,11 +128,11 @@ class Component extends DCLogic {
       clearTimeout(this.trT);
       const same = layerOf(to) === layerOf(screen);
       const k = same ? '' : (kind || '');
-      this.setState(Object.assign({ screen: to, from: screen, tr: k, chatOv: '', homeOv: '', groupOv: '', aiOv: '', lookOv: '' }, extra || {}));
+      this.setState(Object.assign({ screen: to, from: screen, tr: k, chatOv: '', homeOv: '', groupOv: '', lookOv: '' }, extra || {}));
       if (k) this.trT = setTimeout(() => this.setState({ tr: '' }), rm ? 160 : 720);
     };
     const snack = (t) => { this.navT = Date.now(); clearTimeout(this.snT); this.setState({ snack: t }); this.snT = setTimeout(() => this.setState({ snack: '' }), 2200); };
-    const lk = Object.assign({ mode: 'system', pal: 'purple', dyn: 'off', black: 'off', msg: 'm', wall: 'plain' }, st.look || {});
+    const lk = Object.assign({ mode: 'system', pal: 'bitmessages', dyn: 'off', black: 'off', msg: 'm', wall: 'plain' }, st.look || {});
     const tab = { chats: 'home', people: 'people', outbox: 'outbox', settings: 'settings' };
     const nav = (k) => {
       this.navT = Date.now();
@@ -167,33 +165,26 @@ class Component extends DCLogic {
       switch (screen) {
         case 'onb:welcome': if (k === 'primary') return go('onb:how'); break;
         case 'onb:how': if (k === 'primary') return go('onb:permissions'); if (k === 'back') return go('onb:welcome'); break;
-        case 'onb:permissions': if (k === 'primary') return go(st.noBuiltin ? 'onb:assistant-download' : 'onb:assistant'); if (k === 'back') return go('onb:how'); break;
-        case 'onb:assistant': case 'onb:assistant-download':
-          if (k === 'primary' || k === 'secondary') { if (k === 'primary') snack(screen === 'onb:assistant' ? 'Assistant turned on' : 'Download starts on Wi-Fi'); return go('onb:identity'); }
-          if (k === 'back') return go('onb:permissions'); break;
-        case 'onb:identity': if (k === 'primary') return go('home', 'fade'); if (k === 'secondary') return go('onb:qr'); if (k === 'back') return go(st.noBuiltin ? 'onb:assistant-download' : 'onb:assistant'); break;
+        case 'onb:permissions': if (k === 'primary') return go('onb:identity'); if (k === 'back') return go('onb:how'); break;
+        case 'onb:identity': if (k === 'primary') return go('home', 'fade'); if (k === 'secondary') return go('onb:qr'); if (k === 'back') return go('onb:permissions'); break;
         case 'onb:qr': if (k === 'primary') return go('home', 'fade'); if (k === 'back') return go('onb:identity'); break;
         case 'home':
           if (k === 'network') return this.setState({ homeOv: 'network' });
           if (k === 'close-net') return this.setState({ homeOv: '' });
           if (k === 'network-settings') return go('settings:network', 'x-fwd');
           if (k === 'chat:Saved messages') return fwd('chat', { chatOv: 'saved-v2' });
-          if (k === 'chat:Assistant') return fwd('aichat');
           if (k.indexOf('chat:') === 0) return fwd('chat');
           if (k.indexOf('group:') === 0) return fwd('group');
           if (k === 'live') return fwd('live');
           break;
         case 'chat':
           if (k === 'back') return back('home');
-          if (k === 'radio') return fwd('radio');
-          if (k === 'profile' && (st.chatOv === 'ai' || st.chatOv === 'saved' || st.chatOv === 'saved-v2')) return snack(st.chatOv === 'ai' ? 'The assistant has no profile. Settings > AI assistant' : 'Saved messages has no profile');
+          if (k === 'profile' && (st.chatOv === 'saved' || st.chatOv === 'saved-v2')) return snack('Saved messages has no profile');
           if (k === 'profile') return go('profile:verified', 'c2p');
           break;
         case 'group': if (k === 'back') return back('home'); if (k === 'members') return go('group-members', 'g2m'); break;
         case 'group-members': if (k === 'back') return go('group', 'm2g'); break;
         case 'live': if (k === 'back') return back('home'); break;
-        case 'radio': if (k === 'back') return back('chat'); break;
-        case 'aichat': if (k === 'back') return back('home'); if (k === 'settings:ai') return fwd('settings:ai', { ret: 'aichat' }); break;
         case 'newchat': case 'newgroup':
           if (k === 'back') return back('home');
           if (k === 'person-chat') return fwd('chat');
@@ -212,8 +203,7 @@ class Component extends DCLogic {
       }
       if (screen.indexOf('settings:') === 0) {
         if (k.indexOf('sub:') === 0) return fwd('settings:' + k.slice(4));
-        if (k === 'back' && screen === 'settings:ai' && st.ret === 'aichat') return go('aichat', 'x-back', { ret: '' });
-        if (k === 'back') { const sp = screen.slice(9); return back(sp === 'aimodel' || sp === 'airead' ? 'settings:ai' : sp === 'mesh' ? 'settings:network' : 'settings'); }
+        if (k === 'back') { const sp = screen.slice(9); return back(sp === 'mesh' ? 'settings:network' : 'settings'); }
         if (k === 'wipe') return fwd('wipe'); if (k === 'person') return fwd('profile:verified', { ret: screen }); }
       if (screen.indexOf('profile:') === 0) {
         const p = screen.slice(8);
@@ -239,7 +229,7 @@ class Component extends DCLogic {
     };
     const trOn = !!st.tr;
     const kind = st.tr || '';
-    const ids = ['onb', 'home', 'chat', 'group', 'members', 'live', 'profile', 'outbox', 'people', 'pmodal', 'settings', 'ssub', 'wipe', 'pairing', 'radio', 'aichat', 'look', 'avpick'];
+    const ids = ['onb', 'home', 'chat', 'group', 'members', 'live', 'profile', 'outbox', 'people', 'pmodal', 'settings', 'ssub', 'wipe', 'pairing', 'look', 'avpick'];
     const cur = layerOf(screen), prev = trOn ? layerOf(st.from || '') : '';
     const s = {}, L = {}, F = {}, Z = {};
     const isHero = ['c2p', 'p2c', 'g2m', 'm2g'].includes(kind);
@@ -266,7 +256,7 @@ class Component extends DCLogic {
       const t0 = Date.now();
       setTimeout(() => { if (!this.navT || this.navT < t0 - 5) snack('Not in prototype'); }, 0);
     };
-    const labels = { aichat: 'Assistant chat', radio: 'Live talk with Sam', home: 'Chats (pass 13)', chat: 'Chat', group: 'Camp B', 'group-members': 'Camp B members', live: 'Live area (pass 13)', outbox: 'Outbox', people: 'People', newchat: 'New chat', newgroup: 'New group', settings: 'Settings', wipe: 'Emergency wipe', pairing: 'Pairing', look: 'Appearance', avpick: 'Choose an avatar (pass 14)' };
+    const labels = { home: 'Chats (pass 13)', chat: 'Chat', group: 'Camp B', 'group-members': 'Camp B members', live: 'Live area (pass 13)', outbox: 'Outbox', people: 'People', newchat: 'New chat', newgroup: 'New group', settings: 'Settings', wipe: 'Emergency wipe', pairing: 'Pairing', look: 'Appearance', avpick: 'Choose an avatar (pass 14)' };
     const lbl = labels[screen] || (screen.indexOf('onb:') === 0 ? 'Onboarding: ' + screen.slice(4) : screen.indexOf('profile:') === 0 ? 'Profile: ' + screen.slice(8) : screen.indexOf('settings:') === 0 ? 'Settings: ' + screen.slice(9) : screen);
     return {
       theme, s, L, F, Z, tr, nav, phoneClick, myAv: st.myAv || '', gAv: st.gAv || '',
@@ -277,8 +267,6 @@ class Component extends DCLogic {
       homeState: st.homeOv && st.homeOv !== 'people-search' && screen === 'home' ? st.homeOv : (away ? 'nobody' : 'normal'),
       chatState: st.chatOv || (away ? 'out-of-range' : 'normal'),
       groupState: st.groupOv || (away ? 'out-of-range' : 'normal'),
-      radioState: away ? 'away' : (st.radioOv || 'ready'),
-      aiState: st.aiOv || 'chat',
       liveState: away ? 'left' : 'normal',
       outboxState: away ? 'no-peers' : 'normal',
       peopleState: st.homeOv === 'people-search' && screen === 'people' ? 'people-search' : (away ? 'people-no-peers' : 'people'),
@@ -303,12 +291,12 @@ class Component extends DCLogic {
       toggleTheme: () => { const t = theme === 'light' ? 'dark' : 'light'; this.setState({ theme: t, look: Object.assign({}, lk, lk.mode === 'system' ? {} : { mode: t }) }); },
       flows: [
         { icon: 'groups', title: 'New: group avatar (pass 14)', hint: 'Starts on Camp B members (in Chats: Camp B, then its name). Tap the edit button on the group avatar. Default from the group id, letter from the group name. Save shows it in Chats and in the group', go: () => go('group-members', 'fade', { away: false }) },
-        { icon: 'badge', title: 'New: avatar in onboarding (pass 14)', hint: 'Step 5: the avatar from your new key. Shuffle changes it, Change opens the picker, Start keeps it', go: () => go('onb:identity', '', { away: false }) },
+        { icon: 'badge', title: 'New: avatar in onboarding (pass 14)', hint: 'Step 4: the avatar from your new key. Shuffle changes it, Change opens the picker, Start keeps it', go: () => go('onb:identity', '', { away: false }) },
         { icon: 'face', title: 'New: choose an avatar (pass 14)', hint: 'Settings: tap your avatar. Shuffle, switch Shapes, Emoji and Letter, pick a colour, Save. Settings shows the new one; Use default goes back to the one from your key', go: () => go('settings', 'fade', { away: false }) },
         { icon: 'new_releases', title: 'New: chats list (pass 13)', hint: 'One list, no sections. Long press the bitMessages title: a 5 s countdown snackbar with Cancel; the phone vibrates each second and locking the screen stops it (nothing is erased). Tap 3 nearby for the network sheet. Rows open their chats', go: () => go('home', 'fade', { away: false }) },
         { icon: 'public', title: 'New: Live area (pass 13)', hint: 'Tap Alex #B71C’s power bank question: react, Reply, Info, Select, Hide. Reply, then Send. Search at the top. Reactions work here as in a private chat', go: () => go('live', 'x-fwd', { away: false }) },
         { icon: 'bookmark', title: 'New: Saved messages (pass 13)', hint: 'Same chat screen as a private chat, with no ticks or profile. Replies to yourself work. Your own markers on messages, as on the Saved board', go: () => go('chat', 'x-fwd', { chatOv: 'saved-v2', away: false }) },
-        { icon: 'person', title: '1 Onboarding', hint: 'Continue, Continue, Allow; step 4 Turn on the assistant; Show my QR code; Start', go: () => go('onb:welcome', '', { away: false, noBuiltin: false }) },
+        { icon: 'person', title: '1 Onboarding', hint: 'Continue, Continue, Allow; Show my QR code; Start', go: () => go('onb:welcome', '', { away: false, noBuiltin: false }) },
         { icon: 'chat', title: '2 Chat, profile, message actions', hint: 'Tap Sam K. (shared axis), the title pill (shared element), long press a message, the menu', go: () => go('home', 'fade') },
         { icon: 'attach_file', title: '3 Attach photos', hint: 'In the chat: attach, select, Send. The bubble rises from the composer', go: () => go('chat', 'x-fwd') },
         { icon: 'group', title: '4 Group and members', hint: 'Chats: tap Camp B, then the title pill', go: () => go('home', 'fade') },
@@ -317,17 +305,8 @@ class Component extends DCLogic {
         { icon: 'settings', title: '7 Settings subpages and wipe', hint: 'Settings: Network (scroll: small title), back; Appearance; Emergency wipe, hold 3 s', go: () => go('settings', 'fade') },
         { icon: 'link_off', title: '8 Leave the area', hint: 'Turns on "Leave the area"; open Outbox', go: () => go('home', 'fade', { away: true }) },
         { icon: 'keyboard_arrow_down', title: '9 Long message, keyboard open', hint: 'Composer grows to 5 lines, then scrolls', go: () => go('chat', '', { chatOv: 'typing-long' }) },
-        { icon: 'neurology', title: '10 Assistant chat', hint: 'Chats: tap Assistant. The title pill switches the model; tune opens Answer settings; long press an answer for tools', go: () => go('aichat', 'x-fwd') },
         { icon: 'bookmark', title: '11 Saved messages', hint: 'Chats: tap Saved messages. The same chat screen as a private chat, without ticks. Forward any message to it: long press, Forward', go: () => go('chat', 'x-fwd', { chatOv: 'saved-v2' }) },
-        { icon: 'alternate_email', title: '12 Assistant in a group', hint: 'Tap Assistant in the list, then Send to group. Menu: Notifications', go: () => go('group', 'x-fwd', { groupOv: 'ai-mention' }) },
-        { icon: 'settings_voice', title: '13 Live talk', hint: 'Chat with Sam: the mic button in the top bar, Start', go: () => go('chat', 'x-fwd', { chatOv: 'radio-offer' }) },
         { icon: 'mood', title: '14 Big emoji, typing, search', hint: 'Big emoji in the chat; the menu has Search in chat', go: () => go('chat', 'x-fwd', { chatOv: 'big-emoji' }) },
-        { icon: 'smart_toy', title: '15 A friend offers a model', hint: 'Sam offers Gemma 4 E2B in the chat', go: () => go('chat', 'x-fwd', { chatOv: 'model-offer' }) },
-        { icon: 'tune', title: '16 AI settings', hint: 'Settings > AI assistant: model, what it can read, wipe; Privacy: Saved messages toggle', go: () => go('settings:ai', 'x-fwd', { ret: '' }) },
-        { icon: 'download', title: '17 Onboarding, phone without a built-in model', hint: 'Step 4 offers Gemma 4 E2B, 2.58 GB', go: () => go('onb:assistant-download', '', { away: false, noBuiltin: true }) },
-        { icon: 'psychology', title: '18 Assistant: think, switch model', hint: 'Think chip on, then tap Thought for 7 s. Title pill: pick Qwen3 4B, or download DeepSeek on Wi-Fi', go: () => go('aichat', 'x-fwd', { aiOv: 'thinking' }) },
-        { icon: 'add_photo_alternate', title: '19 Assistant: ask about a photo', hint: 'Send the attached photo. With Qwen3 4B the photo button says it reads text only and offers Switch', go: () => go('aichat', 'x-fwd', { aiOv: 'photo' }) },
-        { icon: 'auto_awesome', title: '20 Assistant tools in a chat with Sam', hint: 'Long press Sam’s message, Ask the assistant: Translate, Suggest replies, Summarise today. Menu: Summarise today', go: () => go('chat', 'x-fwd') },
         { icon: 'palette', title: '21 Appearance: colour', hint: 'Settings > Appearance: pick Teal or Pink. The whole prototype changes colour. Wallpaper colours greys out the swatches', go: () => go('look', 'x-fwd') },
         { icon: 'contrast', title: '22 Pure black', hint: 'Tap Dark, then turn on Pure black. Open a chat to see it', go: () => go('look', 'x-fwd') },
         { icon: 'format_size', title: '23 Text size in chats', hint: 'Drag the slider to 20. The preview and every chat show bigger message text; bubbles keep their shape', go: () => go('look', 'x-fwd') },

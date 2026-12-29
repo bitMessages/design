@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chats: header and create button, states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="b7" data-theme="light" style="width: 2720px; min-height: 1964px"><div class="b7-row"><div class="b7-cap"><span class="label-large">Rest. bitMessages on top. The plus is its own button beside the search</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7"  hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Pressed: the button shrinks to 90 %</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="pressed" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Open: the sheet covers the tab bar</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="sheet" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Search open: the plus is gone, the field takes the row</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="search" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Search with text: Clear at the end of the field</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="search-text" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Scrolled down: search, plus and tabs leave together</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="scrolled" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div class="b7-cap"><span class="label-large">Dark</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" theme="dark" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark, open</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" theme="dark" state="sheet" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone, open</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" platform="ios" state="sheet" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone, search</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" platform="ios" state="search" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">After Create group: the new chat opens</span><div class="b7-ph" style="height: 846px"><dc-import name="Home7" state="created" hint-size="390px,844px"></dc-import></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":1964}}'>
+class Component extends DCLogic { renderVals() { return { yes: true }; } }
+</script>
+</body>
+</html>

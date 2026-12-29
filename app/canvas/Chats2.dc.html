@@ -135,8 +135,8 @@ body{margin:0}
 </sc-if>
 
 <div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2"></div>
-<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
-<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="352px,64px"></dc-import>
+<div style="position: absolute; left: 16px; bottom: {{barBottom}}; z-index: 5; transform: translateY({{barY}})" aria-hidden="{{barHidden}}">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="chats" mode="idle" badge="{{failedN}}" search="{{barSearch}}" query="{{barQ}}" placeholder="Search chats" on-search="{{onSearch}}" on-select="{{onTabSel}}" hint-size="358px,64px"></dc-import>
 </div>
 
 <sc-if value="{{kbOn}}" hint-placeholder-val="{{ false }}"><div class="fb-kb label-large" aria-hidden="true" style="height: {{kbH}}; z-index: 4">Keyboard</div></sc-if>
@@ -244,14 +244,12 @@ class Component extends DCLogic {
       };
     };
     const liveSub = btOff ? 'Turn on Bluetooth to join' : (nobody ? 'Nobody in this area right now' : '12 in this area · Nino: Water closes at 20:00');
-    const AIM = ios ? 'Apple Intelligence' : 'Gemini Nano';
     const all = [
       { go: 'live', name: 'Live area', icon: 'public', idBg: 'secondary', time: off ? '' : '14:32', preview: liveSub, unread: off ? 0 : 3, muted: true },
       { go: 'chat:Mariam Beridze', name: 'Mariam Beridze', initials: 'M', id: 0, seed: '100500', pkey: 'PEER-0', near: true, pin: true, time: '14:30', st: off ? 'queued' : 'read', preview: 'See you at the north gate at 18:00' },
       { go: 'chat:Saved messages', name: 'Saved messages', icon: 'bookmark', idBg: 'primary', pin: true, time: '14:21', preview: 'Route: north path, the bridge is closed' },
       { go: 'chat:Sam K.', name: 'Sam K.', initials: 'S', id: 5, seed: '002f0d', pkey: 'PEER-5', near: true, sel: true, time: '14:10', preview: 'Battery at 40%. I stay near the tent.', unread: 2 },
       { go: 'group:Camp B', name: 'Camp B', initials: 'CB', id: 6, seed: 'gAv', pkey: 'C4B07E19A2D35F0B', group: true, near: true, sel: true, time: '13:58', preview: 'Ana: Water point moved to the east side', unread: 5 },
-      { go: 'chat:Assistant', name: 'Assistant', icon: 'neurology', idBg: 'tertiary', time: '13:20', preview: AIM + ': Keep it closed if you can. Clean around it…' },
       { go: 'chat:Levan', name: 'Levan', initials: 'L', id: 2, seed: '004a0a', pkey: 'PEER-2', time: '12:40', st: 'failed', preview: 'Did you get the map photo?' },
       { go: 'chat:Nino', name: 'Nino', initials: 'N', id: 3, seed: '200003', pkey: 'PEER-3', near: true, time: '11:02', preview: 'Thanks, got it' },
       { go: 'group:Hike crew', name: 'Hike crew', initials: 'HC', id: 1, seed: '002e16', pkey: 'GROUP-HC', group: true, muted: true, near: true, time: 'Mon', preview: 'Salome: I will bring the stove', unread: 1 },
@@ -263,10 +261,10 @@ class Component extends DCLogic {
     const net = btOff
       ? { icon: 'bluetooth_disabled', iconColor: 'var(--error)', text: 'Bluetooth off', textColor: 'var(--error)', aria: 'Bluetooth is off. Open network details' }
       : (nobody
-        ? { icon: 'radar', iconColor: V, text: 'No one nearby', textColor: 'var(--on-surface)', aria: 'Bluetooth on, nobody nearby. Open network details' }
-        : { icon: 'radar', iconColor: 'var(--primary)', text: '3 nearby', textColor: 'var(--on-surface)', aria: 'Bluetooth on, 3 people nearby. Open network details' });
+        ? { icon: 'radar', iconColor: V, text: '0', textColor: 'var(--on-surface)', aria: 'Bluetooth on, nobody nearby. Open network details' }
+        : { icon: 'radar', iconColor: 'var(--primary)', text: '3', textColor: 'var(--on-surface)', aria: 'Bluetooth on, 3 people nearby. Open network details' });
     const kbH = ios ? 336 : 300;
-    const navH = scrolled ? insetB : insetB + 8 + 64;
+    const navH = scrolled ? insetB : insetB + 8 + 64 + 56;
     const snack = st === 'wipe-cancelled' ? 'Nothing erased' : st === 'wipe-screen-off' ? 'Screen turned off. Nothing erased' : (wipeOn ? '' : this.state.snack);
     const k = (e) => e.key === ' ' || e.key === 'Enter';
     return {
@@ -287,7 +285,7 @@ class Component extends DCLogic {
       snack, snackBottom: (navH + 16) + 'px',
       showFab: !sel && !wipeOn && !srch, fabBottom: (navH + 16 + (snack ? 64 : 0)) + 'px',
       fabItems: [{ icon: 'chat', label: 'New chat', onSelect: go('fab:new-chat') }, { icon: 'group', label: 'New group', onSelect: go('fab:new-group') }, { icon: 'qr_code_scanner', label: 'Scan QR code', onSelect: go('fab:scan') }],
-      hzBotH: (scrolled ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 40)) + 'px',
+      hzBotH: (scrolled ? insetB + 16 : (srch ? kbH + 8 + 64 + 24 : insetB + 8 + 64 + 56 + 32)) + 'px',
       barBottom: (srch ? kbH + 8 : insetB + 8) + 'px', barY: scrolled ? 'calc(100% + 48px)' : '0px', barHidden: String(scrolled),
       failedN: 1, barSearch: srch ? 'open' : 'button', barQ: srch ? 'sa' : '', kbOn: srch, kbH: kbH + 'px',
       onSearch: (e) => { if (e === 'open') go('search')(); if (e === 'close') go('search-close')(); },

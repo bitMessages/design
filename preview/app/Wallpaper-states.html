@@ -149,37 +149,7 @@ body{margin:0}
 .gp-row{all:unset;box-sizing:border-box;width:100%;min-height:56px;padding:8px 16px;display:flex;align-items:center;gap:16px;cursor:pointer}
 .gp-mi{all:unset;box-sizing:border-box;width:100%;height:48px;padding:0 12px;display:flex;align-items:center;gap:12px;cursor:pointer}
 </style>
-<style data-board="AiChat">
-body{margin:0}
-.ac-bub{all:unset;box-sizing:border-box;max-width:300px;padding:8px 12px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
-.ac-bub:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.ac-chip{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:2px 8px;border-radius:var(--corner-full);background:var(--surface-container-highest);color:var(--on-surface-variant)}
-.ac-thought{all:unset;box-sizing:border-box;min-height:40px;padding:6px 8px 6px 10px;display:flex;align-items:center;gap:6px;border-radius:var(--corner-medium);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;align-self:stretch}
-.ac-thought:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.ac-fchip{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--corner-small);border:1px solid var(--outline-variant);background:var(--surface-container-high);color:var(--on-surface-variant);cursor:pointer;position:relative;box-shadow:var(--elevation-level1)}
-.ac-fchip::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
-.ac-fchip[aria-checked="true"]{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
-.ac-fchip[aria-disabled="true"]{cursor:default}
-.ac-fchip:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.ac-row{all:unset;box-sizing:border-box;width:100%;min-height:64px;padding:8px 24px;display:flex;align-items:center;gap:16px;cursor:pointer}
-.ac-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
-.ac-row[aria-disabled="true"]{cursor:default}
-.ac-opt{box-sizing:border-box;width:100%;padding:8px 24px;display:flex;flex-direction:column;gap:8px}
-.ac-lab{display:flex;align-items:center;gap:8px}
-.ac-tone{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);border:1px solid var(--outline-variant);color:var(--on-surface-variant);cursor:pointer;position:relative}
-.ac-tone::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
-.ac-tone:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
-.ac-sign{width:220px;height:150px;box-sizing:border-box;border-radius:var(--corner-large);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center}
-.ac-plank{width:170px;box-sizing:border-box;padding:10px 12px;border-radius:6px;background:#a8743f;color:#fff8ee;font-family:"Roboto Mono",monospace;font-size:13px;line-height:18px;font-weight:500;box-shadow:0 2px 0 #6b4521;display:flex;flex-direction:column;gap:4px}
-.ac-thumb{width:64px;height:64px;flex:none;border-radius:var(--corner-medium);background:linear-gradient(160deg,#5b7a4a,#2f4a2a);display:flex;align-items:center;justify-content:center;position:relative}
-.ac-thumb>span.pl{width:44px;height:22px;border-radius:3px;background:#a8743f}
-.ac-x{position:absolute;right:-6px;top:-6px}
-.ac-sug{all:unset;box-sizing:border-box;min-height:32px;padding:0 12px;display:inline-flex;align-items:center;border-radius:var(--corner-small);background:var(--surface-container-high);border:1px solid var(--outline-variant);color:var(--on-surface);cursor:pointer;box-shadow:var(--elevation-level1)}
-</style>
 <style data-board="Album">
-body{margin:0}
-</style>
-<style data-board="ProviderMark">
 body{margin:0}
 </style>
 <style data-board="MsgMenu">
@@ -206,14 +176,11 @@ body{margin:0}
 <script src="../vendor/react-dom.production.min.js"></script>
 <script src="../vendor/runtime.js"></script>
 <script src="ds/m3e/components/bundle.js"></script>
-<script>DC.assets({"209986ee2c4cb3efba0f07afc9cdb378":"209986ee2c4cb3efba0f07afc9cdb378.png","4bfda1fb0cd54168076216331e5bf3b7":"4bfda1fb0cd54168076216331e5bf3b7.png","5129edea093c41bb3606ef9054ecd33e":"5129edea093c41bb3606ef9054ecd33e.png","c6e272991d388934143c586b3675d77a":"c6e272991d388934143c586b3675d77a.png","d404059cff76ae03b02f509b91131899":"d404059cff76ae03b02f509b91131899.png","ff5b2e3ba430e0b41f3320ad71a34e92":"ff5b2e3ba430e0b41f3320ad71a34e92.png"});</script>
 <script src="boards/Wallpaper-states.js"></script>
 <script src="boards/Appearance.js"></script>
 <script src="boards/Chat.js"></script>
 <script src="boards/Group.js"></script>
-<script src="boards/AiChat.js"></script>
 <script src="boards/Album.js"></script>
-<script src="boards/ProviderMark.js"></script>
 <script src="boards/MsgMenu.js"></script>
 <script src="boards/Attach.js"></script>
 <script src="boards/Av.js"></script>
