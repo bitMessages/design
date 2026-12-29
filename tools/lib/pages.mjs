@@ -133,6 +133,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <p>Every screen, state and spec of the app, drawn live in the browser. Start with the prototype: it opens chats, joins the live area, changes settings and wipes the phone.</p>
 <div class="actions">
 ${first ? `<a class="btn main" href="${first.id}/prototype.html">Open the prototype</a>\n<a class="btn" href="${first.id}/${first.prototype.board}.html">With controls</a>` : ''}
+${groups.slice(1).map((g) => `<a class="btn" href="#${g.id}">${escape(g.title)}</a>`).join('\n')}
 </div>
 </div>
 ${first ? `<div class="device" id="device" data-src="${first.id}/${first.prototype.board}.html"></div>` : ''}
