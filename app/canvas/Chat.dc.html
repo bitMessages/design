@@ -83,7 +83,6 @@ body{margin:0}
 <span class="fb-st-mini"><span class="m3e-icon i16">{{head.reachIcon}}</span></span>
 </span>
 </button>
-<sc-if value="{{radioBtn}}" hint-placeholder-val="{{ false }}"><span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="settings_voice" aria-label="Live talk with {{peer.short}}" aria-haspopup="dialog" on-click="{{openRadio}}"></x-import></span></sc-if>
 <span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="more_vert" aria-label="More options" aria-haspopup="menu" on-click="{{openMenu}}"></x-import></span>
 </div>
 </sc-if>
@@ -93,14 +92,6 @@ body{margin:0}
 <label class="fb-pill" style="cursor: text; padding: 0 12px"><span class="m3e-icon i20" aria-hidden="true" style="color: var(--on-surface-variant)">search</span><input class="sb-in body-large" type="search" value="gate" aria-label="Search messages with {{peer.short}}"><span class="label-large" aria-live="polite" style="flex: none; color: var(--on-surface-variant)">1 of 2</span></label>
 <span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="keyboard_arrow_up" aria-label="Older match"></x-import></span>
 <span class="fb-btn"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="keyboard_arrow_down" aria-label="Newer match"></x-import></span>
-</div>
-</sc-if>
-<sc-if value="{{radioOffer}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="Live talk with {{peer.short}}" class="anim-menu" style="transform-origin: top right; position: absolute; right: 8px; top: {{menuTop}}; z-index: 8; width: 296px; box-sizing: border-box; padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 8px; border-radius: var(--corner-large); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
-<span class="m3e-icon i24" aria-hidden="true" style="color: var(--secondary)">settings_voice</span>
-<h2 class="title-medium" style="margin: 0">Live talk with {{peer.short}}</h2>
-<p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">Hold to talk while {{peer.short}} is nearby. Up to 2 min each time. Nothing is saved.</p>
-<div style="display: flex; justify-content: flex-end; gap: 4px"><x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{closeRadio}}">Not now</x-import><x-import component-from-global-scope="M3E.Button" variant="filled" size="s" icon="settings_voice" on-click="{{startRadio}}">Start</x-import></div>
 </div>
 </sc-if>
 
@@ -203,23 +194,6 @@ body{margin:0}
 <sc-if value="{{m.note}}" hint-placeholder-val="{{ false }}"><span class="label-medium" aria-hidden="true" style="color: var(--on-surface-variant); padding: 0 4px">{{m.note}}</span></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{m.offerOn}}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: {{m.mt}}; align-self: flex-start; width: 300px">
-<x-import component-from-global-scope="M3E.Card" variant="filled" aria-label="{{peer.short}} wants to send Gemma 4 E2B, an AI model, 2.58 GB">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 12px; align-items: center">
-<dc-import name="ProviderMark" provider="gemma" theme="{{theme}}" hint-size="40px,40px"></dc-import>
-<div style="display: flex; flex-direction: column"><span class="title-small">{{peer.short}} wants to send Gemma 4 E2B</span><span class="body-small" style="color: var(--on-surface-variant)">AI model · 2.58 GB · Apache-2.0</span></div>
-</div>
-<span class="body-medium" style="display: flex; gap: 6px; align-items: flex-start; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">wifi_tethering</span>Comes by fast transfer, about 5 min while {{peer.short}} stays close. Needs 3 GB free. It runs only on this phone.</span>
-<div style="display: flex; justify-content: flex-end; gap: 8px">
-<x-import component-from-global-scope="M3E.Button" variant="text" size="s">Decline</x-import>
-<x-import component-from-global-scope="M3E.Button" variant="text" size="s">Accept</x-import>
-</div>
-</div>
-</x-import>
-</div>
-</sc-if>
 <sc-if value="{{m.bubble}}" hint-placeholder-val="{{ true }}">
 <div class="{{m.anim}}" style="position: relative; margin: {{m.mt}} -16px 0; padding: 0 16px; background: {{m.selBg}}; display: flex; flex-direction: column; align-items: {{m.align}}; gap: 4px; transform: translateX({{m.tx}})">
 <sc-if value="{{m.swipe}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: -32px; top: 50%; margin-top: -16px; width: 32px; height: 32px; border-radius: var(--corner-full); background: var(--secondary-container); color: var(--on-secondary-container); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20">reply</span></span></sc-if>
@@ -260,7 +234,6 @@ body{margin:0}
 </sc-if>
 </span>
 </button>
-<sc-if value="{{m.aiOn}}" hint-placeholder-val="{{ false }}"><span class="ch-chip label-medium" aria-hidden="true"><span class="m3e-icon i16">auto_awesome</span>{{m.aiLabel}}</span></sc-if>
 <sc-if value="{{m.rxOn}}" hint-placeholder-val="{{ false }}">
 <div role="group" aria-label="Reactions" style="margin-top: -12px; padding: 0 8px; max-width: 320px; display: flex; flex-wrap: wrap; gap: 4px; position: relative; z-index: 1">
 <sc-for list="{{m.rx}}" as="c" hint-placeholder-count="1">
@@ -420,41 +393,6 @@ body{margin:0}
 </div>
 </div>
 </sc-if>
-<sc-if value="{{tm.show}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="mm-scrim anim-scrim" aria-label="Close assistant tools" onClick="{{closeOv}}" style="z-index: 7"></button>
-<div role="dialog" aria-modal="true" aria-label="Ask the assistant" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1)">
-<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
-<h2 class="headline-small" style="margin: 0; padding: 0 24px 4px">Ask the assistant</h2>
-<p class="body-medium lt-trunc" style="margin: 0; padding: 0 24px 8px; color: var(--on-surface-variant)">“{{tm.quote}}”</p>
-<sc-for list="{{tm.rows}}" as="t" hint-placeholder-count="4">
-<button type="button" class="fw-row" style="min-height: 56px" onClick="{{t.pick}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">{{t.icon}}</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">{{t.label}}</span><span class="body-small" style="color: var(--on-surface-variant)">{{t.sub}}</span></span></button>
-</sc-for>
-<p class="body-small" style="margin: 0; padding: 4px 24px 0; display: flex; gap: 8px; color: var(--on-surface-variant)"><span class="m3e-icon i16" aria-hidden="true">smartphone</span>Runs on this phone with {{aim}}. Sam is not told.</p>
-</div>
-</sc-if>
-<sc-if value="{{sumOn}}" hint-placeholder-val="{{ false }}">
-<button type="button" class="mm-scrim anim-scrim" aria-label="Close summary" onClick="{{closeOv}}" style="z-index: 7"></button>
-<div role="dialog" aria-modal="true" aria-label="Summary of today with Sam" class="anim-sheet" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; box-sizing: border-box; padding: 0 0 {{sheetPad}}; border-radius: 28px 28px 0 0; background: var(--surface-container-low); box-shadow: var(--elevation-level1)">
-<div style="height: 28px; display: flex; align-items: center; justify-content: center" aria-hidden="true"><span style="width: 32px; height: 4px; border-radius: var(--corner-full); background: var(--on-surface-variant); opacity: 0.4"></span></div>
-<h2 class="headline-small" style="margin: 0; padding: 0 24px 4px">Today with Sam</h2>
-<p class="body-medium" style="margin: 0; padding: 0 24px 12px; display: flex; align-items: center; gap: 6px; color: var(--on-surface-variant)"><span class="m3e-icon i16" aria-hidden="true">auto_awesome</span>Summary made on this phone. Can be wrong. Only you see it.</p>
-<ul class="body-large" style="margin: 0; padding: 0 24px 0 44px; display: flex; flex-direction: column; gap: 8px">
-<li>Sam stays near the tent. Battery at 40%.</li>
-<li>You meet at the north gate at 18:00.</li>
-<li>You sent the trail map. Sam should bring the power bank.</li>
-</ul>
-<div style="padding: 16px 16px 0; display: flex; justify-content: flex-end; gap: 8px"><x-import component-from-global-scope="M3E.Button" variant="text" size="s" icon="bookmark" on-click="{{sumSave}}">Save</x-import><x-import component-from-global-scope="M3E.Button" variant="filled" size="s" on-click="{{closeOv}}">Done</x-import></div>
-</div>
-</sc-if>
-<sc-if value="{{sugOn}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Suggested replies, made on this phone" style="position: absolute; left: 8px; right: 8px; bottom: {{sugBottom}}; z-index: 4; display: flex; flex-direction: column; gap: 6px">
-<span class="label-medium" style="display: flex; align-items: center; gap: 4px; padding-left: 4px; color: var(--on-surface-variant)"><span class="m3e-icon i16" aria-hidden="true">auto_awesome</span>Suggested on this phone</span>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{sug}}" as="t" hint-placeholder-count="3"><button type="button" class="label-large" onClick="{{t.pick}}" style="all: unset; box-sizing: border-box; min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: var(--corner-medium); border: 1px solid var(--outline-variant); background: var(--surface-container-high); color: var(--on-surface); cursor: pointer; box-shadow: var(--elevation-level1)">{{t.label}}</button></sc-for>
-<x-import component-from-global-scope="M3E.IconButton" size="s" icon="close" aria-label="Hide suggestions" on-click="{{closeOv}}"></x-import>
-</div>
-</div>
-</sc-if>
 <sc-if value="{{snack.show}}" hint-placeholder-val="{{ false }}">
 <div role="status" class="anim-snack" style="position: absolute; left: 16px; right: 16px; bottom: {{snack.bottom}}; z-index: 6; min-height: 48px; box-sizing: border-box; padding: 14px 16px; display: flex; align-items: center; border-radius: var(--corner-extra-small); background: var(--inverse-surface); color: var(--inverse-on-surface); box-shadow: var(--elevation-level3)"><span class="body-medium">{{snack.text}}</span></div>
 </sc-if>
@@ -501,7 +439,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"heroHidden":{"editor":"boolean","default":false},"pane":{"editor":"boolean","default":false},"paneW":{"editor":"string","default":"390px"},"paneH":{"editor":"string","default":"844px"},"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","msg-menu","swipe-reply","replying","reply-sent","quote-jump","msg-info","menu","attach-full","attach-partial","attach-none","attach-bt","attach-original","sent-album","scrolled","typing","typing-long","media-large","media-large-unknown","album-layouts-a","album-layouts-b","album-tiles","album-queued","album-request","album-request-unknown","album-single","album-tiles-preview","media-transfer","media-cancelled","size-warning","ft-ios-intro","ft-ios-join","ft-ios-transfer","queued-media","queued-media-sending","empty","no-peers","error","out-of-range","reactions","reaction-new","reaction-menu","reaction-pending","reactions-many","reaction-picker","reaction-picker-search","reaction-sheet","unread","scrolled-new","select","forward","forward-photo","copied","delete-confirm","deleted","blocked","muted-menu","mic-hint","limit-near","limit-over","ai","ai-writing","ai-paused","model-offer","big-emoji","peer-typing","search","radio-offer","saved","saved-empty","saved-v2","saved-forward","relay-info","tools-msg","tools-translated","tools-replies","tools-summary"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"heroHidden":{"editor":"boolean","default":false},"pane":{"editor":"boolean","default":false},"paneW":{"editor":"string","default":"390px"},"paneH":{"editor":"string","default":"844px"},"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","msg-menu","swipe-reply","replying","reply-sent","quote-jump","msg-info","menu","attach-full","attach-partial","attach-none","attach-bt","attach-original","sent-album","scrolled","typing","typing-long","media-large","media-large-unknown","album-layouts-a","album-layouts-b","album-tiles","album-queued","album-request","album-request-unknown","album-single","album-tiles-preview","media-transfer","media-cancelled","size-warning","ft-ios-intro","ft-ios-join","ft-ios-transfer","queued-media","queued-media-sending","empty","no-peers","error","out-of-range","reactions","reaction-new","reaction-menu","reaction-pending","reactions-many","reaction-picker","reaction-picker-search","reaction-sheet","unread","scrolled-new","select","forward","forward-photo","copied","delete-confirm","deleted","blocked","muted-menu","mic-hint","limit-near","limit-over","big-emoji","peer-typing","search","saved","saved-empty","saved-v2","saved-forward","relay-info","tools-msg","tools-translated","tools-replies","tools-summary"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'light';
@@ -509,10 +447,8 @@ class Component extends DCLogic {
     const ovS = (this.state && this.state.ov) || '';
     const state = ovS || (this.props.state ?? 'normal');
     const V = 'var(--on-surface-variant)';
-    // Pass 9: the assistant is a contact, Saved messages is a local chat with yourself.
-    const isAi = state === 'ai' || state.indexOf('ai-') === 0;
+    // Saved messages is a local chat with yourself.
     const isSaved = state === 'saved' || state === 'saved-empty' || state === 'saved-v2';
-    const AIM = ios ? 'Apple Intelligence' : 'Gemini Nano';
     const nav = (k) => () => { if (this.props.onNav) this.props.onNav(k); };
 
     const OC = 'var(--on-primary-container)';
@@ -569,7 +505,7 @@ class Component extends DCLogic {
       if (o.areq) return { mt: o.mt || '0px', areq: true, albumOn: false, req: false, sys: false, bubble: false };
       if (o.req) return { mt: o.mt || '0px', req: true, albumOn: false, areq: false, sys: false, bubble: false };
       if (o.sys) return { mt: o.mt || '0px', sys: true, bubble: false, icon: o.icon, text: o.text };
-      if (o.dots) return { mt: o.mt || '0px', dotsOn: true, bubble: false, note: o.note || '', aria: (o.who || 'Sam') + (o.who === 'Assistant' ? ' is writing an answer' : ' is typing') };
+      if (o.dots) return { mt: o.mt || '0px', dotsOn: true, bubble: false, note: o.note || '', aria: (o.who || 'Sam') + ' is typing' };
       if (o.offer) return { mt: o.mt || '0px', offerOn: true, bubble: false };
       if (o.big) {
         const bo = o.dir === 'out'; const bst = bo ? ST[o.st] : null; const n = o.big.length;
@@ -589,7 +525,7 @@ class Component extends DCLogic {
         ctx: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ ov: 'msg-menu', mm: o }); },
         tap: () => { if (this.lpDone) { this.lpDone = false; return; } if (this.props.onNav) this.props.onNav('hint:Long press a message for actions'); },
         text: o.text || '', file: o.file || '', size: o.size || '', time: o.time,
-        trOn: !!o.tr, tr: o.tr || '', fwdOn: !!o.fwd, fwdFrom: o.fwd || '', voiceOn: !!o.voice, voice: o.voice || '', aiOn: !!o.ai, aiLabel: o.ai ? 'AI answer · ' + AIM : '',
+        trOn: !!o.tr, tr: o.tr || '', fwdOn: !!o.fwd, fwdFrom: o.fwd || '', voiceOn: !!o.voice, voice: o.voice || '',
         align: out ? 'flex-end' : 'flex-start',
         bg: out ? 'var(--primary-container)' : 'var(--surface-container-high)',
         fg: out ? OC : 'var(--on-surface)',
@@ -598,7 +534,7 @@ class Component extends DCLogic {
         stIcon: st ? st[0] : '', stColor: st ? st[1] : '',
         note: o.note || '', noteColor: o.noteColor || V, retry: !!o.retry,
         progress: o.progress || 0, progressLabel: o.progressLabel || '', cancel: !!o.cancel,
-        aria: (o.sel ? 'Selected. ' : '') + (out ? 'You' : (o.who || 'Sam')) + ': ' + (o.fwd ? 'Forwarded from ' + o.fwd + '. ' : '') + (o.voice ? 'Voice message, ' + o.voice + '. ' : '') + (o.file ? 'File ' + o.file + ', ' + o.size + '. ' : '') + (o.text || '') + (o.tr ? '. Translated on this phone: ' + o.tr : '') + '. ' + o.time + (o.ai ? '. AI answer, can be wrong' : '') + (st ? '. ' + (o.note && o.st === 'read' ? o.note : st[2]) : '') + (rx.length ? '. Reactions: ' + rx.map((c) => c.aria.split('.')[0]).join(', ') : '')
+        aria: (o.sel ? 'Selected. ' : '') + (out ? 'You' : (o.who || 'Sam')) + ': ' + (o.fwd ? 'Forwarded from ' + o.fwd + '. ' : '') + (o.voice ? 'Voice message, ' + o.voice + '. ' : '') + (o.file ? 'File ' + o.file + ', ' + o.size + '. ' : '') + (o.text || '') + (o.tr ? '. Translated on this phone: ' + o.tr : '') + '. ' + o.time + (st ? '. ' + (o.note && o.st === 'read' ? o.note : st[2]) : '') + (rx.length ? '. Reactions: ' + rx.map((c) => c.aria.split('.')[0]).join(', ') : '')
       };
     };
     const base = [
@@ -689,15 +625,7 @@ class Component extends DCLogic {
     if (ls === 'deleted') list = [base[0], base[1], more[0], more[2]];
     if (ls === 'blocked') list = base.concat([{ sys: true, icon: 'block', text: 'You blocked Sam at 14:30' }]);
     if (ls === 'limit-near' || ls === 'limit-over') list = base.concat(more.slice(0, 2));
-    // Pass 9 lists: assistant, big emoji, typing, search, live talk, Saved messages.
-    const aiNote = { sys: true, icon: 'smartphone', text: 'Runs only on this phone. Answers can be wrong.' };
-    const aiQ = { dir: 'out', text: 'What goes in a first aid kit for 4 people on a 3-day hike?', time: '14:20' };
-    const aiA = { dir: 'in', who: 'Assistant', ai: true, text: 'Bandages and gauze, tape, antiseptic wipes, blister plasters, pain relief, tweezers, gloves and an emergency blanket. Add your own medicines and check the dates.', time: '14:20' };
-    const aiQ2 = { dir: 'out', text: 'How do I treat a blister on the trail?', time: '14:31' };
-    const aiA2 = { dir: 'in', who: 'Assistant', ai: true, text: 'Keep it closed if you can. Clean around it, cover it with a blister plaster and change wet socks.', time: '14:31' };
-    if (ls === 'ai') list = [aiNote, aiQ, aiA, aiQ2, aiA2];
-    if (ls === 'ai-writing') list = [aiNote, aiQ, aiA, aiQ2, { dots: true, who: 'Assistant', note: 'Writing on this phone…' }];
-    if (ls === 'ai-paused') list = [aiNote, aiQ, aiA, aiQ2, { sys: true, icon: 'device_thermostat', text: 'Paused at 14:31. The phone is too warm.' }];
+    // Pass 9 lists: big emoji, typing, search, Saved messages.
     if (ls === 'model-offer') list = base.concat([{ offer: true }]);
     if (ls === 'big-emoji') list = [
       { dir: 'in', text: 'Made it to the lake', time: '14:02' },
@@ -708,7 +636,6 @@ class Component extends DCLogic {
     ];
     if (ls === 'peer-typing') list = base.concat(more, [{ dots: true }]);
     if (ls === 'search') list = base.concat([more[0], Object.assign({}, more[1], { hl: true }), more[2]], fresh);
-    if (ls === 'radio-offer') list = base.concat(more);
     if (ls === 'saved') list = [
       { sys: true, icon: 'smartphone', text: 'Only on this phone. Nothing here is sent.' },
       { dir: 'out', text: 'Ask Levan for the gate code at camp B', time: '09:12' },
@@ -727,9 +654,6 @@ class Component extends DCLogic {
       { dir: 'out', text: 'Buy 8 AA batteries before Friday', time: '14:32', mine: ['\u{1F4CC}'] }
     ];
     if (ls === 'saved-forward' || ls === 'relay-info') list = base.concat(more);
-    // Pass 10: assistant tools in a chat with a person. They run on this phone; the other person is not told.
-    if (['tools-msg', 'tools-replies', 'tools-summary'].includes(ls)) list = base.slice();
-    if (ls === 'tools-translated') list = [base[0], base[1], Object.assign({}, base[2], { tr: 'Заряд 40%. Я остаюсь у палатки.' })];
     // Grouping pass: consecutive bubbles from one side join (2 dp), others 8 dp apart.
     for (let i = 0; i < list.length; i++) {
       const o = list[i]; const p = list[i - 1];
@@ -767,18 +691,17 @@ class Component extends DCLogic {
       'no-peers': ['link_off', 'Out of range', false, '', ''],
       error: ['route', 'Via 2 hops', true, 'bluetooth', 'Bluetooth mesh'],
       'out-of-range': ['link_off', 'Out of range', false, '', ''],
-      ai: ['smartphone', AIM + ' · on this phone', false, '', ''], 'ai-writing': ['smartphone', AIM + ' · on this phone', false, '', ''], 'ai-paused': ['device_thermostat', 'Paused · phone too warm', false, '', ''],
       'model-offer': ['radar', 'Nearby', true, 'wifi_tethering', 'Fast transfer'], 'big-emoji': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'],
       'relay-info': ['route', 'Via 2 hops', true, 'bluetooth', 'Bluetooth mesh'],
-      'peer-typing': ['edit', 'typing…', true, 'bluetooth', 'Bluetooth mesh'], 'radio-offer': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'],
+      'peer-typing': ['edit', 'typing…', true, 'bluetooth', 'Bluetooth mesh'],
       'tools-msg': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'], 'tools-translated': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'], 'tools-replies': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'], 'tools-summary': ['radar', 'Nearby', true, 'bluetooth', 'Bluetooth mesh'],
       saved: ['smartphone', 'Only on this phone', false, '', ''], 'saved-empty': ['smartphone', 'Only on this phone', false, '', ''], 'saved-v2': ['smartphone', 'Only on this phone', false, '', '']
     };
     const h = heads[state] || (state === 'reaction-pending' ? heads['out-of-range'] : heads.normal);
     const limit = state === 'limit-near' || state === 'limit-over';
-    const stopOn = state === 'ai-writing';
+    const stopOn = false;
     const searchOn = state === 'search';
-    const typing = state === 'typing' || state === 'typing-long' || state === 'replying' || limit || state === 'ai' || state === 'ai-paused';
+    const typing = state === 'typing' || state === 'typing-long' || state === 'replying' || limit;
     const kb = state === 'typing-long' || limit;
     const navInset = ios ? 34 : 24;
     const kbH = ios ? 336 : 300;
@@ -793,12 +716,11 @@ class Component extends DCLogic {
     const peer = unknown
       ? { name: 'Giorgi', short: 'Giorgi', initial: 'G', bg: 'var(--id-7-container)', fg: 'var(--on-id-7-container)', trusted: false, unknown: true }
       : { name: 'Sam K.', short: 'Sam', initial: 'S', bg: 'var(--id-5-container)', fg: 'var(--on-id-5-container)', trusted: true, unknown: false };
-    if (isAi) Object.assign(peer, { name: 'Assistant', short: 'the assistant', initial: '', iconOn: true, icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', trusted: false, unknown: false });
     if (isSaved) Object.assign(peer, { name: 'Saved messages', short: 'you', initial: '', iconOn: true, icon: 'bookmark', bg: 'var(--primary-container)', fg: 'var(--on-primary-container)', trusted: false, unknown: false });
     return {
-      searchOn, stopOn, radioBtn: !isAi && !isSaved && !['blocked', 'no-peers', 'out-of-range'].includes(state), radioOffer: state === 'radio-offer',
-      attachBtn: !isAi, noAttach: isAi,
-      fieldLabel: isAi ? 'Question for the assistant' : isSaved ? 'Note to yourself' : 'Message to Sam',
+      searchOn, stopOn,
+      attachBtn: true, noAttach: false,
+      fieldLabel: isSaved ? 'Note to yourself' : 'Message to Sam',
       micLabel: isSaved ? 'Record a voice note' : 'Voice messages. Not available yet',
       emptyI: state === 'saved-empty' ? 'bookmark' : 'lock', emptyT: state === 'saved-empty' ? 'Saved messages' : 'No messages yet',
       emptyB: state === 'saved-empty' ? 'Forward messages here or write notes to yourself. They stay only on this phone and are never sent.' : 'Messages with Sam are end-to-end encrypted. Sam is nearby now.',
@@ -807,7 +729,7 @@ class Component extends DCLogic {
       infoQuote: state === 'relay-info' ? '“Meet at the north gate at 18:00”' : '"Yes, at the east side near the water point"', menuOn: state === 'menu', replyOn: state === 'replying',
       attachOn: state.indexOf('attach-') === 0, attachMode: state === 'attach-partial' ? 'partial' : state === 'attach-none' ? 'none' : (state === 'attach-warn' || state === 'attach-bt') ? 'bt' : state === 'attach-original' ? 'orig' : 'full',
       btOnly: state === 'attach-warn' || state === 'attach-bt' || !h[2] || h[3] === 'bluetooth', sheetPad: ios ? '50px' : '48px', menuTop: ((ios ? 47 : 24) + 64) + 'px',
-      mmData: (() => { const o = (this.state && this.state.mm) || (state === 'reaction-menu' ? Object.assign({}, base[2], { mine: 5 }) : base[2]); const m = mineOf(o); return { noAi: isAi || isSaved, ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined, out: o.dir === 'out', text: o.text || (o.file ? o.file : 'Photo'), time: o.time, top: 200, mine: m }; })(),
+      mmData: (() => { const o = (this.state && this.state.mm) || (state === 'reaction-menu' ? Object.assign({}, base[2], { mine: 5 }) : base[2]); const m = mineOf(o); return { ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined, out: o.dir === 'out', text: o.text || (o.file ? o.file : 'Photo'), time: o.time, top: 200, mine: m }; })(),
       mmPick: (k) => {
         if (k === 'close' || k === 'reply' || k === 'info') if (this.props.onNav) this.props.onNav('local');
         if (k === 'close') return this.setState({ ov: rpBack });
@@ -818,7 +740,6 @@ class Component extends DCLogic {
         if (k === 'more') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'reaction-picker', rs: target }); }
         if (k === 'copy') { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'copied' }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ ov: '' }), 2400); return; }
         if (k === 'forward') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'forward' }); }
-        if (k === 'assist') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'tools-msg' }); }
         if (k === 'delete') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'delete-confirm', delN: 1 }); }
         this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('np');
       },
@@ -834,14 +755,10 @@ class Component extends DCLogic {
       jumpQuote: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'quote-jump' }); clearTimeout(this.qT); this.qT = setTimeout(() => this.setState({ ov: 'reply-sent' }), 1200); },
       sendTap: () => { if (state === 'replying') { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'reply-sent' }); } else if (this.props.onNav) this.props.onNav('np'); },
       // Search in chat is local only (pass 9). Mute is a boolean flag, no duration.
-      chatMenu: [['person', 'View profile', 'profile'], ['search', 'Search in chat', 'search'], ['auto_awesome', 'Summarise today', 'summary'], [muted ? 'notifications_active' : 'notifications_off', muted ? 'Unmute' : 'Mute', 'mute'], ['delete_sweep', 'Clear history on this phone', 'np', true], ['block', 'Block', 'np']].map((x) => ({ icon: x[0], label: x[1], color: x[3] ? 'var(--error)' : 'var(--on-surface)', pick: () => {
+      chatMenu: [['person', 'View profile', 'profile'], ['search', 'Search in chat', 'search'], [muted ? 'notifications_active' : 'notifications_off', muted ? 'Unmute' : 'Mute', 'mute'], ['delete_sweep', 'Clear history on this phone', 'np', true], ['block', 'Block', 'np']].map((x) => ({ icon: x[0], label: x[1], color: x[3] ? 'var(--error)' : 'var(--on-surface)', pick: () => {
         if (x[2] === 'search') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'search' }); }
-        if (x[2] === 'summary') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: 'tools-summary' }); }
         if (x[2] === 'mute') { if (this.props.onNav) this.props.onNav('local'); return this.setState({ ov: '', muted: !muted }); }
         this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav(x[2]); } })),
-      aim: AIM, sumOn: state === 'tools-summary', sugOn: state === 'tools-replies', sugBottom: (compBottom + compH + 8) + 'px',
-      sumSave: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('hint:Saved to Saved messages'); },
-      sug: ['OK, I come to the tent', 'Is 40% enough until 18:00?', 'I have a spare power bank'].map((t) => ({ label: t, pick: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'typing', sugDraft: t }); } })),
       tm: { show: state === 'tools-msg', quote: 'Battery at 40%. I stay near the tent.', rows: [
         ['translate', 'Translate to Russian', 'Shows under the message', 'tools-translated'], ['lightbulb', 'Explain', 'Words, places or numbers in it', 'np'],
         ['quick_phrases', 'Suggest replies', 'Three short answers to pick from', 'tools-replies'], ['summarize', 'Summarise today', 'The whole chat in 3 lines', 'tools-summary']
@@ -856,7 +773,7 @@ class Component extends DCLogic {
       micTap: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'mic-hint' }); clearTimeout(this.tipT); this.tipT = setTimeout(() => this.setState({ ov: '' }), 2000); },
       micOff: !isSaved, micTip: state === 'mic-hint', tipBottom: (compBottom + compH + 4) + 'px',
       blocked: state === 'blocked', notBlocked: state !== 'blocked',
-      counter, sendOff: state === 'limit-over' || isAi, sendLabel: state === 'limit-over' ? 'Send message. Too long to send' : 'Send message',
+      counter, sendOff: state === 'limit-over', sendLabel: state === 'limit-over' ? 'Send message. Too long to send' : 'Send message',
       snack: { show: state === 'deleted' || (state === 'copied' && ios), bottom: snackBottom, text: state === 'deleted' ? ((this.state && this.state.delN === 1) ? 'Message deleted on this phone' : '2 messages deleted on this phone') : 'Copied' },
       clip: state === 'copied' && !ios,
       del: (() => { const one = this.state && this.state.delN === 1; return { show: state === 'delete-confirm', title: one ? 'Delete this message on this phone?' : 'Delete 2 messages on this phone?', body: (one ? 'It stays on Sam’s phone.' : 'They stay on Sam’s phone.') + ' You cannot undo this.' }; })(),
@@ -901,14 +818,14 @@ class Component extends DCLogic {
       infoRows: state === 'relay-info' ? [{ icon: 'check', label: 'Sent', value: 'Today 14:07' }, { icon: 'done_all', label: 'Delivered', value: 'Today 14:09' }, { icon: 'route', label: 'Path', value: '2 hops' }, { icon: 'hub', label: 'Passed on by', value: '1 phone' }, { icon: 'bluetooth', label: 'Transport', value: 'Bluetooth mesh' }] : [{ icon: 'check', label: 'Sent', value: 'Today 14:03' }, { icon: 'done_all', label: 'Delivered', value: 'Today 14:03' }, { icon: 'visibility', label: 'Read', value: 'Today 14:04' }, { icon: 'bluetooth', label: 'Transport', value: 'Bluetooth mesh' }, { icon: 'route', label: 'Path', value: 'Via 2 hops' }],
       theme, peer, heroOp: this.props.heroHidden ? '0' : '1',
       bannerPad: ((ios ? 47 : 24) + 72) + 'px 16px 0',
-      listPad: (state === 'no-peers' ? 16 : ((ios ? 47 : 24) + 72)) + 'px 16px ' + (compBottom + compH + 8) + 'px', goBack: searchOn ? () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: '' }); } : nav('back'), openRadio: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'radio-offer' }); }, closeRadio: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: this.props.state === 'radio-offer' ? 'normal' : '' }); }, startRadio: () => { this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('radio'); }, goProfile: nav('profile'),
+      listPad: (state === 'no-peers' ? 16 : ((ios ? 47 : 24) + 72)) + 'px 16px ' + (compBottom + compH + 8) + 'px', goBack: searchOn ? () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: '' }); } : nav('back'), goProfile: nav('profile'),
       notPane: !this.props.pane, rootW: this.props.paneW || '390px', rootH: this.props.paneH || '844px',
       android: !ios, insetTop: ios ? '47px' : '24px',
       composerBottom: compBottom + 'px', rows: kb ? 5 : 1, keyboard: kb, kbH: kbH + 'px',
       scrollBtn: state === 'scrolled' || state === 'scrolled-new', scrollBtnBottom: (compBottom + 72) + 'px',
       head: { reachIcon: h[0], reach: h[1], radios: h[2], transportIcon: h[3],
-        aria: isAi ? 'Assistant. ' + h[1] + '. Open assistant settings' : isSaved ? 'Saved messages. Only on this phone' : (unknown ? 'Giorgi. ' : 'Sam K., verified, favorite. ') + (muted ? 'Muted. ' : '') + h[1] + (h[4] ? '. ' + h[4] : '') + '. End-to-end encrypted. Open profile' },
-      banner: state === 'ai-paused' ? { show: true, icon: 'device_thermostat', title: 'Answers paused', body: 'The phone is too warm. The assistant goes on when it cools down. Messages to people still work.' } : { show: state === 'no-peers', icon: 'radar', title: 'No peers nearby', body: ios ? 'New messages wait in the Outbox. Delivery is slower when the app is closed.' : 'New messages wait in the Outbox. Battery optimization can stop delivery in the background.' },
+        aria: isSaved ? 'Saved messages. Only on this phone' : (unknown ? 'Giorgi. ' : 'Sam K., verified, favorite. ') + (muted ? 'Muted. ' : '') + h[1] + (h[4] ? '. ' + h[4] : '') + '. End-to-end encrypted. Open profile' },
+      banner: { show: state === 'no-peers', icon: 'radar', title: 'No peers nearby', body: ios ? 'New messages wait in the Outbox. Delivery is slower when the app is closed.' : 'New messages wait in the Outbox. Battery optimization can stop delivery in the background.' },
       empty: state === 'empty' || state === 'saved-empty',
       showDay: state !== 'empty' && state !== 'saved-empty',
       msgs: list.map(msg),
@@ -917,8 +834,8 @@ class Component extends DCLogic {
       ftIntro: state === 'ft-ios-intro', ftJoin: state === 'ft-ios-join',
       ftNext: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'ft-ios-join' }); },
       ftJoinTap: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'ft-ios-transfer' }); },
-      draft: (state === 'typing' && this.state && this.state.sugDraft) ? this.state.sugDraft : limit ? 'Route for tomorrow, so everyone has it offline.\n1. Leave the camp at 07:00 by the north gate. Fill water at the east point first.\n2. Follow the river path to the old bridge. The bridge is closed, so cross at the ford 300 m upstream.\n3. Climb to the saddle and wait for the last person before the ridge.\n4. Lunch at the shelter. If the weather turns, we come back the same way.' : state === 'replying' ? 'I bring the power bank' : state === 'typing-long' ? 'On my way. I am at the east side near the water point.\nI have the power bank and two torches.\nNino comes with me.\nWe take the north path because the bridge is closed.\nIf you leave first, wait at the gate.\nCall the group if you see Ana.' : (typing ? 'On my way, 10 minutes' : ''),
-      placeholder: isAi ? 'Ask the assistant' : isSaved ? 'Note to yourself' : state === 'out-of-range' || state === 'no-peers' ? 'Message (goes to Outbox)' : 'Message'
+      draft: limit ? 'Route for tomorrow, so everyone has it offline.\n1. Leave the camp at 07:00 by the north gate. Fill water at the east point first.\n2. Follow the river path to the old bridge. The bridge is closed, so cross at the ford 300 m upstream.\n3. Climb to the saddle and wait for the last person before the ridge.\n4. Lunch at the shelter. If the weather turns, we come back the same way.' : state === 'replying' ? 'I bring the power bank' : state === 'typing-long' ? 'On my way. I am at the east side near the water point.\nI have the power bank and two torches.\nNino comes with me.\nWe take the north path because the bridge is closed.\nIf you leave first, wait at the gate.\nCall the group if you see Ana.' : (typing ? 'On my way, 10 minutes' : ''),
+      placeholder: isSaved ? 'Note to yourself' : state === 'out-of-range' || state === 'no-peers' ? 'Message (goes to Outbox)' : 'Message'
     };
   }
 }

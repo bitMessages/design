@@ -93,7 +93,6 @@ body{margin:0}
 </span>
 </sc-if>
 <div class="body-large ch-txt" style="max-width: 288px; box-sizing: border-box; padding: 8px 12px; border-radius: {{m.radius}}; background: var(--surface-container-high)">{{m.text}}</div>
-<sc-if value="{{m.aiLabel}}" hint-placeholder-val="{{ false }}"><span class="label-medium" aria-hidden="true" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)"><span class="m3e-icon i16">auto_awesome</span>{{m.aiLabel}}</span></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{m.albumOn}}" hint-placeholder-val="{{ false }}">
@@ -113,24 +112,11 @@ body{margin:0}
 <span style="align-self: flex-end; display: flex; align-items: center; gap: 4px" aria-hidden="true"><span class="label-small">{{m.time}}</span><span class="m3e-icon i20">{{m.stIcon}}</span></span>
 </div>
 <sc-if value="{{m.note}}" hint-placeholder-val="{{ false }}"><span class="body-small" style="align-self: flex-end; margin-top: -8px; color: var(--on-surface-variant)" aria-hidden="true">{{m.note}}</span></sc-if>
-<sc-if value="{{m.aiLabel}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-end; margin-top: -8px"><span class="label-medium" aria-hidden="true" style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant)"><span class="m3e-icon i16">auto_awesome</span>{{m.aiLabel}}</span></span></sc-if>
 </sc-if>
 </sc-for>
-<sc-if value="{{aiDraft}}" hint-placeholder-val="{{ false }}">
-<div role="region" aria-label="Assistant draft. Only you see it" class="anim-msg-new" style="box-sizing: border-box; padding: 12px 16px 8px; border-radius: var(--corner-large); background: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; flex-direction: column; gap: 8px">
-<span class="label-large" style="display: flex; align-items: center; gap: 6px"><span class="m3e-icon i20" aria-hidden="true">neurology</span>Assistant · draft only you see</span>
-<span class="body-large">At about 2000 m water boils near 93 °C. Boil it for at least 3 minutes to be safe.</span>
-<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px">
-<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{closeOv}}">Discard</x-import>
-<x-import component-from-global-scope="M3E.Button" variant="text" size="s">Edit</x-import>
-<x-import component-from-global-scope="M3E.Button" variant="tonal" size="s" icon="send" on-click="{{sendAi}}">Send to group</x-import>
-</div>
-</div>
-</sc-if>
 </div>
 <sc-if value="{{mention}}" hint-placeholder-val="{{ false }}">
 <div role="listbox" aria-label="Mention" class="anim-menu" style="transform-origin: bottom left; position: absolute; left: 8px; right: 8px; bottom: {{mentionBottom}}; z-index: 4; padding: 8px 0; border-radius: var(--corner-large); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
-<button type="button" role="option" aria-selected="true" class="gp-mi" onClick="{{pickAi}}" style="min-height: 56px; background: var(--secondary-container); color: var(--on-secondary-container)"><span class="label-large" aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; align-items: center; justify-content: center"><span class="m3e-icon i20" data-fill="">neurology</span></span><span style="display: flex; flex-direction: column"><span class="body-large">Assistant</span><span class="body-small">On your phone · writes a draft only you see</span></span></button>
 <button type="button" role="option" aria-selected="false" class="gp-mi" style="min-height: 56px"><span class="label-large" aria-hidden="true" style="width: 32px; height: 32px; flex: none; border-radius: var(--corner-full); background: var(--id-1-container); color: var(--on-id-1-container); display: flex; align-items: center; justify-content: center">A</span><span style="display: flex; flex-direction: column"><span class="body-large">Ana</span><span class="body-small" style="color: var(--on-surface-variant)">Nearby</span></span></button>
 </div>
 </sc-if>
@@ -141,7 +127,6 @@ body{margin:0}
 <h2 id="gn-h" class="headline-small" style="margin: 0; padding: 0 24px 8px">Notifications for Camp B</h2>
 <label style="min-height: 72px; box-sizing: border-box; padding: 8px 24px; display: flex; align-items: center; gap: 16px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">notifications_off</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">Mute group</span><span class="body-medium" style="color: var(--on-surface-variant)">No sound for new messages</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Mute group"></x-import></label>
 <label style="min-height: 72px; box-sizing: border-box; padding: 8px 24px; display: flex; align-items: center; gap: 16px"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">alternate_email</span><span style="flex-grow: 1; display: flex; flex-direction: column"><span class="body-large">Notify me when mentioned</span><span class="body-medium" style="color: var(--on-surface-variant)">Even while the group is muted</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Notify me when mentioned, even while muted"></x-import></label>
-<p class="body-small" style="margin: 0; padding: 8px 24px 0; display: flex; gap: 8px; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">neurology</span>When you mention the assistant here, its answer comes to you first as a draft. Nothing goes to the group until you send it.</p>
 </div>
 </sc-if>
 <div class="fb-bar fb-bottom" style="top: auto; bottom: {{composerBottom}}; align-items: flex-end">
@@ -242,7 +227,7 @@ body{margin:0}
 <sc-if value="{{mmOn}}" hint-placeholder-val="{{ false }}"><dc-import name="MsgMenu" data="{{mmData}}" on-pick="{{mmPick}}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"heroHidden":{"editor":"boolean","default":false},"gAv":{"editor":"text","default":""},"myAv":{"editor":"text","default":""},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","album","msg-menu","menu","members","most-away","out-of-range","empty","history","muted-menu","rename","member-sheet","remove-member","leave","ai-mention","ai-draft","ai-sent","notify"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"heroHidden":{"editor":"boolean","default":false},"gAv":{"editor":"text","default":""},"myAv":{"editor":"text","default":""},"onNav":{"editor":null,"tsType":"(k: string) => void"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["normal","album","msg-menu","menu","members","most-away","out-of-range","empty","history","muted-menu","rename","member-sheet","remove-member","leave","notify"],"default":"normal"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'light';
@@ -264,12 +249,6 @@ class Component extends DCLogic {
     if (state === 'most-away') msgs = base.concat([sys('link_off', 'Giorgi and 4 others went out of range'), out('Fire moved to 19:30', '14:42', 'queued', 'Delivered to 1 of 7')]);
     if (state === 'out-of-range') msgs = base.concat([sys('link_off', 'You left the area at 14:40'), out('I am back at 18:00', '14:45', 'queued', 'Waiting for 7 members'), out('Keep a seat at the fire', '14:46', 'queued', 'Waiting for 7 members')]);
     if (state === 'empty') msgs = [];
-    // Pass 9: the assistant in a group. It answers on an @mention, as a draft only you see.
-    const aiAsk = out('@Assistant how long do we boil water at 2000 m?', '14:31', 'delivered');
-    if (state === 'ai-mention') msgs = base;
-    if (state === 'ai-draft') msgs = base.concat([Object.assign({}, aiAsk, { note: 'Only you see the answer until you send it' })]);
-    if (state === 'ai-sent') msgs = base.concat([aiAsk, Object.assign(out('At about 2000 m water boils near 93 °C. Boil it for at least 3 minutes to be safe.', '14:32', 'delivered'), { aiLabel: 'AI answer · you checked and sent it' }),
-      Object.assign(inn('Giorgi', 7, '14:34', 'Mine says the same. Filters still help with taste.'), { aiLabel: 'AI answer from Giorgi’s phone' })]);
     if (state === 'notify') msgs = base;
     const done = (ids) => ids.map((id) => ({ state: 'done', id }));
     if (state === 'album') msgs = [
@@ -322,9 +301,9 @@ class Component extends DCLogic {
       dlgOk: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: state === 'leave' ? '' : 'members' }); if (state === 'leave' && this.props.onNav) this.props.onNav('back'); },
       sheet: state === 'member-sheet', sheetPad: ios ? '50px' : '48px',
       dlg: dlgs[state] || { show: false }, micOff: true, yes: true,
-      aiDraft: state === 'ai-draft', mention: state === 'ai-mention', notifySheet: state === 'notify',
-      draftText: state === 'ai-mention' ? '@As' : '', mentionBottom: ((ios ? 34 : 24) + 64 + 8) + 'px',
-      pickAi: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'ai-draft' }); }, sendAi: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'ai-sent' }); }, openNotify: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'notify' }); },
+      mention: false, notifySheet: state === 'notify',
+      draftText: '', mentionBottom: ((ios ? 34 : 24) + 64 + 8) + 'px',
+      openNotify: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'notify' }); },
       openMenu: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: 'menu' }); }, closeOv: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ ov: '' }); },
       pickMembers: () => { this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('members'); },
       pickNp: () => { this.setState({ ov: '' }); if (this.props.onNav) this.props.onNav('np'); },

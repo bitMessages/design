@@ -68,13 +68,14 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <div class="device" id="device" data-src="app/Proto.html"></div>
 </div></header>
 <div class="bar"><div class="wrap">
-<nav aria-label="Pages"><a href="#app-proto">Prototype</a><a href="#app-core">Core screens</a><a href="#app-p2">Pass 2</a><a href="#app-p3">Pass 3</a><a href="#app-p4">Pass 4</a><a href="#app-p5">Pass 5</a><a href="#app-a11y">Accessibility</a><a href="#app-comp">Screen components</a><a href="#app-spec">Specs</a><a href="#app-p6">Pass 6</a><a href="#app-p7">Pass 7</a><a href="#app-p13">Pass 13</a><a href="#app-p14">Pass 14</a></nav>
+<nav aria-label="Pages"><a class="first" href="#app">App</a><a href="#app-proto">Prototype</a><a href="#app-core">Core screens</a><a href="#app-p2">Pass 2</a><a href="#app-p3">Pass 3</a><a href="#app-p4">Pass 4</a><a href="#app-p5">Pass 5</a><a href="#app-a11y">Accessibility</a><a href="#app-comp">Screen components</a><a href="#app-spec">Specs</a><a href="#app-p6">Pass 6</a><a href="#app-p7">Pass 7</a><a href="#app-p13">Pass 13</a><a href="#app-p14">Pass 14</a><a class="first" href="#experiments">Experiments</a><a href="#experiments-ai">Assistant (local AI)</a><a href="#experiments-lib">Library and radio</a><a href="#experiments-comp">Screen components</a></nav>
 <input id="find" type="search" placeholder="Search" aria-label="Find a board">
 </div></div>
 <main class="wrap">
 <div class="canvas" id="app">
+<h2>App</h2>
 <section id="app-proto">
-<h2>Prototype</h2>
+<h3>Prototype</h3>
 <p class="count">4 boards</p>
 <ul>
 <li class="card" data-find="clickable prototype – main flows">
@@ -104,8 +105,8 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-core">
-<h2>Core screens</h2>
-<p class="count">13 boards</p>
+<h3>Core screens</h3>
+<p class="count">9 boards</p>
 <ul>
 <li class="card" data-find="c2 home – all states, swipe and select">
 <a href="app/Main.html">
@@ -137,46 +138,22 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <span class="name">C11 Emergency wipe – fast entry points</span>
 <span class="meta">1280 × 760</span>
 </a></li>
-<li class="card" data-find="c14 assistant – chats and groups (pass 9, from page 7)">
-<a href="app/Assistant-states.html">
-<span class="thumb" data-src="app/Assistant-states.html" data-w="4040" data-h="2036"></span>
-<span class="name">C14 Assistant – chats and groups (pass 9, from page 7)</span>
-<span class="meta">4040 × 2036</span>
-</a></li>
-<li class="card" data-find="c15 assistant – settings, models and onboarding (pass 9)">
-<a href="app/Assistant-settings.html">
-<span class="thumb" data-src="app/Assistant-settings.html" data-w="3600" data-h="2036"></span>
-<span class="name">C15 Assistant – settings, models and onboarding (pass 9)</span>
-<span class="meta">3600 × 2036</span>
-</a></li>
 <li class="card" data-find="c16 saved messages – like telegram, only on this phone (pass 9)">
 <a href="app/Saved-states.html">
 <span class="thumb" data-src="app/Saved-states.html" data-w="1840" data-h="2036"></span>
 <span class="name">C16 Saved messages – like Telegram, only on this phone (pass 9)</span>
 <span class="meta">1840 × 2036</span>
 </a></li>
-<li class="card" data-find="c17 big emoji, typing, search, live talk and gaps (pass 9)">
+<li class="card" data-find="c17 big emoji, typing, search and gaps (pass 9)">
 <a href="app/Extras-states.html">
-<span class="thumb" data-src="app/Extras-states.html" data-w="4920" data-h="2036"></span>
-<span class="name">C17 Big emoji, typing, search, live talk and gaps (pass 9)</span>
-<span class="meta">4920 × 2036</span>
+<span class="thumb" data-src="app/Extras-states.html" data-w="2720" data-h="2036"></span>
+<span class="name">C17 Big emoji, typing, search and gaps (pass 9)</span>
+<span class="meta">2720 × 2036</span>
 </a></li>
-<li class="card" data-find="c18 assistant – models, thinking, answer settings and photos (pass 10)">
-<a href="app/Assistant-controls.html">
-<span class="thumb" data-src="app/Assistant-controls.html" data-w="4480" data-h="2036"></span>
-<span class="name">C18 Assistant – models, thinking, answer settings and photos (pass 10)</span>
-<span class="meta">4480 × 2036</span>
-</a></li>
-<li class="card" data-find="c19 assistant tools for text – in the assistant chat and in chats with people (pass 10)">
-<a href="app/Assistant-tools.html">
-<span class="thumb" data-src="app/Assistant-tools.html" data-w="3600" data-h="2036"></span>
-<span class="name">C19 Assistant tools for text – in the assistant chat and in chats with people (pass 10)</span>
-<span class="meta">3600 × 2036</span>
-</a></li>
-<li class="card" data-find="c20 appearance – theme, material 3 colours, pure black, text size (pass 12)">
+<li class="card" data-find="c20 appearance: theme, material 3 colours, pure black, text size">
 <a href="app/Appearance-states.html">
 <span class="thumb" data-src="app/Appearance-states.html" data-w="3160" data-h="2036"></span>
-<span class="name">C20 Appearance – theme, Material 3 colours, pure black, text size (pass 12)</span>
+<span class="name">C20 Appearance: theme, Material 3 colours, pure black, text size</span>
 <span class="meta">3160 × 2036</span>
 </a></li>
 <li class="card" data-find="c21 chat backgrounds – pixel-style picker, 7 layered backgrounds (pass 12)">
@@ -188,7 +165,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p2">
-<h2>Pass 2: C1, C13, C7, C5</h2>
+<h3>Pass 2: C1, C13, C7, C5</h3>
 <p class="count">5 boards</p>
 <ul>
 <li class="card" data-find="c1 onboarding – android and ios">
@@ -224,7 +201,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p3">
-<h2>Pass 3: C4, C6, C8, C10, C12</h2>
+<h3>Pass 3: C4, C6, C8, C10, C12</h3>
 <p class="count">7 boards</p>
 <ul>
 <li class="card" data-find="c4 local group chat – all states">
@@ -272,7 +249,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p4">
-<h2>Pass 4: reactions, actions, states from the code</h2>
+<h3>Pass 4: reactions, actions, states from the code</h3>
 <p class="count">9 boards</p>
 <ul>
 <li class="card" data-find="c3 reactions – private chats only">
@@ -332,7 +309,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p5">
-<h2>Pass 5: icon, more reactions, voice recorder</h2>
+<h3>Pass 5: icon, more reactions, voice recorder</h3>
 <p class="count">3 boards</p>
 <ul>
 <li class="card" data-find="app icon and splash (pixel bubble, redrawn 15 dec)">
@@ -356,7 +333,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-a11y">
-<h2>Accessibility</h2>
+<h3>Accessibility</h3>
 <p class="count">8 boards</p>
 <ul>
 <li class="card" data-find="a1 large text: scaling tables and limits">
@@ -410,8 +387,8 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-comp">
-<h2>Screen components</h2>
-<p class="count">23 boards</p>
+<h3>Screen components</h3>
+<p class="count">20 boards</p>
 <ul>
 <li class="card" data-find="home (component)">
 <a href="app/Home.html">
@@ -515,24 +492,6 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 <span class="name">Tab screen with floating bar and search (component)</span>
 <span class="meta">390 × 844</span>
 </a></li>
-<li class="card" data-find="radio – live talk (push to talk)">
-<a href="app/Radio.html">
-<span class="thumb" data-src="app/Radio.html" data-w="390" data-h="844"></span>
-<span class="name">Radio – live talk (push to talk)</span>
-<span class="meta">390 × 844</span>
-</a></li>
-<li class="card" data-find="providermark – ai provider slot">
-<a href="app/ProviderMark.html">
-<span class="thumb" data-src="app/ProviderMark.html" data-w="40" data-h="40"></span>
-<span class="name">ProviderMark – AI provider slot</span>
-<span class="meta">40 × 40</span>
-</a></li>
-<li class="card" data-find="aichat – assistant chat with models, thinking, settings and tools">
-<a href="app/AiChat.html">
-<span class="thumb" data-src="app/AiChat.html" data-w="390" data-h="844"></span>
-<span class="name">AiChat – assistant chat with models, thinking, settings and tools</span>
-<span class="meta">390 × 844</span>
-</a></li>
 <li class="card" data-find="appearance – theme, colour, pure black, text size, chat background">
 <a href="app/Appearance.html">
 <span class="thumb" data-src="app/Appearance.html" data-w="390" data-h="844"></span>
@@ -554,7 +513,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-spec">
-<h2>Specs</h2>
+<h3>Specs</h3>
 <p class="count">6 boards</p>
 <ul>
 <li class="card" data-find="status icon map">
@@ -596,7 +555,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p6">
-<h2>Pass 6: floating tab bar and search</h2>
+<h3>Pass 6: floating tab bar and search</h3>
 <p class="count">7 boards</p>
 <ul>
 <li class="card" data-find="n0 prototype: floating tab bar, slide, icon motion, search">
@@ -644,31 +603,13 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p7">
-<h2>Pass 7: new icon, Library, local AI, radio, big emoji, gaps</h2>
-<p class="count">5 boards</p>
+<h3>Pass 7: big emoji, gaps</h3>
+<p class="count">2 boards</p>
 <ul>
-<li class="card" data-find="l library: offline articles (parked 15 dec, not in version 1)">
-<a href="app/Library.html">
-<span class="thumb" data-src="app/Library.html" data-w="4040" data-h="4100"></span>
-<span class="name">L Library: offline articles (parked 15 Dec, not in version 1)</span>
-<span class="meta">4040 × 4100</span>
-</a></li>
-<li class="card" data-find="a local ai: assistant in chats and groups, app components and m3 expressive (proposal, pass 8)">
-<a href="app/Local-AI.html">
-<span class="thumb" data-src="app/Local-AI.html" data-w="3540" data-h="6400"></span>
-<span class="name">A Local AI: assistant in chats and groups, app components and M3 Expressive (proposal, pass 8)</span>
-<span class="meta">3540 × 6400</span>
-</a></li>
-<li class="card" data-find="r walkie-talkie: push to talk over the mesh (proposal)">
-<a href="app/Radio-ptt.html">
-<span class="thumb" data-src="app/Radio-ptt.html" data-w="2720" data-h="2700"></span>
-<span class="name">R Walkie-talkie: push to talk over the mesh (proposal)</span>
-<span class="meta">2720 × 2700</span>
-</a></li>
-<li class="card" data-find="e big emoji: emoji-only messages shown large (proposal)">
+<li class="card" data-find="e big emoji: emoji-only messages shown large">
 <a href="app/Big-emoji.html">
 <span class="thumb" data-src="app/Big-emoji.html" data-w="2160" data-h="1640"></span>
-<span class="name">E Big emoji: emoji-only messages shown large (proposal)</span>
+<span class="name">E Big emoji: emoji-only messages shown large</span>
 <span class="meta">2160 × 1640</span>
 </a></li>
 <li class="card" data-find="g gaps: typing, mesh off, relay, newer database, search in chat">
@@ -680,7 +621,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p13">
-<h2>Pass 13: Live area v2, Chats v2, one chat surface</h2>
+<h3>Pass 13: Live area v2, Chats v2, one chat surface</h3>
 <p class="count">3 boards</p>
 <ul>
 <li class="card" data-find="c5 v2 live area: every chat feature that fits a public area">
@@ -704,7 +645,7 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 <section id="app-p14">
-<h2>Pass 14: generated avatars</h2>
+<h3>Pass 14: generated avatars</h3>
 <p class="count">6 boards</p>
 <ul>
 <li class="card" data-find="choose an avatar (interactive)">
@@ -746,9 +687,157 @@ header .wrap{grid-template-columns:minmax(0,1fr);padding-top:40px;padding-bottom
 </ul>
 </section>
 </div>
+<div class="canvas" id="experiments">
+<h2>Experiments</h2>
+<p>Ideas that are not in the app: parked ones and new rounds. A screen moves to App once it is approved.</p>
+<section id="experiments-ai">
+<h3>Assistant (local AI)</h3>
+<p class="count">5 boards</p>
+<ul>
+<li class="card" data-find="c14 assistant – chats and groups (pass 9, from page 7)">
+<a href="experiments/Assistant-states.html">
+<span class="thumb" data-src="experiments/Assistant-states.html" data-w="4040" data-h="2036"></span>
+<span class="name">C14 Assistant – chats and groups (pass 9, from page 7)</span>
+<span class="meta">4040 × 2036</span>
+</a></li>
+<li class="card" data-find="c15 assistant – settings, models and onboarding (pass 9)">
+<a href="experiments/Assistant-settings.html">
+<span class="thumb" data-src="experiments/Assistant-settings.html" data-w="3600" data-h="2036"></span>
+<span class="name">C15 Assistant – settings, models and onboarding (pass 9)</span>
+<span class="meta">3600 × 2036</span>
+</a></li>
+<li class="card" data-find="c18 assistant – models, thinking, answer settings and photos (pass 10)">
+<a href="experiments/Assistant-controls.html">
+<span class="thumb" data-src="experiments/Assistant-controls.html" data-w="4480" data-h="2036"></span>
+<span class="name">C18 Assistant – models, thinking, answer settings and photos (pass 10)</span>
+<span class="meta">4480 × 2036</span>
+</a></li>
+<li class="card" data-find="c19 assistant tools for text – in the assistant chat and in chats with people (pass 10)">
+<a href="experiments/Assistant-tools.html">
+<span class="thumb" data-src="experiments/Assistant-tools.html" data-w="3600" data-h="2036"></span>
+<span class="name">C19 Assistant tools for text – in the assistant chat and in chats with people (pass 10)</span>
+<span class="meta">3600 × 2036</span>
+</a></li>
+<li class="card" data-find="local ai: the first proposal (pass 8)">
+<a href="experiments/Local-AI.html">
+<span class="thumb" data-src="experiments/Local-AI.html" data-w="3540" data-h="6400"></span>
+<span class="name">Local AI: the first proposal (pass 8)</span>
+<span class="meta">3540 × 6400</span>
+</a></li>
+</ul>
+</section>
+<section id="experiments-lib">
+<h3>Library and radio</h3>
+<p class="count">3 boards</p>
+<ul>
+<li class="card" data-find="library: offline articles (wikipedia and others)">
+<a href="experiments/Library.html">
+<span class="thumb" data-src="experiments/Library.html" data-w="4040" data-h="4100"></span>
+<span class="name">Library: offline articles (Wikipedia and others)</span>
+<span class="meta">4040 × 4100</span>
+</a></li>
+<li class="card" data-find="radio: push to talk over the mesh">
+<a href="experiments/Radio-ptt.html">
+<span class="thumb" data-src="experiments/Radio-ptt.html" data-w="2720" data-h="2700"></span>
+<span class="name">Radio: push to talk over the mesh</span>
+<span class="meta">2720 × 2700</span>
+</a></li>
+<li class="card" data-find="extras: the live talk frames (copy; the rest of this board is in the stable design)">
+<a href="experiments/Extras-states.html">
+<span class="thumb" data-src="experiments/Extras-states.html" data-w="4920" data-h="2036"></span>
+<span class="name">Extras: the live talk frames (copy; the rest of this board is in the stable design)</span>
+<span class="meta">4920 × 2036</span>
+</a></li>
+</ul>
+</section>
+<section id="experiments-comp">
+<h3>Screen components</h3>
+<p class="count">13 boards</p>
+<ul>
+<li class="card" data-find="aichat – assistant chat with models, thinking, settings and tools">
+<a href="experiments/AiChat.html">
+<span class="thumb" data-src="experiments/AiChat.html" data-w="390" data-h="844"></span>
+<span class="name">AiChat – assistant chat with models, thinking, settings and tools</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="radio – live talk (push to talk)">
+<a href="experiments/Radio.html">
+<span class="thumb" data-src="experiments/Radio.html" data-w="390" data-h="844"></span>
+<span class="name">Radio – live talk (push to talk)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="home (component)">
+<a href="experiments/Home.html">
+<span class="thumb" data-src="experiments/Home.html" data-w="390" data-h="844"></span>
+<span class="name">Home (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="group chat (component)">
+<a href="experiments/Group.html">
+<span class="thumb" data-src="experiments/Group.html" data-w="390" data-h="844"></span>
+<span class="name">Group chat (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="private conversation (component)">
+<a href="experiments/Chat.html">
+<span class="thumb" data-src="experiments/Chat.html" data-w="390" data-h="844"></span>
+<span class="name">Private conversation (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="settings (component)">
+<a href="experiments/Settings.html">
+<span class="thumb" data-src="experiments/Settings.html" data-w="390" data-h="844"></span>
+<span class="name">Settings (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="onboarding (component)">
+<a href="experiments/Onboarding.html">
+<span class="thumb" data-src="experiments/Onboarding.html" data-w="390" data-h="844"></span>
+<span class="name">Onboarding (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="album (component)">
+<a href="experiments/Album.html">
+<span class="thumb" data-src="experiments/Album.html" data-w="264" data-h="264"></span>
+<span class="name">Album (component)</span>
+<span class="meta">264 × 264</span>
+</a></li>
+<li class="card" data-find="message menu (component)">
+<a href="experiments/MsgMenu.html">
+<span class="thumb" data-src="experiments/MsgMenu.html" data-w="390" data-h="844"></span>
+<span class="name">Message menu (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="attachment sheet (component)">
+<a href="experiments/Attach.html">
+<span class="thumb" data-src="experiments/Attach.html" data-w="390" data-h="844"></span>
+<span class="name">Attachment sheet (component)</span>
+<span class="meta">390 × 844</span>
+</a></li>
+<li class="card" data-find="floating tab bar (component, search inside it)">
+<a href="experiments/Nav6Bar.html">
+<span class="thumb" data-src="experiments/Nav6Bar.html" data-w="352" data-h="64"></span>
+<span class="name">Floating tab bar (component, search inside it)</span>
+<span class="meta">352 × 64</span>
+</a></li>
+<li class="card" data-find="av: one avatar from a seed">
+<a href="experiments/Av.html">
+<span class="thumb" data-src="experiments/Av.html" data-w="120" data-h="120"></span>
+<span class="name">Av: one avatar from a seed</span>
+<span class="meta">120 × 120</span>
+</a></li>
+<li class="card" data-find="providermark – ai provider slot">
+<a href="experiments/ProviderMark.html">
+<span class="thumb" data-src="experiments/ProviderMark.html" data-w="40" data-h="40"></span>
+<span class="name">ProviderMark – AI provider slot</span>
+<span class="meta">40 × 40</span>
+</a></li>
+</ul>
+</section>
+</div>
 <p id="none" hidden>No board has that in its title.</p>
 </main>
-<footer><div class="wrap">99 boards on 13 pages.</div></footer>
+<footer><div class="wrap">110 boards on 16 pages.</div></footer>
 <script>
 (function () {
   // Thumbnails are the real boards in small frames, alive only near the screen.

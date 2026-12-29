@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>
+body{margin:0}
+/* Grouped settings (Android 16 style). Page = surface-container, rows = surface-bright.
+   Rows in a group: 2 dp gap. Outer corners large-increased (20), inner corners extra-small (4). */
+.st-page{flex-grow:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 16px}
+.st-group{display:flex;flex-direction:column;gap:2px;margin:0 0 16px}
+.st-row{all:unset;box-sizing:border-box;width:100%;min-height:72px;padding:12px 16px;display:flex;align-items:center;gap:16px;cursor:pointer;background:var(--surface-bright);border-radius:var(--corner-extra-small)}
+.st-group > .st-row:first-child,.st-group > .st-item:first-child > .st-row{border-top-left-radius:var(--corner-large-increased);border-top-right-radius:var(--corner-large-increased)}
+.st-group > .st-row:last-child,.st-group > .st-item:last-child > .st-row{border-bottom-left-radius:var(--corner-large-increased);border-bottom-right-radius:var(--corner-large-increased)}
+.st-row:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+.st-static{cursor:default}
+.st-label{margin:0;padding:8px 16px 8px;color:var(--on-surface-variant)}
+.st-t{flex-grow:1;min-width:0;display:flex;flex-direction:column}
+.st-card{box-sizing:border-box;padding:16px;margin:16px 0 0;border-radius:var(--corner-large-increased);background:var(--surface-bright);display:flex;flex-direction:column;gap:16px}
+.st-fp{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:4px;color:var(--on-surface-variant);cursor:pointer;flex-wrap:wrap}
+.st-fp:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.st-av{width:40px;height:40px;flex:none;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center}
+/* Subpage top bar: tonal back circle, title on the same line (headline-small). No pill, no shadow.
+   The title scrolls with the content; the collapsed bar shows title-large next to the back button. */
+.sp-back{position:absolute;left:8px;z-index:4;width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.sp-title{margin:0;min-height:64px;box-sizing:border-box;padding:16px 0 16px 56px;display:flex;align-items:center;overflow-wrap:anywhere}
+.sp-bar{position:absolute;left:0;right:0;z-index:3;box-sizing:border-box;min-height:64px;padding:8px 16px 8px 64px;display:flex;align-items:center;background:var(--surface-container)}
+.sp-bar h2{margin:0;overflow-wrap:anywhere}
+.st-radio{all:unset;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:16px;padding:0 8px;border-radius:var(--corner-full);cursor:pointer}
+.st-radio:focus-visible{outline:3px solid var(--primary);outline-offset:0}
+</style>
+</helmet>
+
+<div data-theme="{{theme}}" data-ts="{{ts}}" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: var(--surface-container); color: var(--on-surface); font-family: var(--font-plain); display: flex; flex-direction: column">
+<div style="height: {{insetTop}}; flex: none"></div>
+<sc-if value="{{isMain}}" hint-placeholder-val="{{ true }}">
+<h1 class="sr-h">Settings</h1>
+<div class="st-page" style="padding-bottom: {{mainPadB}}">
+<section class="st-card" aria-label="Your identity">
+<div style="display: flex; gap: 16px; align-items: center">
+<button type="button" aria-label="Change avatar" onClick="{{goAvatar}}" style="width: 72px; height: 72px; flex: none; position: relative; padding: 0; border: 0; border-radius: var(--corner-full); background: transparent; cursor: pointer"><dc-import name="Av" seed="{{myAv}}" pkey="3F2A9C1E77B0D45A0E8C21F7B9A36D0C" letter="Ruslan" size="72" theme="{{theme}}" label="" hint-size="72px,72px"></dc-import><span style="position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; box-sizing: border-box; border: 2px solid var(--surface-container); border-radius: var(--corner-full); background: var(--primary-container); color: var(--on-primary-container); display: flex; align-items: center; justify-content: center" aria-hidden="true"><span class="m3e-icon i20">edit</span></span></button>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<h2 class="title-large" style="margin: 0; overflow-wrap: anywhere">Ruslan</h2>
+<span class="body-medium" style="color: var(--on-surface-variant)">At camp B until Sunday</span>
+<button type="button" class="st-fp" aria-label="{{fpAria}}" aria-expanded="{{fpOpenStr}}" onClick="{{toggleFp}}">
+<span class="body-medium mono"><span class="fp-g">3F2A</span><span class="fp-g">9C1E</span><sc-if value="{{fpOpen}}" hint-placeholder-val="{{ false }}"><span class="fp-g">77B0</span><span class="fp-g">D45A</span><span class="fp-g">0E8C</span><span class="fp-g">21F7</span><span class="fp-g">B9A3</span><span class="fp-g">6D0C</span></sc-if><sc-if value="{{fpClosed}}" hint-placeholder-val="{{ true }}"><span class="fp-g">…</span></sc-if></span>
+<span class="m3e-icon i20" aria-hidden="true">{{fpIcon}}</span>
+</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<x-import component-from-global-scope="M3E.Button" variant="tonal" size="s" icon="qr_code" on-click="{{goMyQr}}">My QR code</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="outlined" size="s" icon="edit" on-click="{{goNp}}">Edit</x-import>
+</div>
+</section>
+<div style="padding: 8px 16px 16px; display: flex; gap: 8px; align-items: flex-start; color: var(--on-surface-variant)"><span class="m3e-icon i20" aria-hidden="true">info</span><span class="body-small">Your identity is only on this phone. There is no recovery. If you delete the app, the identity is lost.</span></div>
+<div class="st-group">
+<button type="button" class="st-row" onClick="{{go_privacy}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">lock</span><span class="st-t"><span class="body-large">Privacy and security</span><span class="body-medium" style="color: var(--on-surface-variant)">Read receipts on · 1 blocked · 2 verified</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{go_notifications}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">notifications</span><span class="st-t"><span class="body-large">Notifications</span><span class="body-medium" style="color: var(--on-surface-variant)">{{notifSum}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{go_network}}" aria-label="{{netAria}}"><span class="m3e-icon i24" aria-hidden="true" style="color: {{netIconColor}}">{{netIcon}}</span><span class="st-t"><span class="body-large">Network</span><span class="body-medium" style="color: {{netSubColor}}">{{netSub}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{go_chats}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">forum</span><span class="st-t"><span class="body-large">Chats and media</span><span class="body-medium" style="color: var(--on-surface-variant)">History 7 days · Outbox 72 h</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{go_ai}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">neurology</span><span class="st-t"><span class="body-large">AI assistant</span><span class="body-medium" style="color: var(--on-surface-variant)">{{aiSum}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{goLook}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">palette</span><span class="st-t"><span class="body-large">Appearance</span><span class="body-medium" style="color: var(--on-surface-variant)">Theme, colour, text size, chat background</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{go_about}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">info</span><span class="st-t"><span class="body-large">About</span><span class="body-medium" style="color: var(--on-surface-variant)">Version [VERSION]</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+</div>
+<div class="st-group" style="margin-top: 16px">
+<button type="button" class="st-row" style="border-radius: var(--corner-large-increased)" onClick="{{goWipe}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--error)">delete_forever</span><span class="st-t"><span class="body-large" style="color: var(--error)">Emergency wipe</span><span class="body-medium" style="color: var(--on-surface-variant)">Erase all chats and your identity</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+</div>
+<div style="height: 8px"></div>
+</div>
+<div class="n6-hz n6-hz-b" aria-hidden="true" style="height: {{hzBotH}}; z-index: 2; background: linear-gradient(to top, color-mix(in srgb, var(--surface-container) 78%, transparent), color-mix(in srgb, var(--surface-container) 0%, transparent))"></div>
+<div style="position: absolute; left: 19px; bottom: {{barBottom}}; z-index: 5">
+<dc-import name="Nav6Bar" theme="{{theme}}" platform="{{platform}}" sel="settings" mode="idle" badge="{{zero}}" search="hidden" on-select="{{goTab}}" hint-size="352px,64px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{isSub}}" hint-placeholder-val="{{ false }}">
+<div class="sp-back" style="top: calc({{insetTop}} + 8px)"><x-import component-from-global-scope="M3E.IconButton" variant="tonal" size="s" icon="arrow_back" aria-label="Back to Settings" on-click="{{goBack}}"></x-import></div>
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{ false }}"><div class="sp-bar anim-fade" style="top: {{insetTop}}" aria-hidden="true"><h2 class="title-large">{{subTitle}}</h2></div></sc-if>
+<div class="st-page" onScroll="{{onScroll}}" style="padding-bottom: {{insetBottom}}">
+<div style="margin-top: {{shift}}">
+<h1 class="headline-small sp-title">{{subTitle}}</h1>
+<sc-if value="{{is_privacy}}" hint-placeholder-val="{{ false }}">
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">done_all</span><span class="st-t"><span class="body-large">Read receipts</span><span class="body-medium" style="color: var(--on-surface-variant)">Peers see when you read their messages</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Read receipts" on-change="{{goLocal}}"></x-import></label>
+<button type="button" class="st-row" onClick="{{open_blocked}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">block</span><span class="st-t"><span class="body-large">Blocked peers</span><span class="body-medium" style="color: var(--on-surface-variant)">{{blockedSum}}</span></span></button>
+</div>
+<h2 class="title-small st-label">Emergency wipe</h2>
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">bookmark</span><span class="st-t"><span class="body-large">Also erase Saved messages</span><span class="body-medium" style="color: var(--on-surface-variant)">{{savedWipeSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{savedWipe}}" aria-label="Also erase Saved messages in an emergency wipe" on-change="{{toggleSavedWipe}}"></x-import></label>
+</div>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Chats, assistant chats and your identity are always erased. Forwarded messages in Saved messages can show who you talk to.</p>
+<h2 class="title-small st-label">Verified peers</h2>
+<div class="st-group"><sc-for list="{{verified}}" as="pp" hint-placeholder-count="2"><div class="st-item"><button type="button" class="st-row" style="border-radius: {{pp.rad}}" onClick="{{goPerson}}"><span class="label-large st-av" style="background: {{pp.bg}}; color: {{pp.fg}}" aria-hidden="true">{{pp.initial}}</span><span class="st-t"><span class="body-large">{{pp.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{pp.since}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button></div></sc-for></div>
+</sc-if>
+<sc-if value="{{is_notifications}}" hint-placeholder-val="{{ false }}">
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chat</span><span class="st-t"><span class="body-large">Messages</span><span class="body-medium" style="color: var(--on-surface-variant)">Private chats</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Notify about messages in private chats" on-change="{{goLocal}}"></x-import></label>
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">group</span><span class="st-t"><span class="body-large">Groups</span><span class="body-medium" style="color: var(--on-surface-variant)">Messages in groups you are in</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Notify about group messages" on-change="{{goLocal}}"></x-import></label>
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">add_reaction</span><span class="st-t"><span class="body-large">Reactions</span><span class="body-medium" style="color: var(--on-surface-variant)">Only to your messages</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Notify about reactions to your messages" on-change="{{goLocal}}"></x-import></label>
+</div>
+<h2 class="title-small st-label">Privacy</h2>
+<div class="st-group">
+<sc-if value="{{android}}" hint-placeholder-val="{{ true }}"><label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">lock</span><span class="st-t"><span class="body-large">Text on lock screen</span><span class="body-medium" style="color: var(--on-surface-variant)">{{lockSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{lockText}}" aria-label="Show message text on the lock screen" on-change="{{lockToggle}}"></x-import></label></sc-if>
+<sc-if value="{{iosP}}" hint-placeholder-val="{{ false }}"><div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">lock</span><span class="st-t"><span class="body-large">Previews on lock screen</span><span class="body-medium" style="color: var(--on-surface-variant)">Set by iPhone. By default the lock screen shows only “Sam K.: New message”.</span></span></div></sc-if>
+<button type="button" class="st-row" onClick="{{goNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">tune</span><span class="st-t"><span class="body-large">{{sysLabel}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sysSub}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">open_in_new</span></button>
+</div>
+<div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; color: var(--on-surface-variant)">
+<div style="display: flex; gap: 8px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true">notifications_off</span><span class="body-small">Muted chats and the Live area never notify. Open a chat menu to mute it.</span></div>
+<div style="display: flex; gap: 8px; align-items: flex-start"><span class="m3e-icon i20" aria-hidden="true">{{bgIcon}}</span><span class="body-small">{{bgNote}}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{is_network}}" hint-placeholder-val="{{ false }}">
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">bluetooth</span><span class="st-t"><span class="body-large">Bluetooth mesh</span><span class="body-medium" style="color: var(--on-surface-variant)">{{bleSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{bleOn}}" aria-label="Bluetooth mesh" on-change="{{bleChange}}"></x-import></label>
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">wifi_tethering</span><span class="st-t"><span class="body-large">Fast transfer</span><span class="body-medium" style="color: var(--on-surface-variant)">Photos and files over 1 MB, when the peer is near</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Fast transfer" on-change="{{goLocal}}"></x-import></label>
+<button type="button" class="st-row" onClick="{{open_battery}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">battery_saver</span><span class="st-t"><span class="body-large">Battery mode</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.battery}}</span></span></button>
+</div>
+<div class="st-group" style="margin-top: 8px"><button type="button" class="st-row" onClick="{{go_mesh}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">hub</span><span class="st-t"><span class="body-large">Mesh</span><span class="body-medium" style="color: var(--on-surface-variant)">Help pass on messages · on</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button></div>
+<h2 class="title-small st-label">Paired devices</h2>
+<div class="st-group"><sc-for list="{{paired}}" as="pp" hint-placeholder-count="2"><div class="st-item"><div class="st-row st-static" style="border-radius: {{pp.rad}}"><span class="label-large st-av" style="background: {{pp.bg}}; color: {{pp.fg}}" aria-hidden="true">{{pp.initial}}</span><span class="st-t"><span class="body-large">{{pp.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{pp.since}}</span></span><x-import component-from-global-scope="M3E.Button" variant="text" size="s" aria-label="{{pp.aria}}" on-click="{{openUnpair}}">Unpair</x-import></div></div></sc-for></div>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Some phones need a one-time pairing for fast transfer. You can pair only with Favorite and Verified peers.</p>
+</sc-if>
+<sc-if value="{{is_chats}}" hint-placeholder-val="{{ false }}">
+<h2 class="title-small st-label">History</h2>
+<div class="st-group">
+<button type="button" class="st-row" onClick="{{open_ghist}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">history</span><span class="st-t"><span class="body-large">Group history</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.ghist}}</span></span></button>
+<button type="button" class="st-row" onClick="{{open_lhist}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">public</span><span class="st-t"><span class="body-large">Live area history</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.lhist}}</span></span></button>
+</div>
+<h2 class="title-small st-label">Delivery</h2>
+<div class="st-group">
+<button type="button" class="st-row" onClick="{{open_outbox}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">outbox</span><span class="st-t"><span class="body-large">Outbox period</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.outbox}}</span></span></button>
+<button type="button" class="st-row" onClick="{{open_autodl}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">download</span><span class="st-t"><span class="body-large">Auto-download media</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.autodl}}</span></span></button>
+</div>
+</sc-if>
+<sc-if value="{{is_ai}}" hint-placeholder-val="{{ false }}">
+<p class="body-medium" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">The assistant is a chat on this phone. It answers without the internet and never sends your messages anywhere.</p>
+<h2 class="title-small st-label">Default model</h2>
+<div class="st-group" role="radiogroup" aria-label="Default model">
+<sc-for list="{{aiModels}}" as="mo" hint-placeholder-count="3"><div class="st-item"><button type="button" class="st-row" role="radio" aria-checked="{{mo.checked}}" aria-label="{{mo.aria}}" onClick="{{go_aimodel}}" style="border-radius: {{mo.rad}}"><dc-import name="ProviderMark" provider="{{mo.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import><span class="st-t"><span class="body-large">{{mo.name}}</span><span class="body-medium" style="color: {{mo.subColor}}">{{mo.sub}}</span><sc-if value="{{mo.dl}}" hint-placeholder-val="{{ false }}"><span style="padding-top: 6px"><x-import component-from-global-scope="M3E.ProgressIndicator" type="linear" value="0.61" width="200" aria-label="Download 61 percent"></x-import></span></sc-if></span><span class="m3e-icon i24" aria-hidden="true" data-fill="{{mo.fill}}" style="color: {{mo.radioColor}}">{{mo.radio}}</span></button></div></sc-for>
+</div>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">This is the model a new chat starts with. You can switch in the chat. Downloads start only when you tap, and only on Wi-Fi. Gemma 4 E4B (3.65 GB) needs more memory than this phone has.</p>
+<div class="st-group">
+<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">wifi_tethering</span><span class="st-t"><span class="body-large">Get a model from a friend nearby</span><span class="body-medium" style="color: var(--on-surface-variant)">Apache-2.0 and MIT models only. Built-in models stay on their phone.</span></span></button>
+</div>
+<h2 class="title-small st-label">Privacy and battery</h2>
+<div class="st-group">
+<button type="button" class="st-row" onClick="{{go_airead}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">visibility</span><span class="st-t"><span class="body-large">What the assistant can read</span><span class="body-medium" style="color: var(--on-surface-variant)">{{aiReadSum}}</span></span></button>
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">battery_saver</span><span class="st-t"><span class="body-large">Pause under 20% battery</span><span class="body-medium" style="color: var(--on-surface-variant)">Answers wait until you charge</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Pause the assistant under 20 percent battery"></x-import></label>
+</div>
+<h2 class="title-small st-label">Emergency wipe</h2>
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">delete_forever</span><span class="st-t"><span class="body-large">Also delete downloaded models</span><span class="body-medium" style="color: var(--on-surface-variant)">Assistant chats are always erased</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{no}}" aria-label="Also delete downloaded models in an emergency wipe"></x-import></label>
+</div>
+</sc-if>
+<sc-if value="{{is_aimodel}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 16px 16px; display: flex; gap: 16px; align-items: center">
+<dc-import name="ProviderMark" provider="gemma" size="56px" theme="{{theme}}" hint-size="56px,56px"></dc-import>
+<span class="st-t"><span class="title-large">Gemma 4 E2B</span><span class="body-medium" style="color: var(--on-surface-variant)">From Google · downloaded 12 Dec</span></span>
+</div>
+<div class="st-group">
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">hard_drive</span><span class="st-t"><span class="body-large">Size on this phone</span><span class="body-medium" style="color: var(--on-surface-variant)">2.58 GB</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">memory</span><span class="st-t"><span class="body-large">Memory</span><span class="body-medium" style="color: var(--on-surface-variant)">Fits this phone (8 GB)</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">description</span><span class="st-t"><span class="body-large">Licence</span><span class="body-medium" style="color: var(--on-surface-variant)">Apache-2.0. You can share it with friends.</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">speed</span><span class="st-t"><span class="body-large">Speed</span><span class="body-medium" style="color: var(--on-surface-variant)">About 10 words a second here [estimate]</span></span></div>
+</div>
+<div style="padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap: 8px">
+<x-import component-from-global-scope="M3E.Button" variant="tonal" size="m" icon="wifi_tethering" on-click="{{open_aisend}}">Send to a friend</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="m" icon="delete" style="color: var(--error)">Delete model</x-import>
+</div>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Deleting frees 2.58 GB. Assistant chats stay. The built-in model takes over.</p>
+</sc-if>
+<sc-if value="{{is_airead}}" hint-placeholder-val="{{ false }}">
+<h2 class="title-small st-label">In a chat, when you ask the assistant</h2>
+<div class="st-group" role="radiogroup" aria-label="What the assistant reads">
+<button type="button" class="st-row" role="radio" aria-checked="true"><span class="m3e-icon i24" aria-hidden="true" data-fill="" style="color: var(--primary)">radio_button_checked</span><span class="st-t"><span class="body-large">The message and 20 before it</span><span class="body-medium" style="color: var(--on-surface-variant)">Better answers about the chat</span></span></button>
+<button type="button" class="st-row" role="radio" aria-checked="false"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">radio_button_unchecked</span><span class="st-t"><span class="body-large">Only the message</span><span class="body-medium" style="color: var(--on-surface-variant)">Reads less, knows less</span></span></button>
+</div>
+<h2 class="title-small st-label">Never reads</h2>
+<div class="st-group">
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">forum</span><span class="st-t"><span class="body-large">Other chats</span><span class="body-medium" style="color: var(--on-surface-variant)">Only the chat where you ask</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">photo_library</span><span class="st-t"><span class="body-large">Photos and files</span><span class="body-medium" style="color: var(--on-surface-variant)">Not even in this chat</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">key</span><span class="st-t"><span class="body-large">Your keys and identity</span><span class="body-medium" style="color: var(--on-surface-variant)">They never leave the vault</span></span></div>
+<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">public_off</span><span class="st-t"><span class="body-large">The internet</span><span class="body-medium" style="color: var(--on-surface-variant)">It works fully offline</span></span></div>
+</div>
+<div class="st-group" style="margin-top: 16px">
+<button type="button" class="st-row" style="border-radius: var(--corner-large-increased)"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--error)">delete_sweep</span><span class="st-t"><span class="body-large" style="color: var(--error)">Clear assistant chats</span><span class="body-medium" style="color: var(--on-surface-variant)">On this phone. Models stay.</span></span></button>
+</div>
+</sc-if>
+<sc-if value="{{is_mesh}}" hint-placeholder-val="{{ false }}">
+<div class="st-group">
+<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">hub</span><span class="st-t"><span class="body-large">Help pass on messages</span><span class="body-medium" style="color: var(--on-surface-variant)">Your phone carries sealed messages for others. It never sees the text.</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Help pass on messages"></x-import></label>
+</div>
+<h2 class="title-small st-label">Pause the mesh</h2>
+<div class="st-group">
+<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">timer</span><span class="st-t"><span class="body-large">Turn off for 1 hour</span><span class="body-medium" style="color: var(--on-surface-variant)">Bluetooth mesh and fast transfer stop, then start again</span></span></button>
+<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">portable_wifi_off</span><span class="st-t"><span class="body-large">Turn off until I turn it on</span><span class="body-medium" style="color: var(--on-surface-variant)">Messages wait in the Outbox</span></span></button>
+</div>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">You can also pause from the notification or the quick settings tile. Emergency wipe still works while the mesh is off.</p>
+</sc-if>
+<sc-if value="{{is_about}}" hint-placeholder-val="{{ false }}">
+<div class="st-group">
+<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">info</span><span class="st-t"><span class="body-large">Version</span><span class="body-medium" style="color: var(--on-surface-variant)">[VERSION]</span></span></button>
+<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">lan</span><span class="st-t"><span class="body-large">Protocol version</span><span class="body-medium" style="color: var(--on-surface-variant)">[PROTOCOL VERSION]</span></span></button>
+</div>
+<div class="st-group">
+<button type="button" class="st-row" onClick="{{goNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">description</span><span class="st-t"><span class="body-large">Open-source licenses</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
+<button type="button" class="st-row" onClick="{{goNp}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">code</span><span class="st-t"><span class="body-large">Source code</span><span class="body-medium" style="color: var(--on-surface-variant)">[SOURCE URL]</span></span></button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{dialog.show}}" hint-placeholder-val="{{ false }}">
+<div class="anim-scrim" style="position: absolute; inset: 0; z-index: 7; background: var(--scrim); opacity: 0.32" onClick="{{closeOv}}"></div>
+<div role="alertdialog" aria-modal="true" aria-label="{{dialog.title}}" class="anim-menu" style="position: absolute; left: 40px; right: 40px; top: 260px; z-index: 8; box-sizing: border-box; padding: 24px; border-radius: var(--corner-extra-large); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 16px">
+<span class="m3e-icon i24" aria-hidden="true" style="align-self: center; color: var(--on-surface-variant)">{{dialog.icon}}</span>
+<h2 class="headline-small" style="margin: 0; text-align: center">{{dialog.title}}</h2>
+<p class="body-medium" style="margin: 0; color: var(--on-surface-variant)">{{dialog.body}}</p>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; flex-wrap: wrap">
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{closeOv}}">Cancel</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{dlgConfirm}}">{{dialog.confirm}}</x-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ch.show}}" hint-placeholder-val="{{ false }}">
+<div class="anim-scrim" style="position: absolute; inset: 0; z-index: 7; background: var(--scrim); opacity: 0.32" onClick="{{chCancel}}"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="ch-h" class="anim-menu" style="position: absolute; left: 24px; right: 24px; top: {{ch.top}}; z-index: 8; box-sizing: border-box; padding: 24px 16px; border-radius: var(--corner-extra-large); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 16px" data-proto-local="">
+<h2 id="ch-h" class="headline-small" style="margin: 0; padding: 0 8px">{{ch.title}}</h2>
+<sc-if value="{{ch.desc}}" hint-placeholder-val="{{ false }}"><p class="body-medium" style="margin: 0; padding: 0 8px; color: var(--on-surface-variant)">{{ch.desc}}</p></sc-if>
+<div role="radiogroup" aria-labelledby="ch-h" style="display: flex; flex-direction: column">
+<sc-for list="{{ch.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" class="st-radio" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}"><span class="m3e-icon i24" aria-hidden="true" style="color: {{o.color}}">{{o.icon}}</span><span style="display: flex; flex-direction: column; padding: 8px 0"><span class="body-large">{{o.label}}</span><sc-if value="{{o.sub}}" hint-placeholder-val="{{ false }}"><span class="body-medium" style="color: var(--on-surface-variant)">{{o.sub}}</span></sc-if></span></button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding: 0 8px">
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{chCancel}}">Cancel</x-import>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{chOk}}">OK</x-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{blk.show}}" hint-placeholder-val="{{ false }}">
+<div class="anim-scrim" style="position: absolute; inset: 0; z-index: 7; background: var(--scrim); opacity: 0.32" onClick="{{chCancel}}"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="bl-h" class="anim-menu" style="position: absolute; left: 24px; right: 24px; top: 240px; z-index: 8; box-sizing: border-box; padding: 24px 16px; border-radius: var(--corner-extra-large); background: var(--surface-container-high); display: flex; flex-direction: column; gap: 16px" data-proto-local="">
+<h2 id="bl-h" class="headline-small" style="margin: 0; padding: 0 8px">Blocked peers</h2>
+<p class="body-medium" style="margin: 0; padding: 0 8px; color: var(--on-surface-variant)">Blocked peers cannot send you messages.</p>
+<sc-for list="{{blk.rows}}" as="b" hint-placeholder-count="1">
+<div style="min-height: 56px; padding: 0 8px; display: flex; align-items: center; gap: 16px">
+<span class="label-large st-av" style="background: {{b.bg}}; color: {{b.fg}}" aria-hidden="true">{{b.initial}}</span>
+<span class="st-t"><span class="body-large">{{b.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{b.since}}</span></span>
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" aria-label="{{b.aria}}" on-click="{{b.unblock}}">Unblock</x-import>
+</div>
+</sc-for>
+<sc-if value="{{blk.empty}}" hint-placeholder-val="{{ false }}"><p class="body-large" style="margin: 0; padding: 8px; color: var(--on-surface-variant)">No blocked peers.</p></sc-if>
+<div style="display: flex; justify-content: flex-end; padding: 0 8px">
+<x-import component-from-global-scope="M3E.Button" variant="text" size="s" on-click="{{chOk}}">Done</x-import>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{android}}" hint-placeholder-val="{{ false }}">
+<div class="sys-status" aria-hidden="true"><span>14:32</span><span style="flex-grow: 1"></span><span class="m3e-icon i20" data-fill="">bluetooth</span><span class="m3e-icon i20" data-fill="">signal_cellular_alt</span><span class="m3e-icon i20" data-fill="">battery_full</span></div>
+<div class="sys-nav" aria-hidden="true"><span></span></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"myAv":{"editor":"text","default":""},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["main", "bt-off", "privacy", "notifications", "notifications-text", "network", "network-scrolled", "chats", "appearance", "about", "ble-off", "unpair", "dlg-battery", "dlg-ghist", "dlg-lhist", "dlg-outbox", "dlg-autodl", "dlg-blocked", "ai", "ai-download", "ai-model", "ai-read", "dlg-aisend", "mesh"],"default":"main"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = this.props.theme ?? 'light';
+    const ios = (this.props.platform ?? 'android') === 'ios';
+    const S = this.state || {};
+    const ov = S.ov || '';
+    let st = this.props.state ?? 'main';
+    if (st === 'top' || st === 'full') st = 'main';
+    if (st === 'media') st = 'chats';
+    const lockText = st === 'notifications-text' ? !S.lockOff : !!S.lockOn;
+    if (st === 'notifications-text') st = 'notifications';
+    const btOff = st === 'bt-off' || S.btOff === true;
+    const dlgKey = ov || (st === 'ble-off' || st === 'unpair' ? st : '');
+    const dlgPage = { 'ai-download': 'ai', 'ai-model': 'aimodel', 'ai-read': 'airead', 'dlg-aisend': 'aimodel', 'dlg-battery': 'network', 'dlg-ghist': 'chats', 'dlg-lhist': 'chats', 'dlg-outbox': 'chats', 'dlg-autodl': 'chats', 'dlg-blocked': 'privacy' };
+    const page = (st === 'ble-off' || st === 'unpair' || st === 'network-scrolled') ? 'network' : (st === 'appearance' || st === 'bt-off') ? 'main' : (dlgPage[st] || st);
+    // Choice dialogs (one setting each). Options marked [dev] need developer confirmation.
+    const CH = {
+      theme: { title: 'Theme', top: '240px', opts: [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], def: 'system', sum: { system: 'Same as system', light: 'Light', dark: 'Dark' } },
+      battery: { title: 'Battery mode', top: '200px', opts: [['balanced', 'Balanced', 'Finds peers in a few seconds. Normal battery use.'], ['saver', 'Battery saver', 'Finds peers more slowly. Uses less battery.'], ['always', 'Always on', 'Finds peers fastest. Uses the most battery.']], def: 'balanced' },
+      ghist: { title: 'Group history', top: '220px', desc: 'Older group messages are deleted from this phone.', opts: [['1', '1 day'], ['7', '7 days'], ['30', '30 days']], def: '7', sum: { 1: 'Keep for 1 day', 7: 'Keep for 7 days', 30: 'Keep for 30 days' } },
+      lhist: { title: 'Live area history', top: '240px', opts: [['leave', 'Clear when I leave the area'], ['1', 'Keep for 1 day']], def: 'leave' },
+      outbox: { title: 'Outbox period', top: '200px', desc: 'After this time, waiting messages show as Failed. Files over 1 MB retry only by fast transfer.', opts: [['24', '24 h'], ['48', '48 h'], ['72', '72 h']], def: '72', sum: { 24: '24 h, then Failed', 48: '48 h, then Failed', 72: '72 h, then Failed' } },
+      aisend: { title: 'Send Gemma 4 E2B to', top: '200px', desc: 'Apache-2.0, so you can share it. 2.58 GB by fast transfer, about 5 min [estimate]. Built-in models cannot be sent.', opts: [['nino', 'Nino', 'Nearby · Android · 9 GB free'], ['ana', 'Ana', 'Nearby · iPhone · 4 GB free']], def: 'nino' },
+      autodl: { title: 'Auto-download media', top: '180px', desc: 'Only from Favorite and Verified peers. Never over Bluetooth. Stops when storage is low.', opts: [['all', 'Photos and files'], ['photos', 'Photos only'], ['never', 'Never']], def: 'all', sum: { all: 'Photos and files from Favorite and Verified peers', photos: 'Photos from Favorite and Verified peers', never: 'Never' } }
+    };
+    const chv = Object.assign({}, S.chv || {});
+    const val = (k) => chv[k] || CH[k].def;
+    const fromState = { appearance: 'theme', 'dlg-battery': 'battery', 'dlg-ghist': 'ghist', 'dlg-lhist': 'lhist', 'dlg-outbox': 'outbox', 'dlg-autodl': 'autodl', 'dlg-blocked': 'blocked', 'dlg-aisend': 'aisend' }[st];
+    const openK = ov.indexOf('ch:') === 0 ? ov.slice(3) : (ov === '' && fromState ? fromState : '');
+    const nav = (k) => () => { if (this.props.onNav) this.props.onNav(k); };
+    const T = { privacy: 'Privacy and security', notifications: 'Notifications', network: 'Network', chats: 'Chats and media', about: 'About', ai: 'AI assistant', aimodel: 'Model', airead: 'What the assistant can read', mesh: 'Mesh' };
+    const dialogs = {
+      'ble-off': { show: true, icon: 'bluetooth_disabled', title: 'Turn off Bluetooth mesh?', body: 'The app cannot find peers or send messages without Bluetooth mesh. Messages wait in the Outbox.', confirm: 'Turn off' },
+      unpair: { show: true, icon: 'link_off', title: 'Unpair fast transfer with Sam?', body: 'Files over 1 MB to Sam cannot be sent until you pair again.', confirm: 'Unpair' }
+    };
+    const pp = (name, initial, id, since, verb) => ({ name, initial, since, bg: 'var(--id-' + id + '-container)', fg: 'var(--on-id-' + id + '-container)', aria: verb + ' ' + name });
+    const fp = !!S.fp;
+    const thm = S.thm || 'system';
+    const names = { system: 'Same as system', light: 'Light', dark: 'Dark' };
+    const collapsed = st === 'network-scrolled' || !!S.col;
+    const vals = {
+      ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
+      theme, yes: true, no: false, android: !ios,
+      aiSum: (ios ? 'Apple Intelligence' : 'Gemini Nano') + ' · on', aiReadSum: 'The message and 20 before it',
+      aiModels: (() => {
+        const dl = st === 'ai-download';
+        const m = (prov, name, sub, on, x) => Object.assign({ prov, name, sub, subColor: 'var(--on-surface-variant)', checked: String(on), radio: on ? 'radio_button_checked' : 'radio_button_unchecked', fill: on ? '' : undefined, radioColor: on ? 'var(--primary)' : 'var(--on-surface-variant)', dl: false, aria: name + '. ' + sub + (on ? '. Selected' : '') }, x || {});
+        return [
+          m(ios ? 'apple' : 'gemini', ios ? 'Apple Intelligence' : 'Gemini Nano', 'Built in · ready · nothing to download', !dl),
+          m('gemma', 'Gemma 4 E2B', dl ? '2.58 GB · 61% · waits for Wi-Fi' : '2.58 GB · fits this phone · Apache-2.0', dl, { dl }),
+          m('qwen', 'Qwen3 4B', 'About 2.5 GB · downloaded · Apache-2.0', false),
+          m('mistral', 'Ministral 3 3B', 'About 2.5 GB · tap to download · Apache-2.0', false),
+          m('deepseek', 'DeepSeek R1 Distill 1.5B', 'About 1.1 GB · tap to download · MIT', false)
+        ];
+      })(), bleOn: !btOff,
+      bleSub: btOff ? 'Off. The app cannot find peers.' : 'Required. The app cannot work without it.',
+      insetTop: ios ? '47px' : '24px', insetBottom: ios ? '34px' : '24px',
+      platform: ios ? 'ios' : 'android', zero: 0,
+      hzBotH: ((ios ? 34 : 24) + 8 + 64 + 40) + 'px', barBottom: ((ios ? 34 : 24) + 8) + 'px', mainPadB: ((ios ? 34 : 24) + 8 + 64 + 16) + 'px',
+      isMain: page === 'main', isSub: page !== 'main', subTitle: T[page] || '',
+      collapsed, shift: st === 'network-scrolled' ? '-72px' : '0px',
+      onScroll: (e) => { const c = (e && e.target && e.target.scrollTop > 48); if (c !== !!S.col) this.setState({ col: c }); },
+      netIcon: btOff ? 'warning' : 'bluetooth', netIconColor: btOff ? 'var(--error)' : 'var(--on-surface-variant)',
+      netSub: btOff ? 'Bluetooth is off' : 'Bluetooth mesh and fast transfer on · 2 paired', netSubColor: btOff ? 'var(--error)' : 'var(--on-surface-variant)',
+      netAria: btOff ? 'Network. Warning: Bluetooth is off' : 'Network. Bluetooth mesh and fast transfer on, 2 paired',
+      sum: Object.keys(CH).reduce((a, k) => { const v = val(k); const o = CH[k].opts.find((x) => x[0] === v); a[k] = CH[k].sum ? CH[k].sum[v] : o[1]; return a; }, {}),
+      dialog: dialogs[dlgKey] || { show: false },
+      ch: (openK && CH[openK]) ? { show: true, title: CH[openK].title, desc: CH[openK].desc || '', top: CH[openK].top, opts: CH[openK].opts.map((o) => { const on = val(openK) === o[0]; return { label: o[1], sub: o[2] || '', checked: String(on), icon: on ? 'radio_button_checked' : 'radio_button_unchecked', color: on ? 'var(--primary)' : 'var(--on-surface-variant)', pick: () => { const n = Object.assign({}, chv); n[openK] = o[0]; this.setState({ chv: n, ov: 'ch:' + openK }); if (this.props.onNav) this.props.onNav('local'); } }; }) } : { show: false },
+      blk: openK === 'blocked' ? { show: true, empty: !!S.unblocked, rows: S.unblocked ? [] : [{ name: 'Alex', initial: 'A', bg: 'var(--id-3-container)', fg: 'var(--on-id-3-container)', since: 'Blocked 10 Nov', aria: 'Unblock Alex', unblock: () => { this.setState({ unblocked: true, ov: 'ch:blocked' }); if (this.props.onNav) this.props.onNav('local'); } }] } : { show: false },
+      lockText, iosP: ios,
+      lockSub: lockText ? 'On. Anyone who sees your phone can read new messages.' : 'Off. The lock screen shows only “Sam: New message”.',
+      lockToggle: () => { if (st === 'notifications') { this.setState(this.props.state === 'notifications-text' ? { lockOff: lockText } : { lockOn: !lockText }); } if (this.props.onNav) this.props.onNav('local'); },
+      notifSum: ios ? 'Messages, groups, reactions' : lockText ? 'Messages, groups, reactions · text on lock screen' : 'Messages, groups, reactions · text hidden when locked',
+      sysLabel: ios ? 'iPhone notification settings' : 'Android notification settings',
+      sysSub: ios ? 'Sounds, banners and Focus' : 'Sound, vibration and categories',
+      bgIcon: ios ? 'schedule' : 'bluetooth',
+      bgNote: ios ? 'Delivery is slower when the app is not open. iPhone wakes the app only now and then.' : 'While Bluetooth mesh is on, Android shows a quiet notification: “Bluetooth mesh is on · 12 in this area”. It keeps delivery running.',
+      blockedSum: S.unblocked ? 'None' : '1 peer',
+      chOk: () => { this.setState({ ov: 'none', chPrev: undefined }); if (this.props.onNav) this.props.onNav('local'); },
+      chCancel: () => { this.setState({ ov: 'none', chv: S.chPrev || chv, chPrev: undefined }); if (this.props.onNav) this.props.onNav('local'); },
+      closeOv: () => { this.setState({ ov: st === 'appearance' ? 'none' : '' }); if (this.props.onNav) this.props.onNav('local'); },
+      dlgConfirm: () => { const k = dlgKey; this.setState({ ov: '', btOff: k === 'ble-off' ? true : S.btOff }); if (this.props.onNav) this.props.onNav(k === 'ble-off' ? 'local' : 'np'); },
+      bleChange: () => { if (btOff) { this.setState({ btOff: false }); if (this.props.onNav) this.props.onNav('local'); return; } this.setState({ ov: 'ble-off' }); if (this.props.onNav) this.props.onNav('local'); },
+      openUnpair: () => { this.setState({ ov: 'unpair' }); if (this.props.onNav) this.props.onNav('local'); },
+      fpOpen: fp, fpClosed: !fp, fpOpenStr: String(fp), fpIcon: fp ? 'expand_less' : 'expand_more',
+      fpAria: fp ? 'Fingerprint: 3F2A, 9C1E, 77B0, D45A, 0E8C, 21F7, B9A3, 6D0C. Hide' : 'Fingerprint starts 3F2A, 9C1E. Show all',
+      toggleFp: () => { this.setState({ fp: !fp }); if (this.props.onNav) this.props.onNav('local'); },
+      savedWipe: !(this.state && this.state.savedWipe === false), savedWipeSub: (this.state && this.state.savedWipe === false) ? 'Kept after a wipe' : 'Erased with all chats · proposed default', toggleSavedWipe: () => { if (this.props.onNav) this.props.onNav('local'); this.setState({ savedWipe: !(this.state && this.state.savedWipe === false) ? false : true }); }, goWipe: nav('wipe'), goLook: nav('appearance'), goBack: nav('back'), goMyQr: nav('my-qr'), goAvatar: nav('avatar'), myAv: this.props.myAv ?? '', goNp: nav('np'), goLocal: nav('local'), goPerson: nav('person'),
+      goTab: (v) => { if (this.props.onNav) this.props.onNav('tab:' + v); },
+      paired: [pp('Sam K.', 'S', 5, 'Paired 12 Nov', 'Unpair fast transfer with'), pp('Mariam Beridze', 'M', 0, 'Paired 3 Nov', 'Unpair fast transfer with')],
+      verified: [pp('Sam K.', 'S', 5, 'Verified 12 Nov', 'Open profile of'), pp('Mariam Beridze', 'M', 0, 'Verified 3 Nov', 'Open profile of')],
+      navItems: [
+        { value: 'chats', icon: 'chat', label: 'Chats' },
+        { value: 'people', icon: 'person', label: 'People' },
+        { value: 'outbox', icon: 'outbox', label: 'Outbox' },
+        { value: 'settings', icon: 'settings', label: 'Settings' }
+      ]
+    };
+    const R = (a) => a.map((x, i) => Object.assign(x, { rad: i === 0 ? 'var(--corner-large-increased) var(--corner-large-increased) var(--corner-extra-small) var(--corner-extra-small)' : i === a.length - 1 ? 'var(--corner-extra-small) var(--corner-extra-small) var(--corner-large-increased) var(--corner-large-increased)' : 'var(--corner-extra-small)' }));
+    R(vals.paired); R(vals.verified); R(vals.aiModels);
+    ['theme', 'battery', 'ghist', 'lhist', 'outbox', 'autodl', 'blocked', 'aisend'].forEach((k) => { vals['open_' + k] = () => { this.setState({ ov: 'ch:' + k, chPrev: chv }); if (this.props.onNav) this.props.onNav('local'); }; });
+    Object.keys(T).forEach((k) => { vals['is_' + k] = page === k; vals['go_' + k] = nav('sub:' + k); });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

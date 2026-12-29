@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Message actions overlay</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}
+/* Reactions are content, not interface icons: system emoji font (Noto Color Emoji on Android, Apple Color Emoji on iOS). */
+.mm-emo{all:unset;box-sizing:border-box;width:48px;height:48px;border-radius:var(--corner-full);display:flex;align-items:center;justify-content:center;font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif;font-size:28px;line-height:1;cursor:pointer}
+.mm-emo:hover{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
+.mm-emo:focus-visible{outline:3px solid var(--primary);outline-offset:-3px}
+/* The reaction you already gave: filled container, like a selected chip. Tapping it again removes it. */
+.mm-emo[aria-pressed="true"]{background:var(--secondary-container)}
+/* Pass 5: the last button opens the full emoji picker. Several reactions per person: each pressed emoji is one of yours. */
+.mm-more{color:var(--on-surface-variant)}
+</style>
+</helmet>
+<div data-ts="{{ts}}" style="position: absolute; inset: 0; z-index: 8; font-family: var(--font-plain); color: var(--on-surface)">
+<button type="button" class="mm-scrim anim-scrim" aria-label="Close message actions" onClick="{{close}}"></button>
+<div style="position: absolute; left: 16px; right: 16px; top: {{top}}; display: flex; flex-direction: column; align-items: {{align}}; gap: 8px">
+<sc-if value="{{reactOn}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Reactions" class="anim-menu" style="transform-origin: {{origin}}; display: flex; gap: 0; padding: 4px; border-radius: var(--corner-full); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<sc-for list="{{reactions}}" as="r" hint-placeholder-count="6">
+<button type="button" class="mm-emo" aria-label="{{r.label}}" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}">{{r.emoji}}</button>
+</sc-for>
+<button type="button" class="mm-emo mm-more" aria-label="More reactions" aria-haspopup="dialog" onClick="{{more}}"><span class="m3e-icon i24" aria-hidden="true">add_reaction</span></button>
+</div>
+</sc-if>
+<div class="anim-lift" style="max-width: 288px; box-sizing: border-box; padding: 8px 12px; border-radius: {{radius}}; background: {{bg}}; color: {{fg}}; display: flex; flex-direction: column; gap: 2px" aria-hidden="true">
+<sc-if value="{{who}}" hint-placeholder-val="{{ false }}"><span class="title-small">{{who}}</span></sc-if>
+<span class="body-large">{{text}}</span>
+<span class="label-small" style="align-self: flex-end">{{time}}</span>
+</div>
+<div role="menu" aria-label="Message actions" class="anim-menu" style="transform-origin: {{origin}}; min-width: 232px; padding: 8px 0; border-radius: var(--corner-large); background: var(--surface-container-high); box-shadow: var(--elevation-level2)">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+<button type="button" role="menuitem" class="mm-item" style="color: {{it.color}}" onClick="{{it.pick}}"><span class="m3e-icon i24" aria-hidden="true">{{it.icon}}</span><span class="body-large">{{it.label}}</span></button>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"data":{"editor":null,"tsType":"{ out: boolean, who?: string, text: string, time: string, live?: boolean, group?: boolean, mine?: number | string[], top?: number }"},"onPick":{"editor":null,"tsType":"(key: string) => void"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const d = this.props.data || { out: false, who: '', text: 'Battery at 40%. I stay near the tent.', time: '14:05' };
+    const pick = (k) => () => { if (this.props.onPick) this.props.onPick(k); };
+    const V = 'var(--on-surface)';
+    const items = d.live ? [
+      { key: 'reply', icon: 'reply', label: 'Reply' },
+      { key: 'copy', icon: 'content_copy', label: 'Copy' },
+      { key: 'private', icon: 'lock', label: 'Message privately' },
+      { key: 'block', icon: 'block', label: 'Block' }
+    ] : [
+      { key: 'reply', icon: 'reply', label: 'Reply' },
+      { key: 'copy', icon: 'content_copy', label: 'Copy' },
+      { key: 'forward', icon: 'forward', label: 'Forward' },
+      { key: 'info', icon: 'info', label: 'Info' }
+    ].concat(d.group || d.noAi ? [] : [{ key: 'assist', icon: 'auto_awesome', label: 'Ask the assistant' }]).concat([
+      { key: 'delete', icon: 'delete', label: 'Delete on this phone', danger: true }
+    ]);
+    // Protocol order: the index is what the REACTION payload carries (0-5). Never reorder.
+    const R = [['\u{1F44D}', 'thumbs up', 'thumbs-up'], ['\u2764\uFE0F', 'red heart', 'heart'], ['\u{1F602}', 'face with tears of joy', 'joy'], ['\u{1F62E}', 'face with open mouth', 'open-mouth'], ['\u{1F622}', 'crying face', 'cry'], ['\u{1F64F}', 'folded hands', 'folded-hands']];
+    return {
+      ts: d.ts, top: (d.top ?? 220) + 'px',
+      align: d.out ? 'flex-end' : 'flex-start',
+      origin: d.out ? 'top right' : 'top left',
+      radius: d.out ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
+      bg: d.out ? 'var(--primary-container)' : 'var(--surface-container-high)',
+      fg: d.out ? 'var(--on-primary-container)' : 'var(--on-surface)',
+      who: d.who || '', text: d.text, time: d.time,
+      close: pick('close'),
+      // Reactions exist in private chats only: no emoji row in groups or in the Live area.
+      reactOn: !d.live && !d.group,
+      // Several reactions per person (pass 5): mine is a list of emoji; a number is the old single index.
+      reactions: (() => { const m = (Array.isArray(d.mine) ? d.mine : (d.mine == null ? [] : [d.mine])).map((x) => typeof x === 'number' ? R[x][0] : x);
+        return R.map((r, i) => { const on = m.includes(r[0]); return { emoji: r[0], pressed: on ? 'true' : 'false', label: on ? 'Remove your reaction: ' + r[1] : 'Add reaction: ' + r[1], pick: pick((on ? 'unreact:' : 'react:') + i) }; }); })(),
+      more: pick('more'),
+      items: items.map((it) => ({ icon: it.icon, label: it.label, color: it.danger ? 'var(--error)' : V, pick: pick(it.key) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

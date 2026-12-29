@@ -129,9 +129,6 @@ body{margin:0}
 <sc-if value="{{r.group}}" hint-placeholder-val="{{ false }}">
 <span class="m3e-icon i20" style="color: var(--on-surface-variant)">group</span>
 </sc-if>
-<sc-if value="{{r.aiChip}}" hint-placeholder-val="{{ false }}">
-<span class="label-small" style="flex: none; padding: 0 6px; min-height: 20px; display: inline-flex; align-items: center; border-radius: var(--corner-small); background: var(--tertiary-container); color: var(--on-tertiary-container)">AI</span>
-</sc-if>
 <sc-if value="{{r.muted}}" hint-placeholder-val="{{ false }}">
 <span class="m3e-icon i20" style="color: var(--on-surface-variant)">notifications_off</span>
 </sc-if>
@@ -238,7 +235,7 @@ class Component extends DCLogic {
         rowBg: (sel || cur === o.name) ? 'var(--secondary-container)' : 'var(--surface)', current: cur === o.name ? 'true' : undefined,
         name: o.name, initials: o.initials, group: !!o.group, time: o.time, preview: o.preview, mine,
         avBg: o.idBg ? 'var(--' + o.idBg + '-container)' : 'var(--id-' + o.id + '-container)', avFg: o.idBg ? 'var(--on-' + o.idBg + '-container)' : 'var(--on-id-' + o.id + '-container)',
-        iconOn: !!o.icon, avIcon: o.icon || '', aiChip: !!o.ai,
+        iconOn: !!o.icon, avIcon: o.icon || '',
         reachable: o.reach !== 'oor' && o.reach !== 'local', stIcon: st ? st[0] : '', stColor: st ? st[1] : '',
         unread: (unread && cur !== o.name) ? String(unread) : '', muted: !!o.muted,
         // Muted: unread count stays, in a neutral badge; no notification.
@@ -248,7 +245,7 @@ class Component extends DCLogic {
         prevColor: unread ? 'var(--on-surface)' : V,
         timeClass: unread ? 'emphasized-label-medium' : 'label-medium',
         timeColor: unread ? 'var(--on-surface)' : V,
-        aria: o.name + (o.group ? ', group' : '') + (o.ai ? ', AI assistant' : '') + (o.muted ? ', muted' : '') + '. ' + re[1] + '. ' + (st ? 'You: ' : '') + o.preview + (st ? ', ' + st[2] : '') + '. ' + o.time + (unread ? '. ' + unread + ' unread' : '')
+        aria: o.name + (o.group ? ', group' : '') + (o.muted ? ', muted' : '') + '. ' + re[1] + '. ' + (st ? 'You: ' : '') + o.preview + (st ? ', ' + st[2] : '') + '. ' + o.time + (unread ? '. ' + unread + ' unread' : '')
       };
     };
     const off = state === 'no-peers' || state === 'error';
@@ -278,12 +275,10 @@ class Component extends DCLogic {
     if (mode === 'archived') sections = [sec('', [row({ name: 'Market square', initials: 'MS', id: 7, group: true, reach: 'oor', time: 'Sat', preview: 'Giorgi: Closing in 10 minutes' }), row({ name: 'Dato', initials: 'D', id: 6, muted: true, reach: 'oor', time: 'Thu', preview: 'Ok, see you next week', unread: 1 })])];
     // Search in place (page 6, Dec 12): the field is open in the tab bar with "sa"; this list shows the matches.
     if (mode === 'search') sections = [sec('Chats', [row({ name: 'Sam K.', initials: 'S', id: 5, reach: 'hops', time: '14:20', preview: 'Battery at 40%. I stay near the tent.', unread: 2 })]), sec('Messages', [row({ name: 'Hike crew', initials: 'HC', id: 1, group: true, reach: 'nearby', time: '12:40', preview: 'Salome: I will bring the stove' }), row({ name: 'Camp B', initials: 'CB', id: 6, group: true, reach: 'nearby', time: 'Sun', preview: 'Sandro: Same place as yesterday' })])];
-    // Pass 9: chats that live only on this phone. Saved messages first (like Telegram), then the assistant contact.
+    // Pass 9: chats that live only on this phone. Saved messages first (like Telegram).
     if (mode === 'on-phone') {
-      const AIM = ios ? 'Apple Intelligence' : 'Gemini Nano';
       const local = [
-        row({ name: 'Saved messages', initials: '', icon: 'bookmark', idBg: 'primary', reach: 'local', time: '14:32', preview: 'Buy 8 AA batteries before Friday' }),
-        row({ name: 'Assistant', initials: '', icon: 'neurology', idBg: 'tertiary', ai: true, reach: 'local', time: '14:31', preview: AIM + ': Keep it closed if you can. Clean around it…' })
+        row({ name: 'Saved messages', initials: '', icon: 'bookmark', idBg: 'primary', reach: 'local', time: '14:32', preview: 'Buy 8 AA batteries before Friday' })
       ];
       sections = [sec('On this phone', local), sec('Pinned', pinned), sec('Private', priv), sec('Local groups', groups)];
     }

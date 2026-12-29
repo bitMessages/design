@@ -72,7 +72,6 @@ body{margin:0}
 <button type="button" class="st-row" onClick="{{go_notifications}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">notifications</span><span class="st-t"><span class="body-large">Notifications</span><span class="body-medium" style="color: var(--on-surface-variant)">{{notifSum}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
 <button type="button" class="st-row" onClick="{{go_network}}" aria-label="{{netAria}}"><span class="m3e-icon i24" aria-hidden="true" style="color: {{netIconColor}}">{{netIcon}}</span><span class="st-t"><span class="body-large">Network</span><span class="body-medium" style="color: {{netSubColor}}">{{netSub}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
 <button type="button" class="st-row" onClick="{{go_chats}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">forum</span><span class="st-t"><span class="body-large">Chats and media</span><span class="body-medium" style="color: var(--on-surface-variant)">History 7 days · Outbox 72 h</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
-<button type="button" class="st-row" onClick="{{go_ai}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">neurology</span><span class="st-t"><span class="body-large">AI assistant</span><span class="body-medium" style="color: var(--on-surface-variant)">{{aiSum}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
 <button type="button" class="st-row" onClick="{{goLook}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">palette</span><span class="st-t"><span class="body-large">Appearance</span><span class="body-medium" style="color: var(--on-surface-variant)">Theme, colour, text size, chat background</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
 <button type="button" class="st-row" onClick="{{go_about}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">info</span><span class="st-t"><span class="body-large">About</span><span class="body-medium" style="color: var(--on-surface-variant)">Version [VERSION]</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button>
 </div>
@@ -101,7 +100,7 @@ body{margin:0}
 <div class="st-group">
 <label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">bookmark</span><span class="st-t"><span class="body-large">Also erase Saved messages</span><span class="body-medium" style="color: var(--on-surface-variant)">{{savedWipeSub}}</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{savedWipe}}" aria-label="Also erase Saved messages in an emergency wipe" on-change="{{toggleSavedWipe}}"></x-import></label>
 </div>
-<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Chats, assistant chats and your identity are always erased. Forwarded messages in Saved messages can show who you talk to.</p>
+<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Chats and your identity are always erased. Forwarded messages in Saved messages can show who you talk to.</p>
 <h2 class="title-small st-label">Verified peers</h2>
 <div class="st-group"><sc-for list="{{verified}}" as="pp" hint-placeholder-count="2"><div class="st-item"><button type="button" class="st-row" style="border-radius: {{pp.rad}}" onClick="{{goPerson}}"><span class="label-large st-av" style="background: {{pp.bg}}; color: {{pp.fg}}" aria-hidden="true">{{pp.initial}}</span><span class="st-t"><span class="body-large">{{pp.name}}</span><span class="body-medium" style="color: var(--on-surface-variant)">{{pp.since}}</span></span><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">chevron_right</span></button></div></sc-for></div>
 </sc-if>
@@ -143,60 +142,6 @@ body{margin:0}
 <div class="st-group">
 <button type="button" class="st-row" onClick="{{open_outbox}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">outbox</span><span class="st-t"><span class="body-large">Outbox period</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.outbox}}</span></span></button>
 <button type="button" class="st-row" onClick="{{open_autodl}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">download</span><span class="st-t"><span class="body-large">Auto-download media</span><span class="body-medium" style="color: var(--on-surface-variant)">{{sum.autodl}}</span></span></button>
-</div>
-</sc-if>
-<sc-if value="{{is_ai}}" hint-placeholder-val="{{ false }}">
-<p class="body-medium" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">The assistant is a chat on this phone. It answers without the internet and never sends your messages anywhere.</p>
-<h2 class="title-small st-label">Default model</h2>
-<div class="st-group" role="radiogroup" aria-label="Default model">
-<sc-for list="{{aiModels}}" as="mo" hint-placeholder-count="3"><div class="st-item"><button type="button" class="st-row" role="radio" aria-checked="{{mo.checked}}" aria-label="{{mo.aria}}" onClick="{{go_aimodel}}" style="border-radius: {{mo.rad}}"><dc-import name="ProviderMark" provider="{{mo.prov}}" theme="{{theme}}" hint-size="40px,40px"></dc-import><span class="st-t"><span class="body-large">{{mo.name}}</span><span class="body-medium" style="color: {{mo.subColor}}">{{mo.sub}}</span><sc-if value="{{mo.dl}}" hint-placeholder-val="{{ false }}"><span style="padding-top: 6px"><x-import component-from-global-scope="M3E.ProgressIndicator" type="linear" value="0.61" width="200" aria-label="Download 61 percent"></x-import></span></sc-if></span><span class="m3e-icon i24" aria-hidden="true" data-fill="{{mo.fill}}" style="color: {{mo.radioColor}}">{{mo.radio}}</span></button></div></sc-for>
-</div>
-<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">This is the model a new chat starts with. You can switch in the chat. Downloads start only when you tap, and only on Wi-Fi. Gemma 4 E4B (3.65 GB) needs more memory than this phone has.</p>
-<div class="st-group">
-<button type="button" class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">wifi_tethering</span><span class="st-t"><span class="body-large">Get a model from a friend nearby</span><span class="body-medium" style="color: var(--on-surface-variant)">Apache-2.0 and MIT models only. Built-in models stay on their phone.</span></span></button>
-</div>
-<h2 class="title-small st-label">Privacy and battery</h2>
-<div class="st-group">
-<button type="button" class="st-row" onClick="{{go_airead}}"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">visibility</span><span class="st-t"><span class="body-large">What the assistant can read</span><span class="body-medium" style="color: var(--on-surface-variant)">{{aiReadSum}}</span></span></button>
-<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">battery_saver</span><span class="st-t"><span class="body-large">Pause under 20% battery</span><span class="body-medium" style="color: var(--on-surface-variant)">Answers wait until you charge</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{yes}}" aria-label="Pause the assistant under 20 percent battery"></x-import></label>
-</div>
-<h2 class="title-small st-label">Emergency wipe</h2>
-<div class="st-group">
-<label class="st-row"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">delete_forever</span><span class="st-t"><span class="body-large">Also delete downloaded models</span><span class="body-medium" style="color: var(--on-surface-variant)">Assistant chats are always erased</span></span><x-import component-from-global-scope="M3E.Switch" checked="{{no}}" aria-label="Also delete downloaded models in an emergency wipe"></x-import></label>
-</div>
-</sc-if>
-<sc-if value="{{is_aimodel}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 0 16px 16px; display: flex; gap: 16px; align-items: center">
-<dc-import name="ProviderMark" provider="gemma" size="56px" theme="{{theme}}" hint-size="56px,56px"></dc-import>
-<span class="st-t"><span class="title-large">Gemma 4 E2B</span><span class="body-medium" style="color: var(--on-surface-variant)">From Google · downloaded 12 Dec</span></span>
-</div>
-<div class="st-group">
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">hard_drive</span><span class="st-t"><span class="body-large">Size on this phone</span><span class="body-medium" style="color: var(--on-surface-variant)">2.58 GB</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">memory</span><span class="st-t"><span class="body-large">Memory</span><span class="body-medium" style="color: var(--on-surface-variant)">Fits this phone (8 GB)</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">description</span><span class="st-t"><span class="body-large">Licence</span><span class="body-medium" style="color: var(--on-surface-variant)">Apache-2.0. You can share it with friends.</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">speed</span><span class="st-t"><span class="body-large">Speed</span><span class="body-medium" style="color: var(--on-surface-variant)">About 10 words a second here [estimate]</span></span></div>
-</div>
-<div style="padding: 0 16px 16px; display: flex; flex-wrap: wrap; gap: 8px">
-<x-import component-from-global-scope="M3E.Button" variant="tonal" size="m" icon="wifi_tethering" on-click="{{open_aisend}}">Send to a friend</x-import>
-<x-import component-from-global-scope="M3E.Button" variant="text" size="m" icon="delete" style="color: var(--error)">Delete model</x-import>
-</div>
-<p class="body-small" style="margin: 0; padding: 0 16px 16px; color: var(--on-surface-variant)">Deleting frees 2.58 GB. Assistant chats stay. The built-in model takes over.</p>
-</sc-if>
-<sc-if value="{{is_airead}}" hint-placeholder-val="{{ false }}">
-<h2 class="title-small st-label">In a chat, when you ask the assistant</h2>
-<div class="st-group" role="radiogroup" aria-label="What the assistant reads">
-<button type="button" class="st-row" role="radio" aria-checked="true"><span class="m3e-icon i24" aria-hidden="true" data-fill="" style="color: var(--primary)">radio_button_checked</span><span class="st-t"><span class="body-large">The message and 20 before it</span><span class="body-medium" style="color: var(--on-surface-variant)">Better answers about the chat</span></span></button>
-<button type="button" class="st-row" role="radio" aria-checked="false"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">radio_button_unchecked</span><span class="st-t"><span class="body-large">Only the message</span><span class="body-medium" style="color: var(--on-surface-variant)">Reads less, knows less</span></span></button>
-</div>
-<h2 class="title-small st-label">Never reads</h2>
-<div class="st-group">
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">forum</span><span class="st-t"><span class="body-large">Other chats</span><span class="body-medium" style="color: var(--on-surface-variant)">Only the chat where you ask</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">photo_library</span><span class="st-t"><span class="body-large">Photos and files</span><span class="body-medium" style="color: var(--on-surface-variant)">Not even in this chat</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">key</span><span class="st-t"><span class="body-large">Your keys and identity</span><span class="body-medium" style="color: var(--on-surface-variant)">They never leave the vault</span></span></div>
-<div class="st-row st-static"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--on-surface-variant)">public_off</span><span class="st-t"><span class="body-large">The internet</span><span class="body-medium" style="color: var(--on-surface-variant)">It works fully offline</span></span></div>
-</div>
-<div class="st-group" style="margin-top: 16px">
-<button type="button" class="st-row" style="border-radius: var(--corner-large-increased)"><span class="m3e-icon i24" aria-hidden="true" style="color: var(--error)">delete_sweep</span><span class="st-t"><span class="body-large" style="color: var(--error)">Clear assistant chats</span><span class="body-medium" style="color: var(--on-surface-variant)">On this phone. Models stay.</span></span></button>
 </div>
 </sc-if>
 <sc-if value="{{is_mesh}}" hint-placeholder-val="{{ false }}">
@@ -275,7 +220,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"myAv":{"editor":"text","default":""},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["main", "bt-off", "privacy", "notifications", "notifications-text", "network", "network-scrolled", "chats", "appearance", "about", "ble-off", "unpair", "dlg-battery", "dlg-ghist", "dlg-lhist", "dlg-outbox", "dlg-autodl", "dlg-blocked", "ai", "ai-download", "ai-model", "ai-read", "dlg-aisend", "mesh"],"default":"main"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"textScale":{"editor":"enum","options":["100","a200","ax5"],"default":"100"},"onNav":{"editor":null,"tsType":"(k: string) => void"},"myAv":{"editor":"text","default":""},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"platform":{"editor":"enum","options":["android","ios"],"default":"android"},"state":{"editor":"enum","options":["main", "bt-off", "privacy", "notifications", "notifications-text", "network", "network-scrolled", "chats", "appearance", "about", "ble-off", "unpair", "dlg-battery", "dlg-ghist", "dlg-lhist", "dlg-outbox", "dlg-autodl", "dlg-blocked", "mesh"],"default":"main"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const theme = this.props.theme ?? 'light';
@@ -289,7 +234,7 @@ class Component extends DCLogic {
     if (st === 'notifications-text') st = 'notifications';
     const btOff = st === 'bt-off' || S.btOff === true;
     const dlgKey = ov || (st === 'ble-off' || st === 'unpair' ? st : '');
-    const dlgPage = { 'ai-download': 'ai', 'ai-model': 'aimodel', 'ai-read': 'airead', 'dlg-aisend': 'aimodel', 'dlg-battery': 'network', 'dlg-ghist': 'chats', 'dlg-lhist': 'chats', 'dlg-outbox': 'chats', 'dlg-autodl': 'chats', 'dlg-blocked': 'privacy' };
+    const dlgPage = { 'dlg-battery': 'network', 'dlg-ghist': 'chats', 'dlg-lhist': 'chats', 'dlg-outbox': 'chats', 'dlg-autodl': 'chats', 'dlg-blocked': 'privacy' };
     const page = (st === 'ble-off' || st === 'unpair' || st === 'network-scrolled') ? 'network' : (st === 'appearance' || st === 'bt-off') ? 'main' : (dlgPage[st] || st);
     // Choice dialogs (one setting each). Options marked [dev] need developer confirmation.
     const CH = {
@@ -298,15 +243,14 @@ class Component extends DCLogic {
       ghist: { title: 'Group history', top: '220px', desc: 'Older group messages are deleted from this phone.', opts: [['1', '1 day'], ['7', '7 days'], ['30', '30 days']], def: '7', sum: { 1: 'Keep for 1 day', 7: 'Keep for 7 days', 30: 'Keep for 30 days' } },
       lhist: { title: 'Live area history', top: '240px', opts: [['leave', 'Clear when I leave the area'], ['1', 'Keep for 1 day']], def: 'leave' },
       outbox: { title: 'Outbox period', top: '200px', desc: 'After this time, waiting messages show as Failed. Files over 1 MB retry only by fast transfer.', opts: [['24', '24 h'], ['48', '48 h'], ['72', '72 h']], def: '72', sum: { 24: '24 h, then Failed', 48: '48 h, then Failed', 72: '72 h, then Failed' } },
-      aisend: { title: 'Send Gemma 4 E2B to', top: '200px', desc: 'Apache-2.0, so you can share it. 2.58 GB by fast transfer, about 5 min [estimate]. Built-in models cannot be sent.', opts: [['nino', 'Nino', 'Nearby · Android · 9 GB free'], ['ana', 'Ana', 'Nearby · iPhone · 4 GB free']], def: 'nino' },
       autodl: { title: 'Auto-download media', top: '180px', desc: 'Only from Favorite and Verified peers. Never over Bluetooth. Stops when storage is low.', opts: [['all', 'Photos and files'], ['photos', 'Photos only'], ['never', 'Never']], def: 'all', sum: { all: 'Photos and files from Favorite and Verified peers', photos: 'Photos from Favorite and Verified peers', never: 'Never' } }
     };
     const chv = Object.assign({}, S.chv || {});
     const val = (k) => chv[k] || CH[k].def;
-    const fromState = { appearance: 'theme', 'dlg-battery': 'battery', 'dlg-ghist': 'ghist', 'dlg-lhist': 'lhist', 'dlg-outbox': 'outbox', 'dlg-autodl': 'autodl', 'dlg-blocked': 'blocked', 'dlg-aisend': 'aisend' }[st];
+    const fromState = { appearance: 'theme', 'dlg-battery': 'battery', 'dlg-ghist': 'ghist', 'dlg-lhist': 'lhist', 'dlg-outbox': 'outbox', 'dlg-autodl': 'autodl', 'dlg-blocked': 'blocked' }[st];
     const openK = ov.indexOf('ch:') === 0 ? ov.slice(3) : (ov === '' && fromState ? fromState : '');
     const nav = (k) => () => { if (this.props.onNav) this.props.onNav(k); };
-    const T = { privacy: 'Privacy and security', notifications: 'Notifications', network: 'Network', chats: 'Chats and media', about: 'About', ai: 'AI assistant', aimodel: 'Model', airead: 'What the assistant can read', mesh: 'Mesh' };
+    const T = { privacy: 'Privacy and security', notifications: 'Notifications', network: 'Network', chats: 'Chats and media', about: 'About', mesh: 'Mesh' };
     const dialogs = {
       'ble-off': { show: true, icon: 'bluetooth_disabled', title: 'Turn off Bluetooth mesh?', body: 'The app cannot find peers or send messages without Bluetooth mesh. Messages wait in the Outbox.', confirm: 'Turn off' },
       unpair: { show: true, icon: 'link_off', title: 'Unpair fast transfer with Sam?', body: 'Files over 1 MB to Sam cannot be sent until you pair again.', confirm: 'Unpair' }
@@ -319,18 +263,7 @@ class Component extends DCLogic {
     const vals = {
       ts: (this.props.textScale && this.props.textScale !== '100') ? this.props.textScale : undefined,
       theme, yes: true, no: false, android: !ios,
-      aiSum: (ios ? 'Apple Intelligence' : 'Gemini Nano') + ' · on', aiReadSum: 'The message and 20 before it',
-      aiModels: (() => {
-        const dl = st === 'ai-download';
-        const m = (prov, name, sub, on, x) => Object.assign({ prov, name, sub, subColor: 'var(--on-surface-variant)', checked: String(on), radio: on ? 'radio_button_checked' : 'radio_button_unchecked', fill: on ? '' : undefined, radioColor: on ? 'var(--primary)' : 'var(--on-surface-variant)', dl: false, aria: name + '. ' + sub + (on ? '. Selected' : '') }, x || {});
-        return [
-          m(ios ? 'apple' : 'gemini', ios ? 'Apple Intelligence' : 'Gemini Nano', 'Built in · ready · nothing to download', !dl),
-          m('gemma', 'Gemma 4 E2B', dl ? '2.58 GB · 61% · waits for Wi-Fi' : '2.58 GB · fits this phone · Apache-2.0', dl, { dl }),
-          m('qwen', 'Qwen3 4B', 'About 2.5 GB · downloaded · Apache-2.0', false),
-          m('mistral', 'Ministral 3 3B', 'About 2.5 GB · tap to download · Apache-2.0', false),
-          m('deepseek', 'DeepSeek R1 Distill 1.5B', 'About 1.1 GB · tap to download · MIT', false)
-        ];
-      })(), bleOn: !btOff,
+bleOn: !btOff,
       bleSub: btOff ? 'Off. The app cannot find peers.' : 'Required. The app cannot work without it.',
       insetTop: ios ? '47px' : '24px', insetBottom: ios ? '34px' : '24px',
       platform: ios ? 'ios' : 'android', zero: 0,
@@ -375,8 +308,8 @@ class Component extends DCLogic {
       ]
     };
     const R = (a) => a.map((x, i) => Object.assign(x, { rad: i === 0 ? 'var(--corner-large-increased) var(--corner-large-increased) var(--corner-extra-small) var(--corner-extra-small)' : i === a.length - 1 ? 'var(--corner-extra-small) var(--corner-extra-small) var(--corner-large-increased) var(--corner-large-increased)' : 'var(--corner-extra-small)' }));
-    R(vals.paired); R(vals.verified); R(vals.aiModels);
-    ['theme', 'battery', 'ghist', 'lhist', 'outbox', 'autodl', 'blocked', 'aisend'].forEach((k) => { vals['open_' + k] = () => { this.setState({ ov: 'ch:' + k, chPrev: chv }); if (this.props.onNav) this.props.onNav('local'); }; });
+    R(vals.paired); R(vals.verified);
+    ['theme', 'battery', 'ghist', 'lhist', 'outbox', 'autodl', 'blocked'].forEach((k) => { vals['open_' + k] = () => { this.setState({ ov: 'ch:' + k, chPrev: chv }); if (this.props.onNav) this.props.onNav('local'); }; });
     Object.keys(T).forEach((k) => { vals['is_' + k] = page === k; vals['go_' + k] = nav('sub:' + k); });
     return vals;
   }
