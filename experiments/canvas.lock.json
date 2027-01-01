@@ -1,7 +1,7 @@
 {
  "artifact": "66024368-1228-459a-869d-409facdc93b9",
- "version": "1798525350-bc75",
- "layout": "f38676e7f410392b2ae1443ca39d539ed290cfe2de6f91fe80c2754dbf094883",
+ "version": "1798803586-da3b",
+ "layout": "4de70efb0dbe7e787dda5ad699202efe12926faa1ccaaf0b6150d6cf3438194b",
  "files": {
   "AiChat.dc.html": "16a133abc7d7719b022cd53b5924dd0edfc3f1dd27c746e1fc65d5a01e3fa7c9",
   "Album.dc.html": "6394ac18ac0c19ed0f7d54d182f5ed0b1eb7f22ba2ee827d1472aad36cdb8cf6",
@@ -29,6 +29,7 @@
   "Group.dc.html": "060cc4fa174ac60fa6f54a7bd44eba7eb1285010649031701fc9bef469167b66",
   "GroupInfo-states.dc.html": "9d1ac45c933ab56c245a3f9cf181e7dc37899ecbfa016eebb2dfdaae46c9e4f2",
   "GroupInfo7.dc.html": "ff5e51fe0c12d3ae70ffdfb4903992c406142c21b05a9727308c23d517793638",
+  "Handoff-calls.dc.html": "fb9552ac08b11bd0bbe39f988ef5f95422e87b2da6fec9661fdca86f5ca7f4e5",
   "Handoff-groups.dc.html": "000df3fc7b919c233a7726eef48e6721ad130449eef27450a30ba66325c46da7",
   "Handoff-settings.dc.html": "8dae8cc90a9ef43426fc80ed04853e8e41ed681a80b1434dc58852f4074fdbde",
   "Home.dc.html": "4a44d3e732c577ebd8377d492e0f6007a4dbef1db8653a1b1524c975ea7849f9",
@@ -52,7 +53,7 @@
   "Settings.dc.html": "90e0b01d5dfb648b7eb6e955f4807703ce1534f569c68110883504f5de8bdcda",
   "Settings7.dc.html": "f1025dad6d09eca7b27af1be98618c37df772f79fd3f39a696822a88017f85c2",
   "Storage7.dc.html": "42eb2b52e70b97d56491c11a5336e86e85dea18bb5b8fe4e7160ae0b011affa0",
-  "canvas.json": "dd53a057c6a2bcac78d35f2cb2665bae9ebb4c3d7aeeac9f27fe5127baca9517",
+  "canvas.json": "be814350816c17d24dfe28b5b33c2b8079392bdc44efa7001bc8e992d667b7be",
   "ds/m3e/components/bundle.css": "722a4bfe7516a3a12a8533ddefbf8a43e71b82bc8372acbbaa222092c6c23a49",
   "ds/m3e/components/bundle.js": "66999e9fda4b6ab20a4363de897df8b81e9a7a707664b33035a8959431728591",
   "ds/m3e/tokens.json": "d6be848b3d0831623b139ba9e5b89a5fcb1f5b62a244d3ee9cbfa1ef2ee4ba80",

@@ -383,6 +383,14 @@
    "title": "Play: calls, iPhone, dark",
    "is_interactive": true
   },
+  "Handoff-calls.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 2000,
+   "h": 5190,
+   "page": "r8",
+   "title": "For the lead: calls"
+  },
   "Call8.dc.html": {
    "x": 3020,
    "y": 0,
@@ -478,6 +486,7 @@
   "Data-new.dc.html",
   "Call8-play.dc.html",
   "Call8-dark.dc.html",
+  "Handoff-calls.dc.html",
   "Call8.dc.html",
   "CallTablet8.dc.html",
   "Call-private.dc.html",
