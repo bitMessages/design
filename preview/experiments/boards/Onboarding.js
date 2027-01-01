@@ -13,7 +13,7 @@ class Component extends DCLogic {
       permissions: { icon: 'bluetooth', bg: PC[0], fg: PC[1], title: 'Allow nearby connections', body: 'The app needs these permissions to find phones near you.' },
       assistant: { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
       'assistant-download': { icon: 'neurology', bg: 'var(--tertiary-container)', fg: 'var(--on-tertiary-container)', title: 'An assistant on this phone', body: 'Ask it questions in a chat. It works without the internet and never sends your messages anywhere.' },
-      'update-needed': { icon: 'system_update', bg: PC[0], fg: PC[1], title: 'Update BitMessage to open your chats', body: 'Your chats were saved by a newer version of the app. Install the update to open them. Nothing is lost, and nothing was erased.' },
+      'update-needed': { icon: 'system_update', bg: PC[0], fg: PC[1], title: 'Update bitMessages to open your chats', body: 'Your chats were saved by a newer version of the app. Install the update to open them. Nothing is lost, and nothing was erased.' },
       'bt-refused': { icon: 'bluetooth_disabled', bg: 'var(--error-container)', fg: 'var(--on-error-container)', title: 'Bluetooth is needed', body: ios ? 'The app cannot work without Bluetooth. Allow Bluetooth for this app in Settings.' : 'The app cannot work without Nearby devices. Allow it for this app in Settings.' }
     };
     const hero = heroes[step] ? Object.assign({ show: true }, heroes[step]) : { show: false };
