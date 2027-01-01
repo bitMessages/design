@@ -399,6 +399,14 @@
    "h": 3848,
    "page": "r8",
    "title": "Private call: states"
+  },
+  "Call-mini.dc.html": {
+   "x": 0,
+   "y": 9278,
+   "w": 2720,
+   "h": 2906,
+   "page": "r8",
+   "title": "Strip on top and the floating call: states"
   }
  },
  "order": [
@@ -446,6 +454,7 @@
   "Call8-play.dc.html",
   "Call8-dark.dc.html",
   "Call8.dc.html",
-  "Call-private.dc.html"
+  "Call-private.dc.html",
+  "Call-mini.dc.html"
  ]
 }

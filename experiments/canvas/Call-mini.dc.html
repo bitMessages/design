@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strip on top and the floating call: states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="theme/call8.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="b7" data-theme="light" style="width: 2720px; min-height: 2906px"><div class="b7-row"><div class="b7-cap"><span class="label-large">Over the chat list: strip on top and the floating tile</span><div class="b7-ph"><dc-import name="Call8" state="mini-list" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Over the same chat. Nobody speaks</span><div class="b7-ph"><dc-import name="Call8" state="mini-chat" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Over another chat. The edge shows who speaks</span><div class="b7-ph"><dc-import name="Call8" state="mini-speak" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Microphone off</span><div class="b7-ph"><dc-import name="Call8" state="mini-muted" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Weak connection</span><div class="b7-ph"><dc-import name="Call8" state="mini-weak" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">The tile is swiped away: only the strip stays</span><div class="b7-ph"><dc-import name="Call8" state="mini-strip" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div class="b7-cap"><span class="label-large">A group call: who speaks now</span><div class="b7-ph"><dc-import name="Call8" state="mini-group" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Listening to Live: the tile shows who speaks. No microphone button</span><div class="b7-ph"><dc-import name="Call8" state="mini-live" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">One call at a time</span><div class="b7-ph"><dc-import name="Call8" state="switch" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Android, outside the app: the system notification</span><div class="b7-ph"><dc-import name="Call8" state="and-call" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Android, incoming outside the app</span><div class="b7-ph"><dc-import name="Call8" state="and-incoming" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Fallback if both cannot talk at once: hold to talk</span><div class="b7-ph"><dc-import name="Call8" state="turns" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div class="b7-cap"><span class="label-large">iPhone: the call, with the hint to keep the app open</span><div class="b7-ph"><dc-import name="Call8" state="active" theme="light" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone: strip and tile</span><div class="b7-ph"><dc-import name="Call8" state="mini-list" theme="light" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">iPhone: you left the app, the call is over</span><div class="b7-ph"><dc-import name="Call8" state="ios-left" theme="light" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark: incoming</span><div class="b7-ph"><dc-import name="Call8" state="incoming" theme="dark" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark: in a call</span><div class="b7-ph"><dc-import name="Call8" state="active" theme="dark" platform="ios" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark: strip and tile</span><div class="b7-ph"><dc-import name="Call8" state="mini-speak" theme="dark" platform="ios" hint-size="390px,844px"></dc-import></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":2906}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
  "artifact": "66024368-1228-459a-869d-409facdc93b9",
  "version": "1798525350-bc75",
- "layout": "3aa9350c98ca65f6c09b0ca782f55f93ec6618b77bad6cf231e24ceefa57b443",
+ "layout": "fc6f3d212078d34c858cf2b0f7faab65111088964bc8604c7d8fd977bec3c02a",
  "files": {
   "AiChat.dc.html": "16a133abc7d7719b022cd53b5924dd0edfc3f1dd27c746e1fc65d5a01e3fa7c9",
   "Album.dc.html": "6394ac18ac0c19ed0f7d54d182f5ed0b1eb7f22ba2ee827d1472aad36cdb8cf6",
@@ -13,6 +13,7 @@
   "Av.dc.html": "b79224679c0dfd81b666a023b46a1b582cf657c86c6c8091374444d8a39c5ae7",
   "AvatarPicker.dc.html": "e5806eb7779ab260cf8ab1c64654be951e05ca7f975c991bc4d2aa012e4f70e8",
   "Bar7.dc.html": "dcf1e131a89958015f7e5afc3a8b80ea713c5602d0e8043f9f040372c4388d84",
+  "Call-mini.dc.html": "6a3b9dd46997d4b5bb7905398d1392b6f1e2e0b0e948f8be535bfd3afa648ffd",
   "Call-private.dc.html": "3a60e66d4ce98747ce0a9bc983fe3f93419599147a1d874f28460d69e548f605",
   "Call8-dark.dc.html": "0dde70274758afe8fb23f724c593b336bd760d557c57e2e4a10b5f10606b1a0d",
   "Call8-play.dc.html": "86fa71dabe0fa11476850abcb7edc0f218ed5729e2b8b8a9b4d353f972000d4b",
@@ -48,7 +49,7 @@
   "Settings.dc.html": "90e0b01d5dfb648b7eb6e955f4807703ce1534f569c68110883504f5de8bdcda",
   "Settings7.dc.html": "f1025dad6d09eca7b27af1be98618c37df772f79fd3f39a696822a88017f85c2",
   "Storage7.dc.html": "42eb2b52e70b97d56491c11a5336e86e85dea18bb5b8fe4e7160ae0b011affa0",
-  "canvas.json": "35290a2ee53075f3cd48ac5294d1b7b176d8191a7b5c3d3bbf100e059acae778",
+  "canvas.json": "329e0da94cd8323bd72fe7a2ddd65f976e7fcf7c2929d4802d9147b68a65a06f",
   "ds/m3e/components/bundle.css": "722a4bfe7516a3a12a8533ddefbf8a43e71b82bc8372acbbaa222092c6c23a49",
   "ds/m3e/components/bundle.js": "66999e9fda4b6ab20a4363de897df8b81e9a7a707664b33035a8959431728591",
   "ds/m3e/tokens.json": "d6be848b3d0831623b139ba9e5b89a5fcb1f5b62a244d3ee9cbfa1ef2ee4ba80",
