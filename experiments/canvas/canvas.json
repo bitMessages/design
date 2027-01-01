@@ -407,6 +407,14 @@
    "h": 2906,
    "page": "r8",
    "title": "Strip on top and the floating call: states"
+  },
+  "Call-group-live.dc.html": {
+   "x": 0,
+   "y": 12304,
+   "w": 2720,
+   "h": 5732,
+   "page": "r8",
+   "title": "Group and Live calls: states"
   }
  },
  "order": [
@@ -455,6 +463,7 @@
   "Call8-dark.dc.html",
   "Call8.dc.html",
   "Call-private.dc.html",
-  "Call-mini.dc.html"
+  "Call-mini.dc.html",
+  "Call-group-live.dc.html"
  ]
 }
