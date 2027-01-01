@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Later, over the network: video</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="theme/call8.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div class="b7" data-theme="light" style="width: 2720px; min-height: 2116px"><div style="height: 128px; box-sizing: border-box"><h2 class="headline-large">Later: over the network, after Nostr and the private backend</h2><p class="body-large" style="margin: 8px 0 0; color: var(--on-surface-variant)">Not for the Bluetooth stage. Bluetooth has no room for video. The screens are the same, two buttons are added: Camera and Chat. People in the pictures are drawn stand-ins.</p></div><div class="b7-row"><div class="b7-cap"><span class="label-large">Video call: your own picture floats, flip the camera on it</span><div class="b7-ph"><dc-import name="Call8" state="video" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Your camera is off, their camera is off</span><div class="b7-ph"><dc-import name="Call8" state="video-off" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Picture in picture with video, over another chat</span><div class="b7-ph"><dc-import name="Call8" state="video-pip" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Group video: a person without a camera keeps the avatar</span><div class="b7-ph"><dc-import name="Call8" state="video-group" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Thirty people: four tiles and a list</span><div class="b7-ph"><dc-import name="Call8" state="video-many" theme="light" platform="android" hint-size="390px,844px"></dc-import></div></div><div class="b7-cap"><span class="label-large">Dark: video call</span><div class="b7-ph"><dc-import name="Call8" state="video" theme="dark" platform="android" hint-size="390px,844px"></dc-import></div></div></div><div class="b7-row"><div style="flex: none; width: 1182px; display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="min-height: 40px; display: flex; align-items: flex-end; color: var(--on-surface-variant)">Tablet: large group call, everyone in the list on the right</span><div style="box-sizing: border-box; width: 1182px; height: 822px; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="CallTablet8" theme="light" hint-size="1180px,820px"></dc-import></div></div><div style="flex: none; width: 1182px; display: flex; flex-direction: column; gap: 8px"><span class="label-large" style="min-height: 40px; display: flex; align-items: flex-end; color: var(--on-surface-variant)">Tablet, dark</span><div style="box-sizing: border-box; width: 1182px; height: 822px; border: 1px solid var(--outline-variant); overflow: hidden"><dc-import name="CallTablet8" theme="dark" hint-size="1180px,820px"></dc-import></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2720,"height":2116}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

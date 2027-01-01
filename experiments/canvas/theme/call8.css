@@ -1,0 +1,119 @@
+/* Calls (round 1 Jan 2027). Uses tokens.css, identity.css, floating.css and r7.css. */
+.c8 { position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--surface); color: var(--on-surface); font-family: var(--font-plain); }
+.c8 button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.c8 p { margin: 0; }
+.c8-var { color: var(--on-surface-variant); }
+/* top bar call button that cannot be used now: still a button, it opens the reason */
+.r7-fl.dim { background: var(--surface-container-high); color: var(--on-surface-variant); }
+.r7-fl.dim > .m3e-icon { opacity: 0.5; }
+/* call screen */
+.c8-call { position: absolute; left: 0; top: 0; width: 100%; height: 844px; z-index: 10; background: var(--surface); overflow: hidden; transform-origin: 82% 12%; transform: scale(0.28); border-radius: 64px; opacity: 0; visibility: hidden; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), border-radius var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), opacity 200ms linear, visibility 0s linear 500ms; }
+.c8-call.on { transform: none; border-radius: 0; opacity: 1; visibility: visible; transition: transform var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), border-radius var(--duration-expressive-default-spatial) var(--easing-standard-default-spatial), opacity 150ms linear, visibility 0s; }
+.c8-tint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.5; }
+.c8-top { position: absolute; left: 8px; right: 8px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+.c8-top > .r7-fl { background: var(--surface-container-lowest); color: var(--on-surface); }
+.c8-tt { flex: 1 1 0; min-width: 0; text-align: center; }
+.c8-tt > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c8-one { position: absolute; left: 24px; right: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.c8-halo { position: relative; width: 232px; height: 232px; display: flex; align-items: center; justify-content: center; flex: none; }
+.c8-h { position: absolute; border-radius: 50%; }
+.c8-h1 { left: 0; top: 0; width: 232px; height: 232px; opacity: 0.45; }
+.c8-h2 { left: 24px; top: 24px; width: 184px; height: 184px; }
+@keyframes c8talk { 0%, 100% { transform: scale(0.94) } 30% { transform: scale(1.06) } 60% { transform: scale(0.99) } 80% { transform: scale(1.04) } }
+@keyframes c8ring { 0% { transform: scale(0.82); opacity: 0.55 } 100% { transform: scale(1.12); opacity: 0.1 } }
+.c8-h1.talk { animation: c8talk 1.1s ease-in-out infinite; }
+.c8-h1.ring { animation: c8ring 1.6s ease-out infinite; }
+.c8-av { position: relative; display: block; border-radius: 50%; }
+.c8-chip { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; box-sizing: border-box; padding: 6px 14px 6px 10px; border-radius: var(--corner-full); background: var(--surface-container-lowest); color: var(--on-surface-variant); }
+.c8-chip.bad { background: var(--error-container); color: var(--on-error-container); }
+.c8-chip.pub { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+[data-theme="dark"] .c8-top > .r7-fl, [data-theme="dark"] .c8-chip:not(.bad):not(.pub), [data-theme="dark"] .c8-nm { background: var(--surface-container-high); }
+/* controls */
+.c8-dock { position: absolute; left: 16px; right: 16px; z-index: 3; box-sizing: border-box; padding: 16px 8px 12px; display: flex; justify-content: space-evenly; align-items: flex-end; border-radius: 36px; background: var(--surface-container-lowest); box-shadow: var(--elevation-level1); }
+[data-theme="dark"] .c8-dock { background: var(--surface-container); }
+.c8-ctl { flex: none; min-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.c8-ctl > .label-medium { white-space: nowrap; }
+.c8-b { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 28px; background: var(--surface-container-highest); color: var(--on-surface); cursor: pointer; transition: border-radius var(--duration-expressive-fast-spatial) var(--easing-expressive-fast-spatial), background 150ms linear; }
+.c8-b.big { width: 88px; height: 72px; border-radius: 36px; }
+.c8-b.big.mid { width: 72px; }
+.c8-b.on { background: var(--secondary-container); color: var(--on-secondary-container); border-radius: 18px; }
+.c8-b.mic { background: var(--primary); color: var(--on-primary); }
+.c8-b.micoff { background: var(--inverse-surface); color: var(--inverse-on-surface); border-radius: 24px; }
+.c8-b.end { background: var(--error); color: var(--on-error); }
+.c8-b.yes { background: var(--primary); color: var(--on-primary); }
+.c8-b.wide { width: 128px; height: 80px; border-radius: 40px; }
+.c8-b:active { border-radius: 14px; }
+.c8-tile > .c8-av { width: 72px; height: 72px; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.c8-b:focus-visible, .c8-tile:focus-visible, .c8-pip:focus-visible, .c8-cbub:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+/* tiles */
+.c8-grid { position: absolute; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: stretch; }
+.c8-tile { all: unset; background: var(--surface-container-lowest); box-sizing: border-box; position: relative; overflow: hidden; border-radius: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.c8-tb { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 0.55; }
+.c8-edge { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border-radius: 28px; border: 4px solid var(--primary); }
+.c8-nm { position: absolute; left: 8px; bottom: 8px; max-width: 90%; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px 4px 6px; border-radius: var(--corner-full); background: var(--surface-container-lowest); color: var(--on-surface); }
+.c8-nm > .label-medium { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c8-list { position: absolute; left: 12px; right: 12px; box-sizing: border-box; overflow: hidden; border-radius: 28px; background: var(--surface-container-lowest); --r7-rowbg: var(--surface-container-lowest); }
+[data-theme="dark"] .c8-list { background: var(--surface-container); }
+/* strip */
+.c8-strip { position: absolute; left: 0; top: 0; right: 0; z-index: 8; box-sizing: border-box; display: flex; align-items: flex-end; background: var(--primary); color: var(--on-primary); transform: translateY(-100%); visibility: hidden; transition: transform var(--duration-standard-fast-spatial) var(--easing-standard-fast-spatial), visibility 0s linear 350ms; }
+.c8-strip.on { transform: none; visibility: visible; transition: transform var(--duration-standard-fast-spatial) var(--easing-standard-fast-spatial) 150ms, visibility 0s; }
+.c8-strip.pub { background: var(--tertiary); color: var(--on-tertiary); }
+.c8-strip.bad { background: var(--error-container); color: var(--on-error-container); }
+.c8-sm { all: unset; box-sizing: border-box; flex: 1 1 0; min-width: 0; height: 44px; padding: 0 4px 0 16px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.c8-sm > .title-small { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c8-si { all: unset; box-sizing: border-box; flex: none; width: 48px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.c8-sm:focus-visible, .c8-si:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; border-radius: 12px; }
+/* floating call */
+.c8-pip { all: unset; box-sizing: border-box; position: absolute; z-index: 7; overflow: hidden; border-radius: 28px; background: var(--surface-container-lowest); box-shadow: var(--elevation-level3); cursor: grab; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: left var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial), top var(--duration-expressive-default-spatial) var(--easing-expressive-default-spatial); }
+.c8-pip.drag { cursor: grabbing; transition: none; }
+.c8-pip > .c8-edge { border-width: 3px; }
+/* join bar in a group or in Live area */
+.c8-join { position: absolute; left: 8px; right: 8px; z-index: 3; box-sizing: border-box; min-height: 56px; padding: 4px 4px 4px 16px; display: flex; align-items: center; gap: 12px; border-radius: 28px; background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--elevation-level1); }
+.c8-join.pub { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.c8-join .r7-btn { flex: none; padding: 12px 20px; }
+.c8-join .r7-btn.full { background: transparent; color: inherit; padding: 12px 12px; }
+.c8-jt { flex: 1 1 0; min-width: 0; }
+.c8-jt > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* chat */
+.c8-msgs { position: absolute; left: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; }
+.c8-m { max-width: 280px; box-sizing: border-box; padding: 8px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-container-high); align-self: flex-start; }
+.c8-m.me { align-self: flex-end; background: var(--primary-container); color: var(--on-primary-container); border-radius: 20px 20px 6px 20px; }
+.c8-m > * { display: block; }
+.c8-cbub { all: unset; box-sizing: border-box; min-height: 56px; min-width: 216px; padding: 8px 12px 8px 16px; display: flex; align-items: center; gap: 16px; border-radius: 20px 20px 20px 6px; background: var(--surface-container-high); align-self: flex-start; cursor: pointer; }
+.c8-cbub.me { align-self: flex-end; background: var(--primary-container); color: var(--on-primary-container); border-radius: 20px 20px 6px 20px; }
+.c8-sys { align-self: center; padding: 6px 12px; border-radius: var(--corner-full); background: var(--surface-container-high); color: var(--on-surface-variant); text-align: center; }
+.c8-comp { position: absolute; left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; }
+.c8-field { flex: 1 1 0; height: 48px; box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 12px; border-radius: 24px; background: var(--surface-container-high); color: var(--on-surface-variant); }
+/* sheet content */
+.c8-sh { padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.c8-shi { width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: var(--secondary-container); color: var(--on-secondary-container); }
+.c8-shi.pub { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.c8-shi.bad { background: var(--error-container); color: var(--on-error-container); }
+.c8-act { box-sizing: border-box; width: 100%; padding: 20px 24px 0; display: flex; flex-direction: column; gap: 8px; }
+.c8-act > .r7-btn { width: 100%; }
+/* demo row under the prototype, not part of the app */
+.c8-demo { box-sizing: border-box; height: 96px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: var(--surface-container-highest); color: var(--on-surface-variant); }
+.c8-dr { display: flex; gap: 6px; }
+.c8-dr > button { font: var(--type-label-medium, inherit); }
+.c8-dr > button { all: unset; box-sizing: border-box; flex: 1 1 0; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--outline); cursor: pointer; text-align: center; }
+.c8-dr > button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .c8-h1.talk, .c8-h1.ring { animation: none; }
+  .c8-call, .c8-call.on { transform: none; border-radius: 0; transition: opacity 100ms linear, visibility 0s linear 100ms; }
+  .c8-call.on { transition: opacity 100ms linear, visibility 0s; }
+  .c8-strip, .c8-strip.on, .c8-pip, .c8-b { transition: none; }
+}
+/* Live call: one person speaks, everyone else listens */
+.c8-air > .c8-halo { width: 208px; height: 208px; }
+.c8-air .c8-h1 { width: 208px; height: 208px; }
+.c8-air .c8-h2 { width: 160px; height: 160px; }
+.c8-spk { all: unset; position: absolute; left: 44px; top: 44px; width: 120px; height: 120px; border-radius: 50%; cursor: pointer; }
+.c8-quiet { position: absolute; left: 24px; top: 24px; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; color: var(--on-tertiary-container); }
+.c8-rec { position: absolute; left: 12px; right: 12px; display: flex; justify-content: center; gap: 8px; }
+.c8-rec > button { all: unset; box-sizing: border-box; height: 48px; padding: 0 16px 0 8px; display: inline-flex; align-items: center; gap: 8px; border-radius: 24px; background: var(--surface-container-lowest); cursor: pointer; }
+[data-theme="dark"] .c8-rec > button { background: var(--surface-container-high); }
+.c8-spk:focus-visible, .c8-rec > button:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 2px; }
+.c8-b.air { background: var(--tertiary); color: var(--on-tertiary); }
+.c8-b.busy { background: var(--surface-container-highest); color: var(--on-surface-variant); cursor: default; }
+.r7-btn.c8-red { background: var(--error); color: var(--on-error); }
+.c8-sh > p { white-space: pre-line; }
