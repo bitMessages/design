@@ -392,6 +392,15 @@
    "title": "Component: call, all states",
    "is_interactive": true
   },
+  "CallTablet8.dc.html": {
+   "x": 3490,
+   "y": 0,
+   "w": 1180,
+   "h": 820,
+   "page": "r8",
+   "title": "Component: group video on a tablet (later)",
+   "is_interactive": true
+  },
   "Call-private.dc.html": {
    "x": 0,
    "y": 5310,
@@ -415,6 +424,14 @@
    "h": 5732,
    "page": "r8",
    "title": "Group and Live calls: states"
+  },
+  "Call-later.dc.html": {
+   "x": 0,
+   "y": 18156,
+   "w": 2720,
+   "h": 2116,
+   "page": "r8",
+   "title": "Later, over the network: video"
   }
  },
  "order": [
@@ -462,8 +479,10 @@
   "Call8-play.dc.html",
   "Call8-dark.dc.html",
   "Call8.dc.html",
+  "CallTablet8.dc.html",
   "Call-private.dc.html",
   "Call-mini.dc.html",
-  "Call-group-live.dc.html"
+  "Call-group-live.dc.html",
+  "Call-later.dc.html"
  ]
 }

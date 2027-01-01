@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group video call on a tablet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+<link rel="stylesheet" href="theme/identity.css">
+<link rel="stylesheet" href="theme/a11y-scale.css">
+<link rel="stylesheet" href="theme/floating.css">
+<link rel="stylesheet" href="theme/nav6.css">
+<link rel="stylesheet" href="theme/r7.css">
+<link rel="stylesheet" href="theme/call8.css">
+<link rel="stylesheet" href="ds/m3e/components/bundle.css">
+<script src="ds/m3e/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&amp;family=Roboto+Mono:wght@400;500&amp;family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" class="c8" style="width: 1180px; height: 820px"><div class="c8-tint" style="background: var(--primary-container)"></div>
+<div style="position: absolute; left: 16px; top: 40px; width: 796px"><div style="display: flex; align-items: center; gap: 12px; height: 48px"><button type="button" class="r7-fl" aria-label="Minimize the call" style="background: var(--surface-container-lowest); color: var(--on-surface)"><span class="m3e-icon i24" aria-hidden="true">keyboard_arrow_down</span></button><span style="flex: 1 1 0"><span class="title-medium" style="display: block">Hike crew</span><span class="body-small c8-var" style="display: block">12 people · 2:14</span></span><button type="button" class="r7-fl" aria-label="Picture in picture" style="background: var(--surface-container-lowest); color: var(--on-surface)"><span class="m3e-icon i24" aria-hidden="true">picture_in_picture_alt</span></button></div></div>
+<div style="position: absolute; left: 16px; top: 100px; width: 796px; height: 704px"><sc-for list="{{ts}}" as="t" hint-placeholder-count="8"><div class="c8-tile" role="img" aria-label="{{t.aria}}" style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.w}}; height: {{t.h}}"><sc-if value="{{t.vid}}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" aria-hidden="true" focusable="false" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; color: {{t.fg}}; background: {{t.bg}}"><circle cx="82" cy="20" r="26" fill="currentColor" opacity="0.08"></circle><path d="M8 104C10 78 28 68 50 68C72 68 90 78 92 104Z" fill="currentColor" opacity="0.62"></path><path d="M42 56H58V70C58 76 42 76 42 70Z" fill="currentColor" opacity="0.5"></path><circle cx="50" cy="44" r="18" fill="currentColor" opacity="0.34"></circle><path d="{{t.hair}}" fill="currentColor" opacity="0.8"></path></svg></sc-if><sc-if value="{{t.novid}}" hint-placeholder-val="{{ false }}"><span class="c8-tb" style="background: {{t.bg}}"></span><span class="c8-av" aria-hidden="true"><dc-import name="Av" seed="{{t.seed}}" pkey="{{t.pkey}}" letter="{{t.name}}" group="{{t.group}}" size="72" theme="{{theme}}" label="" hint-size="72px,72px"></dc-import></span></sc-if><sc-if value="{{t.speak}}" hint-placeholder-val="{{ false }}"><span class="c8-edge"></span></sc-if><span class="c8-nm"><span class="m3e-icon i16" data-fill="" aria-hidden="true" style="color: {{t.mc}}">{{t.mi}}</span><span class="label-medium">{{t.name}}</span></span></div></sc-for></div>
+<div class="c8-list" style="left: 828px; right: 16px; top: 40px; height: 628px"><h2 class="title-medium" style="margin: 0; padding: 20px 20px 8px">In the call</h2><sc-for list="{{ps}}" as="p" hint-placeholder-count="9"><div class="r7-row" style="min-height: 60px; cursor: default"><span class="r7-av" aria-hidden="true"><dc-import name="Av" seed="{{p.seed}}" pkey="{{p.pkey}}" letter="{{p.name}}" group="{{p.group}}" size="40" theme="{{theme}}" label="" hint-size="40px,40px"></dc-import></span><span class="r7-tx"><span class="title-medium r7-nm">{{p.name}}</span><span class="body-small" style="color: {{p.sc}}">{{p.st}}</span></span><span class="m3e-icon i24" data-fill="" role="img" aria-label="{{p.ml}}" style="color: {{p.mc}}">{{p.mi}}</span></div></sc-for></div>
+<div class="c8-dock" role="group" aria-label="Call controls" style="left: 828px; right: 16px; bottom: 16px; height: 120px"><sc-for list="{{ctl}}" as="b" hint-placeholder-count="5"><div class="c8-ctl" style="min-width: 56px"><button type="button" class="{{b.cls}}" aria-label="{{b.label}}"><span class="m3e-icon {{b.is}}" data-fill="" aria-hidden="true">{{b.icon}}</span></button><span class="label-medium" aria-hidden="true">{{b.label}}</span></div></sc-for></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  static get P() { const h = ['M30 44C28 20 72 20 70 44C66 34 58 31 50 31C42 31 34 34 30 44Z', 'M29 58C22 18 78 18 71 58C70 40 62 33 50 33C38 33 30 40 29 58Z', 'M31 40C34 22 66 20 70 40C60 30 44 34 31 40Z']; return {
+    nino: { name: 'Nino', seed: '200003', pkey: 'PEER-3', id: 3, hair: h[1] }, sam: { name: 'Sam', seed: '002f0d', pkey: 'PEER-5', id: 5, hair: h[0] },
+    mariam: { name: 'Mariam', seed: '100500', pkey: 'PEER-0', id: 0, hair: h[1] }, levan: { name: 'Levan', seed: '004a0a', pkey: 'PEER-2', id: 2, hair: h[2] },
+    ana: { name: 'Ana', seed: '', pkey: '0A5E', id: 2, hair: h[1] }, giorgi: { name: 'Giorgi', seed: '', pkey: '7E1C', id: 6, hair: h[0] },
+    tamar: { name: 'Tamar', seed: '101a02', pkey: '33B0', id: 2, hair: h[1] }, dato: { name: 'Dato', seed: '', pkey: '5D11', id: 5, hair: h[2] },
+    alex: { name: 'Alex #B71C', seed: '', pkey: 'B71C', id: 7, hair: h[0] }, mika: { name: 'Mika #3F02', seed: '', pkey: '3F02', id: 7, hair: h[2] },
+    me: { name: 'You', seed: '000c01', pkey: 'ME', id: 1, hair: h[2] },
+    hike: { name: 'Hike crew', seed: '002e16', pkey: 'HIKE', id: 4, group: true }, live: { name: 'Live area', seed: '', pkey: 'LIVE', id: 4, live: true }
+  }; }
+  renderVals() {
+    const K = Component.P, px = (n) => n + 'px';
+    const o = ['sam', 'mariam', 'levan', 'ana', 'giorgi', 'me', 'tamar', 'nino'], W = [[0, 0, 394, 352], [402, 0, 394, 352], [0, 360, 260, 168], [268, 360, 260, 168], [536, 360, 260, 168], [0, 536, 260, 168], [268, 536, 260, 168], [536, 536, 260, 168]];
+    const base = (k) => Object.assign({ bg: 'var(--id-' + K[k].id + '-container)', fg: 'var(--on-id-' + K[k].id + '-container)', group: false }, K[k]);
+    const ts = o.map((k, i) => { const nov = k === 'nino' || k === 'giorgi', off = i % 3 === 2, sp = i === 0; return Object.assign(base(k), { x: px(W[i][0]), y: px(W[i][1]), w: px(W[i][2]), h: px(W[i][3]), vid: !nov, novid: nov, speak: sp, mi: off ? 'mic_off' : sp ? 'graphic_eq' : 'mic', mc: off ? 'var(--on-surface-variant)' : 'var(--primary)', aria: K[k].name + (sp ? ', speaking' : '') }); });
+    const ps = ['sam', 'mariam', 'levan', 'ana', 'giorgi', 'me', 'tamar', 'nino', 'dato'].map((k, i) => { const off = i % 3 === 2, sp = i === 0; return Object.assign(base(k), { st: sp ? 'Speaking' : 'Listening', sc: sp ? 'var(--primary)' : 'var(--on-surface-variant)', mi: off ? 'mic_off' : 'mic', mc: off ? 'var(--on-surface-variant)' : 'var(--primary)', ml: off ? 'Muted' : 'Microphone on' }); });
+    const b = (icon, label, c, is) => ({ icon, label, cls: 'c8-b ' + c, is: is || 'i24' });
+    return { theme: this.props.theme ?? 'light', ts, ps, ctl: [b('volume_up', 'Speaker', 'on'), b('videocam', 'Camera', 'on'), b('mic', 'Mute', 'big mid mic', 'i32'), b('chat_bubble', 'Chat', ''), b('call_end', 'Leave', 'end')] };
+  }
+}
+</script>
+</body>
+</html>
