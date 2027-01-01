@@ -1,4 +1,4 @@
-/* Appearance options for BitMessage design frames (pass 11, Dec 16).
+/* Appearance options for bitMessages design frames (pass 11, Dec 16).
    Set on any wrapper (the prototype phone, a board frame, a preview card):
    data-pal = purple | blue | teal | green | amber | red | pink | mono | wall (no attribute = the app's BitMessages green, tokens.css)
    data-black = on  (pure black surfaces, dark theme only)
